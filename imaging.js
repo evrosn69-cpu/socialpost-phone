@@ -1,0 +1,285 @@
+/* SocialPost – image maths (colours, crop, duplicate fingerprints).
+   Pure functions: used by the app (browser) and by the Node tests. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Imaging = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const ASPECTS = {
+    '4:5': { w: 4, h: 5, outW: 1080, outH: 1350 },
+    '1:1': { w: 1, h: 1, outW: 1080, outH: 1080 },
+    '1.91:1': { w: 1.91, h: 1, outW: 1080, outH: 566 }
+  };
+
+  function defaultAdj() {
+    return { auto: null, style: null, bright: 0, contrast: 0, warmth: 0, sat: 0, sharp: 0 };
+  }
+  function defaultCrop(aspect) {
+    return { aspect: aspect || '4:5', zoom: 1, cx: 0.5, cy: 0.5 };
+  }
+
+  /* ---------- automatic colours ----------
+     Looks at a (small) RGBA buffer and works out:
+     - white balance gains from the brightest, fairly neutral pixels (paper, walls)
+     - black / white points for a gentle levels stretch
+     Gains are limited so gold foil and coloured inks are not "corrected" away. */
+  function analyseAuto(data) {
+    const n = data.length / 4;
+    const lums = new Float32Array(n);
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      lums[i] = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+    }
+    const sorted = Array.from(lums).sort((a, b) => a - b);
+    const pct = q => sorted[Math.min(n - 1, Math.max(0, Math.floor(q * (n - 1))))];
+    const black = pct(0.005);
+    const white = pct(0.995);
+    const brightLimit = pct(0.90);
+
+    let r = 0, g = 0, b = 0, c = 0;
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      if (lums[i] < brightLimit || lums[i] > 252) continue;
+      const R = data[p], G = data[p + 1], B = data[p + 2];
+      const mx = Math.max(R, G, B), mn = Math.min(R, G, B);
+      if (mx - mn > 70) continue; // strongly coloured (e.g. gold foil) – ignore
+      r += R; g += G; b += B; c++;
+    }
+    let gain = [1, 1, 1];
+    if (c >= Math.max(20, n * 0.005)) {
+      r /= c; g /= c; b /= c;
+      const avg = (r + g + b) / 3;
+      const strength = 1.0;
+      gain = [avg / r, avg / g, avg / b].map(x => {
+        const v = 1 + (x - 1) * strength;
+        return Math.min(1.35, Math.max(0.75, v));
+      });
+    }
+    // gentle levels: never stretch more than needed
+    const bl = Math.min(black, 40);
+    const wh = Math.max(white, 190);
+    return { gain, black: round2(bl), white: round2(wh) };
+  }
+
+  function round2(x) { return Math.round(x * 100) / 100; }
+
+  /* Applies adjustments in place to an RGBA buffer. */
+  function applyAdj(data, adj) {
+    if (!adj) return data;
+    const a = adj.auto;
+    const gain = a ? a.gain : [1, 1, 1];
+    const black = a ? a.black : 0;
+    const white = a ? a.white : 255;
+    const range = Math.max(1, white - black);
+    const st = adj.style || {};
+    const v = k => (adj[k] || 0) + (st[k] || 0);
+    const expo = Math.pow(2, v('bright') / 100);
+    const con = 1 + v('contrast') / 100;
+    const warm = v('warmth') * 0.35;
+    const sat = 1 + v('sat') / 100;
+    const lut = new Uint8ClampedArray(256 * 3);
+    // build one LUT per channel for gain+levels+brightness+contrast+warmth
+    for (let ch = 0; ch < 3; ch++) {
+      for (let v = 0; v < 256; v++) {
+        let x = v * gain[ch];
+        x = (x - black) * 255 / range;
+        x = x * expo;
+        x = (x - 128) * con + 128;
+        if (ch === 0) x += warm;
+        if (ch === 2) x -= warm;
+        lut[ch * 256 + v] = x;
+      }
+    }
+    const doSat = Math.abs(sat - 1) > 1e-3;
+    for (let p = 0; p < data.length; p += 4) {
+      let R = lut[data[p]], G = lut[256 + data[p + 1]], B = lut[512 + data[p + 2]];
+      if (doSat) {
+        const L = 0.299 * R + 0.587 * G + 0.114 * B;
+        R = L + (R - L) * sat; G = L + (G - L) * sat; B = L + (B - L) * sat;
+      }
+      data[p] = R; data[p + 1] = G; data[p + 2] = B;
+    }
+    return data;
+  }
+
+  /* ---------- sharpness (unsharp mask, 3x3) ---------- */
+  function sharpen(data, w, h, amount) {
+    const a = (amount || 0) / 100 * 1.2;
+    if (a <= 0) return data;
+    const src = new Uint8ClampedArray(data);
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const p = (y * w + x) * 4;
+        for (let c = 0; c < 3; c++) {
+          const i = p + c;
+          const blur = (src[i - 4] + src[i + 4] + src[i - w * 4] + src[i + w * 4] + 4 * src[i]) / 8;
+          data[i] = src[i] + (src[i] - blur) * a * 2;
+        }
+      }
+    }
+    return data;
+  }
+
+  /* ---------- style: make a photo look like the favourite photos ----------
+     stats() measures brightness, contrast, warm/cool cast and colourfulness.
+     matchStyle() works out slider values (same units as the sliders) that bring a photo,
+     already white-balanced by the auto colours, close to the favourites – separately for every
+     photo, so a dark photo is lifted more and a bright one less. */
+  function stats(data) {
+    let sl = 0, sl2 = 0, rb = 0, sat = 0, n = 0;
+    for (let p = 0; p < data.length; p += 4) {
+      const R = data[p], G = data[p + 1], B = data[p + 2];
+      const L = 0.299 * R + 0.587 * G + 0.114 * B;
+      sl += L; sl2 += L * L; rb += R - B; sat += Math.max(R, G, B) - Math.min(R, G, B); n++;
+    }
+    const mean = sl / n;
+    return { mean, std: Math.sqrt(Math.max(1, sl2 / n - mean * mean)), rb: rb / n, sat: sat / n };
+  }
+  function averageStats(list) {
+    const n = list.length || 1;
+    const o = { mean: 0, std: 0, rb: 0, sat: 0 };
+    for (const s of list) for (const k in o) o[k] += s[k] / n;
+    return o;
+  }
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  function matchStyle(data, auto, target, strength, learned) {
+    const k = clamp(strength ?? 0.8, 0, 1);
+    let style = { bright: 0, contrast: 0, warmth: 0, sat: 0 };
+    for (let it = 0; it < 3; it++) {
+      const buf = applyAdj(new Uint8ClampedArray(data), { auto, style });
+      const s = stats(buf);
+      style = {
+        bright: style.bright + 100 * Math.log2(clamp(target.mean, 10, 245) / clamp(s.mean, 10, 245)),
+        contrast: style.contrast + (clamp(target.std / s.std, 0.6, 1.6) - 1) * 100,
+        warmth: style.warmth + (target.rb - s.rb) / 0.7,
+        sat: style.sat + (clamp(target.sat / Math.max(1, s.sat), 0.6, 1.6) - 1) * 100
+      };
+    }
+    // Brightness and contrast follow the favourites closely. Warmth and colourfulness only a little:
+    // the white balance already handles the light, and a gold job must stay gold.
+    const lim = { bright: 100, contrast: 40, warmth: 15, sat: 20 };
+    const share = { bright: 1, contrast: 1, warmth: 0.35, sat: 0.35 };
+    const out = {};
+    for (const key of Object.keys(lim)) {
+      const x = clamp(style[key] * share[key], -lim[key], lim[key]) * k + ((learned && learned[key]) || 0);
+      out[key] = Math.round(clamp(x, -100, 100));
+    }
+    return out;
+  }
+
+  /* ---------- crop ---------- */
+  function aspectRatio(aspect) {
+    const a = ASPECTS[aspect] || ASPECTS['4:5'];
+    return a.w / a.h;
+  }
+  /* Crop with straightening.
+     The photo (W x H) is turned by crop.angle degrees around its centre. The crop rectangle is
+     given in that turned frame (same W x H box) and is always kept inside the turned photo,
+     so no empty corners can appear. Returns {x, y, w, h, angle}. */
+  function insideTurned(W, H, angle, cx, cy, w, h) {
+    const a = angle * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    for (const [dx, dy] of [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]) {
+      const x = cx + dx - W / 2, y = cy + dy - H / 2;
+      // back into the original photo
+      const ox = x * c + y * s, oy = -x * s + y * c;
+      if (Math.abs(ox) > W / 2 + 1e-6 || Math.abs(oy) > H / 2 + 1e-6) return false;
+    }
+    return true;
+  }
+  function cropRect(W, H, crop) {
+    const ar = aspectRatio(crop.aspect);
+    const angle = Math.max(-45, Math.min(45, crop.angle || 0));
+    let cw, ch;
+    if (W / H > ar) { ch = H; cw = H * ar; } else { cw = W; ch = W / ar; }
+    if (angle) {
+      // largest size (same shape) that fits in the turned photo when centred
+      const a = Math.abs(angle) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      const k = Math.min((W / 2) / ((cw / 2) * c + (ch / 2) * s), (H / 2) / ((cw / 2) * s + (ch / 2) * c));
+      if (k < 1) { cw *= k; ch *= k; }
+    }
+    const z = Math.max(1, crop.zoom || 1);
+    cw /= z; ch /= z;
+    let cx = (crop.cx ?? 0.5) * W, cy = (crop.cy ?? 0.5) * H;
+    cx = Math.min(Math.max(cw / 2, cx), W - cw / 2);
+    cy = Math.min(Math.max(ch / 2, cy), H - ch / 2);
+    if (angle && !insideTurned(W, H, angle, cx, cy, cw, ch)) {
+      // slide the centre towards the middle until it fits
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 30; i++) {
+        const m = (lo + hi) / 2;
+        const tx = cx + (W / 2 - cx) * m, ty = cy + (H / 2 - cy) * m;
+        if (insideTurned(W, H, angle, tx, ty, cw, ch)) hi = m; else lo = m;
+      }
+      cx = cx + (W / 2 - cx) * hi; cy = cy + (H / 2 - cy) * hi;
+    }
+    return { x: cx - cw / 2, y: cy - ch / 2, w: cw, h: ch, angle };
+  }
+  /* Keeps the centre inside the allowed area (after a drag). */
+  function clampCrop(W, H, crop) {
+    const r = cropRect(W, H, crop);
+    return Object.assign({}, crop, { cx: (r.x + r.w / 2) / W, cy: (r.y + r.h / 2) / H });
+  }
+  /* Canvas drawing: maps the crop rectangle of a W x H photo onto a canvas of outW x outH. */
+  function drawCropped(ctx, src, W, H, r, outW, outH) {
+    ctx.save();
+    ctx.scale(outW / r.w, outH / r.h);
+    ctx.translate(-r.x, -r.y);
+    if (r.angle) { ctx.translate(W / 2, H / 2); ctx.rotate(r.angle * Math.PI / 180); ctx.translate(-W / 2, -H / 2); }
+    ctx.drawImage(src, 0, 0, W, H);
+    ctx.restore();
+  }
+  function outputSize(aspect) {
+    const a = ASPECTS[aspect] || ASPECTS['4:5'];
+    return { w: a.outW, h: a.outH };
+  }
+
+  /* ---------- duplicate fingerprints (difference hash) ----------
+     gray: Float/Uint array of 9x8 luminance values (row-major). */
+  function dHashFromGray9x8(gray) {
+    let bits = '';
+    for (let y = 0; y < 8; y++) {
+      for (let x = 0; x < 8; x++) {
+        bits += gray[y * 9 + x] > gray[y * 9 + x + 1] ? '1' : '0';
+      }
+    }
+    let hex = '';
+    for (let i = 0; i < 64; i += 4) hex += parseInt(bits.slice(i, i + 4), 2).toString(16);
+    return hex;
+  }
+  /* Box-filter an RGBA buffer (w x h) down to 9x8 grey and hash it. */
+  function dHashRGBA(data, w, h) {
+    const gray = new Float32Array(72);
+    for (let gy = 0; gy < 8; gy++) {
+      for (let gx = 0; gx < 9; gx++) {
+        const x0 = Math.floor(gx * w / 9), x1 = Math.max(x0 + 1, Math.floor((gx + 1) * w / 9));
+        const y0 = Math.floor(gy * h / 8), y1 = Math.max(y0 + 1, Math.floor((gy + 1) * h / 8));
+        let s = 0, c = 0;
+        for (let y = y0; y < y1; y++) {
+          for (let x = x0; x < x1; x++) {
+            const p = (y * w + x) * 4;
+            s += 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]; c++;
+          }
+        }
+        gray[gy * 9 + gx] = s / c;
+      }
+    }
+    return dHashFromGray9x8(gray);
+  }
+  function hamming(a, b) {
+    if (!a || !b || a.length !== b.length) return 64;
+    let d = 0;
+    for (let i = 0; i < a.length; i++) {
+      let x = parseInt(a[i], 16) ^ parseInt(b[i], 16);
+      while (x) { d += x & 1; x >>= 1; }
+    }
+    return d;
+  }
+  /* Smallest distance between two sets of hashes (full image + centre crop). */
+  function minDistance(hashesA, hashesB) {
+    let best = 64;
+    for (const a of hashesA || []) for (const b of hashesB || []) best = Math.min(best, hamming(a, b));
+    return best;
+  }
+
+  return { ASPECTS, insideTurned, drawCropped, defaultAdj, sharpen, stats, averageStats, matchStyle, defaultCrop, analyseAuto, applyAdj, cropRect, clampCrop, outputSize,
+    aspectRatio, dHashRGBA, dHashFromGray9x8, hamming, minDistance };
+});
