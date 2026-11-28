@@ -15,8 +15,16 @@
       like: 'Μου αρέσει', comment: 'Σχόλιο', share: 'Κοινοποίηση', newBadge: 'ΝΕΟ', previewNote: 'Κοντινή απομίμηση, όχι το ίδιο το Instagram/Facebook.',
       greekLine: 'Ελληνική γραμμή', altText: 'Alt text (κρυφή περιγραφή για SEO)', keywords: 'Υπηρεσίες / λέξεις-κλειδιά', city: 'Πόλη (αγγλικά / ελληνικά)',
       greekDefault: 'Ελληνική γραμμή από προεπιλογή',
-      renameTip: 'Διπλό κλικ για να αλλάξεις τον τίτλο (Enter = OK, Esc = άκυρο)', clientTip: 'Ο πελάτης από το λογότυπο · μόνο μέσα στην εφαρμογή, ποτέ στο post · διπλό κλικ για αλλαγή', clientPh: 'Πελάτης',
-      clientInPost: c => `Προσοχή: το όνομα του πελάτη (${c}) υπάρχει ακόμα στο κείμενο. Σβήσ' το πριν το βάλεις στην ουρά.`, fromPhone: 'από το κινητό', fromPhoneTip: 'Μπήκε στην ουρά από το κινητό · αλλάζει μόνο από εκεί',
+      renameTip: 'Διπλό κλικ για να αλλάξεις τον τίτλο (Enter = OK, Esc = άκυρο)', clientTip: 'Ο πελάτης από το λογότυπο · μπαίνει στο post («for …» και #…) · άδειο = χωρίς πελάτη · διπλό κλικ για αλλαγή', clientPh: 'Πελάτης',
+      privateLbl: '🔒 Όχι στο website', privateTip: 'Δεν μπαίνει στην ιστοσελίδα σου: προστίθεται το #private στο τέλος', privateBadge: 'Όχι στο website (#private)',
+      fixText: '✏ Διόρθωσε κείμενο', takeDown: '⤓ Κατέβασε το post', fbNow: 'Αλλάζει αμέσως, όταν πατήσεις «Αποθήκευση».', fbNowPhone: 'Αλλάζει σε ~1 λεπτό, όταν πατήσεις «Αποθήκευση».',
+      igNoEdit: 'Το Instagram δεν αφήνει εφαρμογές να αλλάζουν κείμενο. Πάτα «Αντιγραφή και άνοιγμα»: ανοίγει το post, εσύ πατάς ⋯ → Επεξεργασία → κρατάς το δάχτυλο → Επικόλληση.',
+      copyOpenIg: '📋 Αντιγραφή και άνοιγμα Instagram', saveFb: 'Αποθήκευση στο Facebook', fbSaved: 'Το κείμενο άλλαξε στο Facebook.', copied: 'Αντιγράφηκε. Στο Instagram: ⋯ → Επεξεργασία → Επικόλληση.',
+      editErr: 'Δεν άλλαξε: ', downFrom: n => `Από πού να κατέβει το «${n}»;`, downBtn: '⤓ Κατέβασε', downDone: 'Το post κατέβηκε.', downErr: 'Δεν κατέβηκε: ',
+      downWarn: 'Αυτό δεν αναιρείται. Το post μένει στο «Ανέβηκαν» με την ένδειξη «κατέβηκε», και μπορείς να το ξαναβάλεις στην ουρά.',
+      downMark: d => `⤓ κατέβηκε · ${d}`, downPending: '⤓ κατεβαίνει…', againQueue: '☁ Ξανά στην ουρά', againDone: 'Μπήκε στις Φωτογραφίες, έτοιμο για αλλαγές και ουρά.',
+      againTip: 'Μπαίνει ξανά στις Φωτογραφίες ως νέα ομάδα, για αλλαγές και ουρά', downloading: 'Κατεβάζει τις φωτογραφίες…', fbPending: 'Το Facebook αλλάζει σε ~1 λεπτό.',
+      fromPhone: 'από το κινητό', fromPhoneTip: 'Μπήκε στην ουρά από το κινητό · αλλάζει μόνο από εκεί',
       tabPosted: 'Ανέβηκαν', postedCount: n => `${n} post${n === 1 ? '' : 's'} · το πιο πρόσφατο πρώτο`, searchPh: 'Αναζήτηση (π.χ. JET24, stickers)', noPosted: 'Δεν έχει ανέβει τίποτα ακόμα. Ό,τι ανεβαίνει έρχεται εδώ, με την ημερομηνία και την ώρα του.',
       noMatch: 'Δεν βρέθηκε τίποτα.', postedOn: d => `Ανέβηκε ${d}`, textWord: 'Κείμενο', openIg: 'Άνοιξε στο Instagram ↗', openFb: 'Άνοιξε στο Facebook ↗',
       linkErr: 'Δεν βρέθηκε ο σύνδεσμος του post· άνοιξε η σελίδα του λογαριασμού.', loadingN: 'Φορτώνει', uploading: 'Ανεβαίνει στο cloud',
@@ -94,8 +102,16 @@
       like: 'Like', comment: 'Comment', share: 'Share', newBadge: 'NEW', previewNote: 'A close imitation, not Instagram/Facebook itself.',
       greekLine: 'Greek line', altText: 'Alt text (hidden description for SEO)', keywords: 'Services / keywords', city: 'City (English / Greek)',
       greekDefault: 'Greek line by default',
-      renameTip: 'Double-click to change the title (Enter = OK, Esc = cancel)', clientTip: 'The client from the logo · only inside the app, never in the post · double-click to change', clientPh: 'Client',
-      clientInPost: c => `Careful: the client's name (${c}) is still in the text. Delete it before you queue the post.`, fromPhone: 'from the phone', fromPhoneTip: 'Queued from the phone · can only be changed there',
+      renameTip: 'Double-click to change the title (Enter = OK, Esc = cancel)', clientTip: 'The client from the logo · goes in the post (“for …” and #…) · empty = no client · double-click to change', clientPh: 'Client',
+      privateLbl: '🔒 Not on the website', privateTip: 'Kept off your website: #private is added at the end', privateBadge: 'Not on the website (#private)',
+      fixText: '✏ Fix the text', takeDown: '⤓ Take the post down', fbNow: 'Changes right away when you press “Save”.', fbNowPhone: 'Changes in ~1 minute when you press “Save”.',
+      igNoEdit: 'Instagram does not let apps change the text. Press “Copy and open”: the post opens, then tap ⋯ → Edit → hold your finger → Paste.',
+      copyOpenIg: '📋 Copy and open Instagram', saveFb: 'Save to Facebook', fbSaved: 'The text was changed on Facebook.', copied: 'Copied. On Instagram: ⋯ → Edit → Paste.',
+      editErr: 'Not changed: ', downFrom: n => `Where should “${n}” be taken down from?`, downBtn: '⤓ Take down', downDone: 'The post was taken down.', downErr: 'Not taken down: ',
+      downWarn: 'This cannot be undone. The post stays in “Posted” marked “taken down”, and you can put it back in the queue.',
+      downMark: d => `⤓ taken down · ${d}`, downPending: '⤓ being taken down…', againQueue: '☁ Back to the queue', againDone: 'Added to Photos, ready for changes and the queue.',
+      againTip: 'Goes back to Photos as a new group, for changes and the queue', downloading: 'Downloading the photos…', fbPending: 'Facebook changes in ~1 minute.',
+      fromPhone: 'from the phone', fromPhoneTip: 'Queued from the phone · can only be changed there',
       tabPosted: 'Posted', postedCount: n => `${n} post${n === 1 ? '' : 's'} · newest first`, searchPh: 'Search (e.g. JET24, stickers)', noPosted: 'Nothing posted yet. What gets posted comes here, with its date and time.',
       noMatch: 'Nothing found.', postedOn: d => `Posted ${d}`, textWord: 'Text', openIg: 'Open on Instagram ↗', openFb: 'Open on Facebook ↗',
       linkErr: 'The post link was not found; the account page was opened.', loadingN: 'Loading', uploading: 'Uploading to the cloud',
@@ -197,27 +213,43 @@
     return out;
   }
 
-  /* Where the client's name slipped into what is posted: ['caption', 'captionEl', 'hashtags', 'alts'] */
-  const squash = x => norm(x).replace(/\s+/g, '');
-  function clientLeaks(c, client) {
-    const key = squash(client); if (!c || key.length < 2) return [];
-    const has = x => squash(x).includes(key);
-    const out = [];
-    if (has(c.caption)) out.push('caption');
-    if (has(c.captionEl)) out.push('captionEl');
-    if ((c.hashtags || []).some(has)) out.push('hashtags');
-    if ((c.altTexts || []).some(has)) out.push('alts');
-    return out;
+  /* The client's hashtag: "Yellow Cafe" → #YellowCafe, "JET24" → #JET24. */
+  function clientTag(name) {
+    const words = String(name || '').normalize('NFC').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const tag = words.map(w => w[0].toUpperCase() + w.slice(1)).join('');
+    return tag.length >= 2 ? '#' + tag : '';
   }
-  /* Hashtags without the client's name. */
-  function dropClientTags(tags, client) {
-    const key = squash(client); if (key.length < 2) return tags || [];
-    return (tags || []).filter(x => !squash(x).includes(key));
+  const squash = x => norm(x).replace(/\s+/g, '');
+  /* The client's hashtag goes first; the same tag written another way is dropped. */
+  function withClientTag(tags, client) {
+    const tag = clientTag(client);
+    const list = (tags || []).filter(Boolean);
+    if (!tag) return list;
+    return [tag, ...list.filter(x => squash(x) !== squash(tag))];
+  }
+  /* AI hashtags in CamelCase: "foil printing" → #FoilPrinting, "#stickers" → #Stickers. */
+  function camelTag(x) {
+    const words = String(x || '').replace(/^#+/, '').split(/[^\p{L}\p{N}_]+/u).filter(Boolean);
+    const tag = words.map(w => w[0].toUpperCase() + w.slice(1)).join('');
+    return tag ? '#' + tag : '';
+  }
+  /* Is the title in the app's language? (Greek titles need Greek letters; an empty title is fine.) */
+  function titleInLang(title, lang) {
+    const t = String(title || '').trim();
+    if (!t || lang === 'en') return true;
+    return /[\u0370-\u03ff\u1f00-\u1fff]/.test(t);
+  }
+  /* The posted layout: headline, one sentence, the techniques as a list (blank lines between). */
+  function composeCaption(headline, sentence, techniques) {
+    const list = (techniques || []).map(x => String(x || '').replace(/^[•\-–*\s]+/, '').trim()).filter(Boolean);
+    return [String(headline || '').trim(), String(sentence || '').trim(),
+      list.length ? 'TECHNIQUES:\n' + list.map(x => '• ' + x).join('\n') : ''].filter(Boolean).join('\n\n');
   }
 
   /* The instructions sent to Gemini with the photos. The owner's note always wins.
      opts: { greek: bool, city: 'Limassol', cityEl: 'Λεμεσό', keywords: 'business cards, stickers…', images: n,
-             glossary: [{mine: 'cut out', en: 'kiss-cut', el: 'χάραξη'}] } */
+             glossary: [{mine: 'cut out', en: 'kiss-cut', el: 'χάραξη'}],
+             client: 'JET24' (the owner's own client name) | '' (the owner said: no client) | undefined (read it from the logo) } */
   function captionPrompt(note, opts) {
     if (typeof opts === 'boolean') opts = { greek: opts };
     opts = opts || {};
@@ -227,34 +259,37 @@
     const found = glossaryMatches(note, terms);
     const other = terms.filter(x => !found.includes(x));
     const say = x => [x.en ? `English: "${x.en}"` : '', opts.greek && x.el ? `Greek: "${x.el}"` : ''].filter(Boolean).join(', ');
+    const known = typeof opts.client === 'string', client = known ? opts.client.trim() : '';
     return [
       'You write captions for the Instagram and Facebook posts of a print shop, Cyprus Graphics, in ' + city + ', Cyprus.',
-      'The photos show finished print work. The posts show off PRINTING TECHNIQUES, not clients.',
+      'The photos show finished print work. The posts show off the PRINTING TECHNIQUES and the finished product.',
       'The shop website also reads these posts every week, so the text must be good for SEO (search engines) too.',
-      'Rules for "caption" (English):',
-      `- Sentence 1 is the title: max 120 characters, says the product and the technique and ends naturally with "in ${city}, Cyprus" (e.g. "Custom round stickers with gold foil, printed and kiss-cut in ${city}, Cyprus.").`,
-      '- Always write exactly 3 sentences.',
-      '- Sentence 2 (short, always there): one detail you can see or that the note says: material, finish, size or use.',
-      '- Sentence 3: a short, friendly call to action, e.g. "Ask us for a quote." Not salesy.',
-      '- Plain, simple English. No emojis. No prices. Use words people search for (e.g. "business cards", "custom stickers", "foil printing").',
+      'The English caption has three parts, which the app puts together:',
+      '"headline": where the product is used or seen, in CAPITAL letters, then a colon, then the product name in Title Case, a full stop, then 1 or 2 fitting emojis. E.g. "ON THE SHEET: Round Gold Foil Stickers. ✨", "ON THE TABLE: Custom Table Tents. 🍋✨", "ON THE WALL: Gold Metallic Name Plates. ✨".',
+      `"sentence": ONE sentence (max 200 characters) saying what was printed and how, with one detail you can see or that the note says (material, finish, colour, size or use). It always includes "in ${city}, Cyprus". E.g. "We printed and kiss-cut these round stickers in ${city}, Cyprus, with shiny gold foil on a clean white label."`,
+      known && client ? `- The client is "${client}": the sentence says "for ${client}" (e.g. "We printed these table tents for ${client} in ${city}, Cyprus, …").`
+        : known ? '- There is no client name for this post: do not name any client or brand.'
+          : '- If the client\'s name or brand is clearly readable on the product or its logo, the sentence says "for <client>". Otherwise name no client.',
+      '"techniques": 2 to 4 short items (1 to 3 words each, Title Case): the printing techniques, finishes and materials used, e.g. ["Gold Foil", "Kiss-Cut", "Self-Adhesive Paper"].',
+      '- Plain, simple English. Emojis only at the end of the headline. No prices. No call to action. Use words people search for (e.g. "business cards", "custom stickers", "foil printing").',
       opts.keywords && opts.keywords.trim() ? `- When they fit what you see, use these words for the shop's services: ${opts.keywords.trim()}.` : '',
-      '- NEVER mention client names, brand names, logos, or any words printed on the products. Describe the job generically.',
+      '- Do not copy other words printed on the products (slogans, menus, phone numbers, addresses).',
       '- Do not invent details you cannot see and that the note does not say.',
-      '- Do not guess an occasion, season or holiday (Christmas, New Year, wedding, birthday…) unless the note says it.',
+      '- Do not guess an occasion, season or holiday (Christmas, New Year, wedding, birthday…) unless the note says it, not even with an emoji.',
       note && note.trim()
         ? `- The owner's note is the most important source and is always right, even if it disagrees with what you see: "${note.trim()}"`
         : '- There is no note from the owner; rely on what you can see.',
-      found.length ? 'SHOP TERMS – you MUST use these exact words. The owner wrote his own word in the note; never copy his word, write the correct one instead (in the caption, the Greek line, the title, the hashtags and the alt texts):' : '',
+      found.length ? 'SHOP TERMS – you MUST use these exact words. The owner wrote his own word in the note; never copy his word, write the correct one instead (in the headline, the sentence, the techniques, the Greek line, the title, the hashtags and the alt texts):' : '',
       ...found.filter(say).map(x => `- "${x.mine}" means ${say(x)}`),
       other.some(say) ? 'Shop vocabulary – only if you write about one of these, use these words:' : '',
       ...other.filter(say).map(x => `- ${say(x)} (the owner calls it "${x.mine}")`),
-      opts.greek ? `"caption_el": ONE short line in natural Greek with the product, the technique and "${cityEl}" (e.g. "Αυτοκόλλητα με χρυσοτυπία – εκτύπωση και χάραξη στη ${cityEl}."). Not a full translation. It must say the SAME product and technique as the English sentence 1, in Greek. Add nothing that the English caption does not say: no occasion, season, holiday, colour or use of its own.` : '',
-      '"hashtags": 3 to 5 hashtags about the technique and the product (lowercase, English, no client names, no city).',
+      opts.greek ? `"caption_el": ONE short line in natural Greek with the product, the technique and "${cityEl}" (e.g. "Στρογγυλά αυτοκόλλητα με χρυσοτυπία – εκτύπωση και χάραξη στη ${cityEl}."). Not a full translation. It must say the SAME product and technique as the English headline and sentence, in Greek. Add nothing that the English does not say: no occasion, season, holiday, colour or use of its own. No emojis, no client name.` : '',
+      '"hashtags": 3 to 5 hashtags about the technique and the product, in English and in CamelCase (e.g. "#FoilPrinting", "#KissCut", "#Stickers"). No city, no client name (the app adds those).',
       `"title": a short title for the owner's own list of jobs (it is NOT posted): 2 to 5 words in ${opts.titleLang === 'en' ? 'English' : 'Greek'} with the product and the technique (e.g. ${opts.titleLang === 'en' ? '"Round stickers with gold foil"' : '"Στρογγυλά αυτοκόλλητα με χρυσοτυπία"'}). No client name in it.`,
-      `"client": the client's name or brand ONLY if it is clearly readable on the product or its logo (e.g. "JET24"), otherwise "". It is only for the owner's list: it must NEVER appear in caption${opts.greek ? ', caption_el' : ''}, hashtags or alt_texts.`,
+      known ? `"client": "${client}".` : '"client": the client\'s name or brand ONLY if it is clearly readable on the product or its logo (e.g. "JET24"), otherwise "".',
       `"alt_texts": exactly ${n} short image descriptions (max 150 characters each), one per photo in order, saying plainly what the photo shows, for accessibility and SEO. No brand names.`,
       'Answer ONLY with JSON in this form:',
-      `{"title": "…", "client": "…", "caption": "…", ${opts.greek ? '"caption_el": "…", ' : ''}"hashtags": ["#tag1", "#tag2"], "alt_texts": ["…"]}`
+      `{"title": "…", "client": "…", "headline": "…", "sentence": "…", "techniques": ["…", "…"], ${opts.greek ? '"caption_el": "…", ' : ''}"hashtags": ["#Tag1", "#Tag2"], "alt_texts": ["…"]}`
     ].filter(Boolean).join('\n');
   }
 
@@ -267,30 +302,37 @@
     try {
       const j = JSON.parse(s);
       const tags = (Array.isArray(j.hashtags) ? j.hashtags : String(j.hashtags || '').split(/[\s,]+/))
-        .map(x => String(x).trim()).filter(Boolean)
-        .map(x => (x.startsWith('#') ? x : '#' + x).toLowerCase().replace(/[^#\p{L}\p{N}_]/gu, ''))
-        .filter(x => x.length > 1);
+        .map(x => camelTag(String(x).trim())).filter(x => x.length > 1);
       const alts = (Array.isArray(j.alt_texts) ? j.alt_texts : []).map(x => String(x || '').trim().slice(0, 1000));
       let client = String(j.client || '').trim().slice(0, 40);
       if (/^(none|no|unknown|n\/?a|null|-+|κανένας|άγνωστο)$/i.test(client)) client = '';
-      return { caption: String(j.caption || '').trim(), captionEl: String(j.caption_el || '').trim(), hashtags: tags, altTexts: alts,
+      const techniques = (Array.isArray(j.techniques) ? j.techniques : String(j.techniques || '').split(/[,\n•]+/))
+        .map(x => String(x || '').replace(/^[•\-–*\s]+/, '').trim()).filter(Boolean).slice(0, 4);
+      const headline = String(j.headline || '').trim(), sentence = String(j.sentence || '').trim();
+      const caption = headline || sentence ? composeCaption(headline, sentence, techniques) : String(j.caption || '').trim();
+      return { caption, headline, sentence, techniques, captionEl: String(j.caption_el || '').trim(), hashtags: withClientTag(tags, client), altTexts: alts,
         title: String(j.title || '').trim().replace(/[.。]+$/, '').slice(0, 80), client };
     } catch { return null; }
   }
 
   /* Final text that is posted: caption (+ Greek line) + hashtags, no duplicates, at most maxTags.
-     The shop hashtags are always kept; the AI ones fill the rest. */
-  function finalText(caption, captionEl, hashtags, shopTags, maxTags) {
+     The shop hashtags are always kept; the AI ones fill the rest. extraTags (e.g. "#private") always go last. */
+  function finalText(caption, captionEl, hashtags, shopTags, maxTags, extraTags) {
     const max = maxTags || 8;
     const split = x => String(x || '').split(/\s+/).map(y => y.trim()).filter(y => y.startsWith('#') && y.length > 1);
+    const same = (x, y) => x.toLowerCase() === y.toLowerCase();
+    const extra = [];
+    split(extraTags).forEach(x => { if (!extra.some(y => same(x, y))) extra.push(x); });
     const shop = [];
-    split(shopTags).forEach(x => { if (!shop.some(y => y.toLowerCase() === x.toLowerCase())) shop.push(x); });
+    split(shopTags).forEach(x => { if (!shop.some(y => same(x, y)) && !extra.some(y => same(x, y))) shop.push(x); });
     const ai = [];
-    split(hashtags).forEach(x => { if (!shop.some(y => y.toLowerCase() === x.toLowerCase()) && !ai.some(y => y.toLowerCase() === x.toLowerCase())) ai.push(x); });
-    const tags = ai.slice(0, Math.max(0, max - shop.length)).concat(shop);
+    split(hashtags).forEach(x => { if (![...shop, ...ai, ...extra].some(y => same(x, y))) ai.push(x); });
+    const tags = ai.slice(0, Math.max(0, max - shop.length)).concat(shop, extra);
     const body = [String(caption || '').trim(), String(captionEl || '').trim()].filter(Boolean).join('\n\n');
     return tags.length ? `${body}\n\n${tags.join(' ')}` : body;
   }
+  /* The tag that keeps a post off the shop's website. */
+  const PRIVATE_TAG = '#private';
 
-  return { L, t, captionPrompt, parseCaption, finalText, cleanGlossary, glossaryMatches, hasWord, missingTerms, clientLeaks, dropClientTags };
+  return { L, t, captionPrompt, parseCaption, finalText, composeCaption, clientTag, withClientTag, camelTag, titleInLang, PRIVATE_TAG, cleanGlossary, glossaryMatches, hasWord, missingTerms };
 });

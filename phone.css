@@ -151,3 +151,30 @@ details.alts textarea { min-height: 54px; margin-top: 6px; font-size: 14px; }
 .toast button { background: none; border: none; color: #8cc4ff; font-weight: 700; font-size: 15px; padding: 6px; font-family: inherit; }
 .set { display: flex; flex-direction: column; gap: 10px; }
 .status-ok { color: var(--ok); font-weight: 600; }
+
+/* build 7: off the website, edit / take down, touch navigation, full-screen photos */
+.pill.priv.on { background: var(--warn-bg); color: var(--warn); border: 1px solid #e0b45a; }
+.privtag { color: var(--warn); }
+.privb { font-size: 13px; }
+.pc .im .lk { position: absolute; top: 6px; left: 6px; background: rgba(255,255,255,.92); border-radius: 999px; font-size: 11px; padding: 1px 6px; }
+.pc.down .im, .qi.down .cv, .stripv.down div { filter: grayscale(.85); opacity: .7; }
+.ro.pre { white-space: pre-line; }
+.field.note { font-size: 13.5px; line-height: 1.4; }
+.chk { display: flex; gap: 12px; align-items: center; font-size: 16px; padding: 12px 6px; min-height: 48px; }
+.chk input { width: 22px; height: 22px; }
+.big.danger.fill { background: var(--bad); color: #fff; border-color: var(--bad); }
+.big:disabled { opacity: .5; }
+#main.in-r { animation: inR .22s ease-out; }
+#main.in-l { animation: inL .22s ease-out; }
+@keyframes inR { from { transform: translateX(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes inL { from { transform: translateX(-40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.ig .car { position: relative; }
+.vw-open { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(0,0,0,.5); color: #fff; font-size: 20px; }
+#viewer { position: fixed; inset: 0; z-index: 90; background: #0d0d0e; display: flex; flex-direction: column; touch-action: none; }
+.vw-top { display: flex; align-items: center; padding: calc(8px + var(--safe-t)) 12px 8px; color: #fff; font-weight: 600; }
+.vw-x { width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.14); color: #fff; font-size: 18px; }
+.vw-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+.vw-stage img { max-width: 100%; max-height: 100%; user-select: none; -webkit-user-select: none; transform-origin: center; }
+.vw-dots { display: flex; gap: 6px; justify-content: center; padding: 10px 0 calc(14px + var(--safe-b)); min-height: 30px; }
+.vw-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.35); }
+.vw-dots i.on { background: #fff; }

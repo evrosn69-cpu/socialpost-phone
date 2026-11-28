@@ -60,5 +60,47 @@
     return S.assign(list, slots, now || new Date(), 10).__new || null;
   }
 
-  return { owner, mergeQueue, update, othersOf, isPosted, pendingTimes, nextFree };
+  /* ---------- edits and take-downs of posted posts (requests.json) ----------
+     request: { id, postId, action: 'delete' | 'edit', ig, fb, message, by: 'desktop' | 'phone', at, done? }
+     The computer does its own at once (done is filled in); the phone's wait for the publisher,
+     which writes the outcome to results._requests[id]. */
+  function addRequests(list, add) {
+    const out = (list || []).slice();
+    for (const q of [].concat(add || [])) {
+      const i = out.findIndex(x => x.id === q.id);
+      if (i >= 0) out[i] = { ...out[i], ...q }; else out.push(q);
+    }
+    return out.slice(-300);
+  }
+  const outcome = (q, results) => q.done || ((results || {})._requests || {})[q.id] || null;
+  function pendingRequests(list, results) { return (list || []).filter(q => !outcome(q, results)); }
+  /* Per post: { ig: 'down'|'pending'|'failed', fb: …, downAt, text, textState: 'ok'|'pending'|'failed', error } */
+  function manageState(list, results) {
+    const out = {};
+    for (const q of list || []) {
+      const m = out[q.postId] = out[q.postId] || {};
+      const d = outcome(q, results);
+      if (q.action === 'delete') {
+        for (const k of ['ig', 'fb']) {
+          if (!q[k] || m[k] === 'down') continue;
+          if (!d) m[k] = 'pending';
+          else if (d[k] && d[k].ok) { m[k] = 'down'; m.downAt = d.at || q.at; }
+          else { m[k] = 'failed'; m.error = (d[k] && d[k].error) || ''; }
+        }
+      } else if (q.action === 'edit') {
+        m.text = q.message;
+        m.textState = !d ? 'pending' : d.fb && d.fb.ok ? 'ok' : 'failed';
+        if (d && d.fb && !d.fb.ok) m.error = d.fb.error || '';
+      }
+    }
+    return out;
+  }
+  /* Is the post gone from every platform it went up on? */
+  function isDown(results, p, m) {
+    const r = (results || {})[p.id] || {};
+    if (!m || (!r.igId && !r.fbId)) return false;
+    return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down');
+  }
+
+  return { owner, mergeQueue, update, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
 });

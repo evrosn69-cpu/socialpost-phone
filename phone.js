@@ -30,7 +30,14 @@ const W = {
     noPlatform: 'Διάλεξε Instagram ή Facebook.', pastTime: 'Η ώρα αυτή έχει περάσει.', preparing: 'Ετοιμάζει φωτογραφίες', uploading: 'Ανεβαίνει στο cloud',
     upPhoto: (a, b) => `Φωτογραφία ${a} από ${b}`, upQueue: 'Ουρά και πρόγραμμα', queuedOk: w => `Μπήκε στην ουρά ✓ · ${w}`,
     wfErr: m => `Μπήκε στην ουρά, αλλά το πρόγραμμα δεν ενημερώθηκε (${m}). Δώσε στο token και «Workflows: Read and write».`,
-    clientInPost: c => `Προσοχή: το όνομα του πελάτη (${c}) υπάρχει ακόμα στο κείμενο. Σβήσ' το πριν το βάλεις στην ουρά.`,
+    privateLbl: '🔒 Όχι στο website', privateTip: 'Δεν μπαίνει στην ιστοσελίδα σου: προστίθεται το #private στο τέλος', privateBadge: 'Όχι στο website (#private)',
+    fixText: '✏ Διόρθωσε κείμενο', takeDown: '⤓ Κατέβασε το post', fbNowPhone: 'Αλλάζει σε ~1 λεπτό, όταν πατήσεις «Αποθήκευση».',
+    igNoEdit: 'Δεν αλλάζει από εφαρμογές: πάτα «Αντιγραφή και άνοιγμα», μετά ⋯ → Επεξεργασία → Επικόλληση.', copyOpenIg: '📋 Αντιγραφή και άνοιγμα Instagram',
+    saveFb: 'Αποθήκευση στο Facebook', copied: 'Αντιγράφηκε. Στο Instagram: ⋯ → Επεξεργασία → Επικόλληση.', downFrom: n => `Από πού να κατέβει το «${n}»;`, downBtn: '⤓ Κατέβασε',
+    downWarn: 'Αυτό δεν αναιρείται. Το post μένει στο «Ανέβηκαν» με την ένδειξη «κατέβηκε», και μπορείς να το ξαναβάλεις στην ουρά.',
+    downMark: d => `⤓ κατέβηκε · ${d}`, downPending: '⤓ κατεβαίνει…', textPending: 'Το Facebook αλλάζει σε ~1 λεπτό.', againQueue: '☁ Ξανά στην ουρά', againDone: 'Μπήκε στο «Νέο», έτοιμο για αλλαγές και ουρά.',
+    reqSent: 'Στάλθηκε · γίνεται σε ~1 λεπτό.', needActions: 'Το token του κινητού θέλει και την άδεια «Actions: Read and write» (GitHub → Settings → Developer settings → το token σου).',
+    changeText: '✏ Άλλαξε κείμενο', changeTime: '🕑 Άλλαξε ώρα', save: 'Αποθήκευση', changed: 'Άλλαξε.', downloading: 'Κατεβάζει τις φωτογραφίες…', draftBusy: 'Τελείωσε ή σβήσε πρώτα το post που φτιάχνεις.',
     titleEdit: 'Τίτλος (μόνο στην εφαρμογή)', clientPh: 'Πελάτης', titlePh: 'Τίτλος', ok: 'OK',
     aiLimit: 'Το δωρεάν όριο του Gemini για σήμερα τελείωσε. Δοκίμασε αργότερα ή γράψε το κείμενο μόνος σου.', aiErr: 'Το AI δεν απάντησε: ', noKey: 'Βάλε το κλειδί του Gemini στις Ρυθμίσεις.',
     searchPh: '🔍 Αναζήτηση (π.χ. JET24, stickers)', noPosted: 'Δεν έχει ανέβει τίποτα ακόμα.', noMatch: 'Δεν βρέθηκε τίποτα.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
@@ -62,7 +69,14 @@ const W = {
     noPlatform: 'Choose Instagram or Facebook.', pastTime: 'That time has passed.', preparing: 'Preparing photos', uploading: 'Uploading to the cloud',
     upPhoto: (a, b) => `Photo ${a} of ${b}`, upQueue: 'Queue and schedule', queuedOk: w => `Queued ✓ · ${w}`,
     wfErr: m => `Queued, but the schedule was not updated (${m}). Give the token "Workflows: Read and write" too.`,
-    clientInPost: c => `Careful: the client's name (${c}) is still in the text. Delete it before you queue the post.`,
+    privateLbl: '🔒 Not on the website', privateTip: 'Kept off your website: #private is added at the end', privateBadge: 'Not on the website (#private)',
+    fixText: '✏ Fix the text', takeDown: '⤓ Take the post down', fbNowPhone: 'Changes in ~1 minute when you press “Save”.',
+    igNoEdit: 'Apps cannot change it: press “Copy and open”, then ⋯ → Edit → Paste.', copyOpenIg: '📋 Copy and open Instagram',
+    saveFb: 'Save to Facebook', copied: 'Copied. On Instagram: ⋯ → Edit → Paste.', downFrom: n => `Where should “${n}” be taken down from?`, downBtn: '⤓ Take down',
+    downWarn: 'This cannot be undone. The post stays in “Posted” marked “taken down”, and you can put it back in the queue.',
+    downMark: d => `⤓ taken down · ${d}`, downPending: '⤓ being taken down…', textPending: 'Facebook changes in ~1 minute.', againQueue: '☁ Back to the queue', againDone: 'Added to “New”, ready for changes and the queue.',
+    reqSent: 'Sent · done in ~1 minute.', needActions: 'The phone token also needs the “Actions: Read and write” permission (GitHub → Settings → Developer settings → your token).',
+    changeText: '✏ Change the text', changeTime: '🕑 Change the time', save: 'Save', changed: 'Changed.', downloading: 'Downloading the photos…', draftBusy: 'Finish or delete the post you are making first.',
     titleEdit: 'Title (only in the app)', clientPh: 'Client', titlePh: 'Title', ok: 'OK',
     aiLimit: "Gemini's free limit for today is used up. Try later or write the text yourself.", aiErr: 'The AI did not answer: ', noKey: 'Put the Gemini key in Settings.',
     searchPh: '🔍 Search (e.g. JET24, stickers)', noPosted: 'Nothing posted yet.', noMatch: 'Nothing found.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
@@ -89,10 +103,10 @@ function fmtTime(iso) {
 const loadCfg = () => { try { return JSON.parse(localStorage.getItem('sp.cfg')) || {}; } catch { return {}; } };
 const P = {
   cfg: Object.assign({ owner: '', queueRepo: 'socialpost-queue', imagesRepo: 'socialpost-images', token: '', geminiKey: '', lang: '', model: '' }, loadCfg()),
-  shared: null, queue: { posts: [], removed: [] }, results: {}, loadedAt: 0, online: false,
+  shared: null, queue: { posts: [], removed: [] }, results: {}, requests: [], loadedAt: 0, online: false,
   tab: 'queue', d: null, cur: 0, edit: null, etab: 'colours', panelLow: false, busy: {}, search: ''
 };
-try { const c = JSON.parse(localStorage.getItem('sp.cache')); if (c) { P.shared = c.shared; P.queue = c.queue || P.queue; P.results = c.results || {}; } } catch { /* first time */ }
+try { const c = JSON.parse(localStorage.getItem('sp.cache')); if (c) { P.shared = c.shared; P.queue = c.queue || P.queue; P.results = c.results || {}; P.requests = c.requests || []; } } catch { /* first time */ }
 const saveCfg = () => localStorage.setItem('sp.cfg', JSON.stringify(P.cfg));
 const ready = () => !!(P.cfg.owner && P.cfg.token && P.cfg.queueRepo && P.cfg.imagesRepo);
 const qRepo = () => `${P.cfg.owner}/${P.cfg.queueRepo}`;
@@ -155,13 +169,13 @@ async function updateQueue(fn) {
 async function updateSchedule(posts) {
   return putIfChanged(qRepo(), '.github/workflows/publish.yml', S.workflowYaml(CM.pendingTimes(posts, P.results), new Date()), 'SocialPost schedule (phone)');
 }
-function cacheCloud() { try { localStorage.setItem('sp.cache', JSON.stringify({ shared: P.shared, queue: P.queue, results: P.results })); } catch { /* full */ } }
+function cacheCloud() { try { localStorage.setItem('sp.cache', JSON.stringify({ shared: P.shared, queue: P.queue, results: P.results, requests: P.requests })); } catch { /* full */ } }
 async function loadCloud(showErr) {
   if (!ready()) return;
   try {
-    const [shared, q, results] = await Promise.all([getJson(qRepo(), 'shared.json', null), getJson(qRepo(), 'queue.json', { posts: [], removed: [] }), getJson(qRepo(), 'results.json', {})]);
+    const [shared, q, results, rq] = await Promise.all([getJson(qRepo(), 'shared.json', null), getJson(qRepo(), 'queue.json', { posts: [], removed: [] }), getJson(qRepo(), 'results.json', {}), getJson(qRepo(), 'requests.json', { list: [] })]);
     if (shared) P.shared = shared;
-    P.queue = { posts: q.posts || [], removed: q.removed || [] }; P.results = results || {};
+    P.queue = { posts: q.posts || [], removed: q.removed || [] }; P.results = results || {}; P.requests = rq.list || [];
     P.loadedAt = Date.now(); P.online = true; cacheCloud();
     if (P.d) markDups();
   } catch (e) { P.online = false; if (showErr) toast(t('refreshFail') + e.message, { bad: true }); }
@@ -185,7 +199,7 @@ const DB = {
   get(k) { return this.run('readonly', s => s.get(k)).catch(() => null); },
   del(k) { return this.run('readwrite', s => s.delete(k)).catch(() => null); }
 };
-const META_KEYS = ['id', 'aspect', 'note', 'bilingual', 'caption', 'captionEl', 'hashtags', 'title', 'client', 'titleManual', 'alts', 'platforms', 'manual', 'time', 'step'];
+const META_KEYS = ['id', 'aspect', 'note', 'bilingual', 'caption', 'captionEl', 'hashtags', 'title', 'client', 'titleManual', 'alts', 'platforms', 'private', 'manual', 'time', 'step'];
 let draftTimer = null;
 function saveDraft() {
   clearTimeout(draftTimer);
@@ -206,7 +220,7 @@ async function restoreDraft() {
   if (d.photos.length) { P.d = d; markDups(); }
 }
 async function discardDraft() {
-  if (P.d) for (const p of P.d.photos) DB.del('ph:' + p.id);
+  if (P.d) for (const p of P.d.photos) { DB.del('ph:' + p.id); DB.del('orig:' + p.id); }
   DB.del('draft'); P.d = null; P.edit = null; P.cur = 0;
 }
 
@@ -264,6 +278,8 @@ async function addFiles(files) {
       ph.hashes = photoHashes(ph.prev);
       look(ph, !!(st && st.autoApply !== false));
       await DB.put('ph:' + ph.id, await toBlob(full, 0.92));
+      // the original file too: the posted photo is made from it (all its pixels), one photo at a time
+      await DB.put('orig:' + ph.id, f).catch(() => null);
       P.d.photos.push(ph);
     } catch { toast(t('notOpened', P.d.photos.length + 1), { bad: true }); }
     P.prog.done++; updProg();
@@ -273,7 +289,7 @@ async function addFiles(files) {
 }
 function newDraft() {
   P.d = { id: uid('m'), aspect: '4:5', note: '', bilingual: P.shared?.settings?.greekDefault !== false, caption: '', captionEl: '', hashtags: '', title: '', client: '', titleManual: false,
-    alts: [], platforms: { ig: true, fb: true }, manual: false, time: null, step: 'photos', photos: [] };
+    alts: [], platforms: { ig: true, fb: true }, private: false, manual: false, time: null, step: 'photos', photos: [] };
 }
 /* duplicate check against what was posted (computer + phone) and what waits in the queue */
 function markDups() {
@@ -306,17 +322,48 @@ function drawTo(cv, ph, withColours, margin, quick) {
   }
   return { r0, r };
 }
-async function renderOut(ph, aspect, maxW) {
-  const o = I.outputSize(aspect); let W2 = o.w, H2 = o.h;
-  if (maxW && W2 > maxW) { H2 = Math.round(H2 * maxW / W2); W2 = maxW; }
-  const c = canvasOf(W2, H2); const x = c.getContext('2d', { willReadFrequently: true });
-  x.imageSmoothingQuality = 'high';
-  I.drawCropped(x, maxW ? ph.prev : ph.img, ph.w, ph.h, I.cropRect(ph.w, ph.h, ph.crop), W2, H2);
-  const img = x.getImageData(0, 0, W2, H2); I.applyAdj(img.data, ph.adj);
-  if (ph.adj.sharp) I.sharpen(img.data, W2, H2, ph.adj.sharp);
+/* Small copy for the AI (maxW), or the posted photo: from the original file (all its pixels), as wide as the
+   platform takes (Instagram 1440, Facebook 2048), with light sharpening after the resize. */
+async function renderOut(ph, aspect, maxW, platW) {
+  if (maxW) {
+    const o = I.outputSize(aspect); let W2 = o.w, H2 = o.h;
+    if (W2 > maxW) { H2 = Math.round(H2 * maxW / W2); W2 = maxW; }
+    const c = canvasOf(W2, H2); const x = c.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingQuality = 'high';
+    I.drawCropped(x, ph.prev, ph.w, ph.h, I.cropRect(ph.w, ph.h, ph.crop), W2, H2);
+    const img = x.getImageData(0, 0, W2, H2); I.applyAdj(img.data, ph.adj);
+    if (ph.adj.sharp) I.sharpen(img.data, W2, H2, ph.adj.sharp);
+    x.putImageData(img, 0, 0);
+    return toBlob(c, 0.8);
+  }
+  const src = await sourceOf(ph);
+  const r = I.cropRect(src.w, src.h, ph.crop);
+  const sz = I.finalSize(aspect, r.w, platW || I.IG_W);
+  const c = I.renderCrop(canvasOf, src.img, src.w, src.h, r, sz.w, sz.h);
+  const x = c.getContext('2d', { willReadFrequently: true });
+  const img = x.getImageData(0, 0, sz.w, sz.h); I.applyAdj(img.data, ph.adj);
+  I.sharpen(img.data, sz.w, sz.h, (ph.adj.sharp || 0) + I.outSharp(sz.w / r.w));
   x.putImageData(img, 0, 0);
-  return toBlob(c, maxW ? 0.8 : 0.92);
+  let b;
+  for (const q of [0.95, 0.92, 0.88, 0.84, 0.8]) { b = await toBlob(c, q); if (b.size <= (platW === I.FB_W ? 4e6 : 8e6)) break; }
+  c.width = 0; c.height = 0;
+  return b;
 }
+/* The original photo (all its pixels) if it was kept, else the working copy. */
+async function sourceOf(ph) {
+  const blob = await DB.get('orig:' + ph.id).catch(() => null);
+  if (blob) {
+    try { const im = await loadImg(blob); if (im.naturalWidth >= ph.img.width) return { img: im, w: im.naturalWidth, h: im.naturalHeight }; } catch { /* use the working copy */ }
+  }
+  return { img: ph.img, w: ph.w, h: ph.h };
+}
+/* Is there a bigger Facebook copy to make? */
+async function needsFb(ph, aspect) {
+  const src = await sourceOf(ph); const w = I.cropRect(src.w, src.h, ph.crop).w;
+  return I.finalSize(aspect, w, I.FB_W).w > I.finalSize(aspect, w, I.IG_W).w;
+}
+/* The text that is posted (+ #private when it stays off the website). */
+function postText(d) { return TX.finalText(d.caption, d.bilingual ? d.captionEl : '', d.hashtags, shopTags(), 8, d.private ? TX.PRIVATE_TAG : ''); }
 function thumbUrl(ph, w) {
   const h = Math.round(w / I.aspectRatio(ph.crop.aspect));
   const c = canvasOf(w, h); drawTo(c, ph, true, 0, true);
@@ -356,25 +403,30 @@ async function writeCaption() {
     const imgs = []; for (const ph of pics) imgs.push(await blobB64(await renderOut(ph, d.aspect, 640)));
     const s0 = P.shared?.settings || {};
     const glossary = P.shared?.glossary || [];
-    const prompt = TX.captionPrompt(d.note, { greek: d.bilingual, city: s0.city, cityEl: s0.cityEl, keywords: s0.keywords, images: pics.length, glossary, titleLang: lang() });
+    const known = d.titleManual ? (d.client || '') : undefined;
+    const prompt = TX.captionPrompt(d.note, { greek: d.bilingual, city: s0.city, cityEl: s0.cityEl, keywords: s0.keywords, images: pics.length, glossary, titleLang: lang(), client: known });
     const ask = async pr => TX.parseCaption(await gemini(model, pr, imgs));
     let c = await ask(prompt);
     if (!c || !c.caption) throw new Error('empty answer');
+    // the shop's own words and the client's name must be there; ask once more if needed
     const found = TX.glossaryMatches(d.note, glossary);
-    const client = d.titleManual ? d.client : (c.client || d.client || '');
-    const problems = x => TX.missingTerms(x, found, d.bilingual).length + TX.clientLeaks(x, client).length;
+    const clientOf = x => known ?? x.client ?? '';
+    const noClient = x => clientOf(x) && !TX.hasWord(x.caption, clientOf(x)) ? 1 : 0;
+    const badTitle = x => !d.titleManual && !TX.titleInLang(x.title, lang()) ? 1 : 0;
+    const problems = x => TX.missingTerms(x, found, d.bilingual).length + noClient(x) + badTitle(x);
     if (problems(c)) {
-      const miss = TX.missingTerms(c, found, d.bilingual), leak = TX.clientLeaks(c, client);
+      const miss = TX.missingTerms(c, found, d.bilingual);
       const extra = [miss.length ? `IMPORTANT: a previous answer forgot these required words: ${miss.map(w => `"${w}"`).join(', ')}. Use them exactly.` : '',
-        leak.length ? `IMPORTANT: never write the client's name "${client}" in caption, caption_el, hashtags or alt_texts.` : ''].filter(Boolean).join('\n');
+        noClient(c) ? `IMPORTANT: the sentence must say "for ${clientOf(c)}".` : '',
+        badTitle(c) ? `IMPORTANT: the "title" must be written in ${lang() === 'en' ? 'English' : 'Greek'}.` : ''].filter(Boolean).join('\n');
       const again = await ask(prompt + '\n' + extra).catch(() => null);
       if (again && again.caption && problems(again) < problems(c)) c = { ...again, title: again.title || c.title, client: again.client || c.client };
     }
-    c.hashtags = TX.dropClientTags(c.hashtags, client);
-    if (!d.titleManual) { if (c.title) d.title = c.title; d.client = c.client || ''; }
+    const client = clientOf(c);
+    c.hashtags = TX.withClientTag(c.hashtags.filter(x => x !== TX.clientTag(c.client)), client);
+    if (!d.titleManual) { if (c.title) d.title = c.title; d.client = client; }
     d.caption = c.caption; d.captionEl = c.captionEl || ''; d.hashtags = c.hashtags.join(' ');
     d.alts = pics.map((_, i) => c.altTexts[i] || d.alts[i] || '');
-    d.leak = TX.clientLeaks(c, client).length ? client : '';
     saveDraft();
   } catch (e) {
     toast(e.status === 429 || /quota|exhausted|rate/i.test(e.message) ? t('aiLimit') : t('aiErr') + e.message, { bad: true });
@@ -395,20 +447,22 @@ async function sendToQueue() {
   const n = Math.min(10, d.photos.length);
   P.busy.q = { phase: 'prep', done: 0, total: n }; render();
   try {
-    const blobs = [];
-    for (const ph of d.photos.slice(0, 10)) { blobs.push(await renderOut(ph, d.aspect)); P.busy.q.done++; updProg(); }
-    P.busy.q = { phase: 'up', done: 0, total: n + 2, photos: n }; updProg();
-    const branch = P.shared?.imagesBranch || 'main', stamp = Date.now().toString(36), urls = [];
-    for (let i = 0; i < blobs.length; i++) {
-      const path = `posts/${d.id}/${stamp}-${i + 1}.jpg`;
-      await putFile(iRepo(), path, await blobB64(blobs[i]), 'Images for ' + d.id);
-      urls.push(`https://raw.githubusercontent.com/${iRepo()}/${branch}/${path}`);
+    const blobs = [], fbBlobs = [];
+    for (const ph of d.photos.slice(0, 10)) {
+      blobs.push(await renderOut(ph, d.aspect, 0, I.IG_W));
+      fbBlobs.push(d.platforms.fb && await needsFb(ph, d.aspect) ? await renderOut(ph, d.aspect, 0, I.FB_W) : null);
       P.busy.q.done++; updProg();
     }
+    const nFb = fbBlobs.filter(Boolean).length;
+    P.busy.q = { phase: 'up', done: 0, total: n + nFb + 2, photos: n + nFb }; updProg();
+    const branch = P.shared?.imagesBranch || 'main', stamp = Date.now().toString(36), urls = [], urlsFb = [];
+    const up = async (blob, path, msg) => { await putFile(iRepo(), path, await blobB64(blob), msg); P.busy.q.done++; updProg(); return `https://raw.githubusercontent.com/${iRepo()}/${branch}/${path}`; };
+    for (let i = 0; i < blobs.length; i++) urls.push(await up(blobs[i], `posts/${d.id}/${stamp}-${i + 1}.jpg`, 'Images for ' + d.id));
+    for (let i = 0; i < blobs.length; i++) urlsFb.push(fbBlobs[i] ? await up(fbBlobs[i], `posts/${d.id}/${stamp}-${i + 1}-fb.jpg`, 'Facebook images for ' + d.id) : urls[i]);
     const post = {
-      id: d.id, from: 'phone', time: d.manual ? new Date(d.time).toISOString() : null, platforms: { ...d.platforms }, retry: 0, images: urls,
-      alts: d.photos.slice(0, 10).map((_, i) => d.alts[i] || ''),
-      caption: TX.finalText(d.caption, d.bilingual ? d.captionEl : '', d.hashtags, shopTags()),
+      id: d.id, from: 'phone', time: d.manual ? new Date(d.time).toISOString() : null, platforms: { ...d.platforms }, retry: 0, images: urls, imagesFb: urlsFb,
+      alts: d.photos.slice(0, 10).map((_, i) => d.alts[i] || ''), private: !!d.private,
+      caption: postText(d),
       title: d.title || '', client: d.client || '', text: d.caption, textEl: d.bilingual ? d.captionEl : '', hashtags: d.hashtags,
       hashes: d.photos.slice(0, 10).map(p => p.hashes || [])
     };
@@ -450,6 +504,7 @@ function render() {
   else if (P.tab === 'new') { if (P.edit !== null && P.d?.photos[P.edit]) renderEdit(); else if (P.d?.step === 'text') renderText(); else renderPhotos(); }
   else if (P.tab === 'posted') renderPosted();
   else renderSettings();
+  armBack();
 }
 function renderTabs() {
   const hide = P.tab === 'new' && P.edit !== null;
@@ -479,11 +534,13 @@ function renderQueue() {
   const taken = new Set(posts.map(p => new Date(p.time).getTime()));
   const free = S.slotTimes(slots(), new Date(now.getTime() + 10 * 60000), 3).filter(x => !taken.has(x.getTime())).slice(0, 2);
   const last = posts.filter(isDone).sort((a, b) => new Date(postedAt(b)) - new Date(postedAt(a)))[0];
+  const ms = mstate();
   const item = p => {
     const r = P.results[p.id] || {};
     const bad = (r.igError || r.fbError) && !isDone(p);
-    return `<button class="card qi" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}></span><span class="t">${gcl(p)}<span class="nm">${esc(pname(p))}</span>
-      ${isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))} ✓</span>` : `<span class="tm">${esc(fmtTime(p.time))}</span>`}
+    const dn = isDone(p) && CM.isDown(P.results, p, ms[p.id]);
+    return `<button class="card qi ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}></span><span class="t">${gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}</span>
+      ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))} ✓</span>` : `<span class="tm">${esc(fmtTime(p.time))}</span>`}
       <span class="ell">${esc(p.text || p.caption || '')}</span>
       ${bad ? `<span class="hint bad">✗ ${esc(t('failed'))}</span>` : isDone(p) ? '' : `<span class="src">${owner(p) === 'phone' ? '📱' : '💻'} ${esc(owner(p) === 'phone' ? t('fromPhone') : t('fromPc'))}</span>`}</span></button>`;
   };
@@ -496,24 +553,179 @@ function renderQueue() {
   main.querySelectorAll('[data-post]').forEach(b => b.onclick = () => openPost(posts.find(p => p.id === b.dataset.post)));
 }
 
+const mstate = () => CM.manageState(P.requests, P.results);
+const privB = p => p.private ? ` <span class="privb" title="${esc(t('privateBadge'))}">🔒</span>` : '';
 function openPost(p) {
   if (!p) return;
   const r = P.results[p.id] || {}, done = isDone(p), mine = owner(p) === 'phone';
+  const m = mstate()[p.id] || {}, down = CM.isDown(P.results, p, m);
+  const pill = (k, name) => {
+    if (!p.platforms?.[k]) return '';
+    if (m[k] === 'down') return `<span class="pill n">${name} ⤓</span>`;
+    if (m[k] === 'pending') return `<span class="pill n">${name} ${esc(t('downPending'))}</span>`;
+    const id = r[k + 'Id'], err = r[k + 'Error'];
+    return `<span class="pill ${id ? 'ok' : err ? 'bad' : 'n'}">${name} ${id ? '✓' : err ? '✗' : ''}</span>`;
+  };
+  const up = k => r[k + 'Id'] && m[k] !== 'down' && m[k] !== 'pending';
   openSheet(`<button class="grab" data-close></button>
-    <div class="stripv">${(p.images || []).map((_, i) => `<div ${cover(p, i)}></div>`).join('')}</div>
-    <div>${gcl(p)}<div class="ttl mid">${esc(pname(p))}</div>
-      <div class="${done ? 'when' : 'hint'}">${esc(done ? t('postedOn', fmtTime(postedAt(p))) : t('waitingFor', fmtTime(p.time)))} · ${mine ? '📱 ' + esc(t('fromPhone')) : '💻 ' + esc(t('fromPc'))}</div></div>
-    <div class="row">${p.platforms?.ig ? `<span class="pill ${r.igId ? 'ok' : r.igError ? 'bad' : 'n'}">Instagram ${r.igId ? '✓' : r.igError ? '✗' : ''}</span>` : ''}${p.platforms?.fb ? `<span class="pill ${r.fbId ? 'ok' : r.fbError ? 'bad' : 'n'}">Facebook ${r.fbId ? '✓' : r.fbError ? '✗' : ''}</span>` : ''}</div>
+    <div class="stripv ${down ? 'down' : ''}">${(p.images || []).map((_, i) => `<div ${cover(p, i)} data-view="${i}"></div>`).join('')}</div>
+    <div>${gcl(p)}<div class="ttl mid">${esc(pname(p))}${privB(p)}</div>
+      <div class="${done ? 'when' : 'hint'}">${esc(done ? t('postedOn', fmtTime(postedAt(p))) : t('waitingFor', fmtTime(p.time)))} · ${mine ? '📱 ' + esc(t('fromPhone')) : '💻 ' + esc(t('fromPc'))}</div>
+      ${down ? `<div class="hint">${esc(t('downMark', fmtTime(m.downAt)))}</div>` : ''}</div>
+    <div class="row" style="flex-wrap:wrap">${pill('ig', 'Instagram')}${pill('fb', 'Facebook')}</div>
     ${r.igError || r.fbError ? `<div class="hint bad">${esc([r.igError, r.fbError].filter(Boolean).join(' · '))}</div>` : ''}
-    <div class="ro">${esc(p.caption || '')}</div>
-    ${done && r.igId ? `<button class="big" id="oIg">${esc(t('openIg'))}</button>` : ''}
-    ${done && r.fbId ? `<button class="big" id="oFb">${esc(t('openFb'))}</button>` : ''}
-    ${!done && mine ? `<button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
+    ${m.error && (m.ig === 'failed' || m.fb === 'failed' || m.textState === 'failed') ? `<div class="hint bad">${esc(m.error)}</div>` : ''}
+    ${m.textState === 'pending' ? `<div class="hint">${esc(t('textPending'))}</div>` : ''}
+    <div class="ro pre">${esc(m.text || p.caption || '')}</div>
+    ${done && !down && up('ig') ? `<button class="big" id="oIg">${esc(t('openIg'))}</button>` : ''}
+    ${done && !down && up('fb') ? `<button class="big" id="oFb">${esc(t('openFb'))}</button>` : ''}
+    ${done && !down && (up('ig') || up('fb')) ? `<button class="big" id="fixT">${esc(t('fixText'))}</button><button class="big danger" id="tDown">${esc(t('takeDown'))}</button>` : ''}
+    ${down ? `<button class="big primary" id="againQ">${esc(t('againQueue'))}</button>` : ''}
+    ${!done && mine ? `<button class="big" id="chT">${esc(t('changeText'))}</button><button class="big" id="chW">${esc(t('changeTime'))}</button><button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
     ${!done && !mine ? `<div class="hint">${esc(t('pcOnly'))}</div>` : ''}
-    <button class="big" data-close>${esc(t('close'))}</button>`);
+    <button class="big" data-close>${esc(t('close'))}</button>`, () => {
+    document.querySelectorAll('#sheetIn [data-view]').forEach(v => v.onclick = () => viewPhotos(p.images || [], +v.dataset.view));
+  });
   if ($('#oIg')) $('#oIg').onclick = () => window.open(r.igLink || 'https://www.instagram.com/', '_blank');
   if ($('#oFb')) $('#oFb').onclick = () => window.open(r.fbLink || `https://www.facebook.com/${r.fbId}`, '_blank');
   if ($('#rmPost')) $('#rmPost').onclick = () => removeOwn(p);
+  if ($('#fixT')) $('#fixT').onclick = () => fixText(p);
+  if ($('#tDown')) $('#tDown').onclick = () => takeDown(p);
+  if ($('#againQ')) $('#againQ').onclick = () => againToQueue(p);
+  if ($('#chT')) $('#chT').onclick = () => changeText(p);
+  if ($('#chW')) $('#chW').onclick = () => changeTime(p);
+}
+
+/* ---------- posted posts: fix the text, take down (through the publisher, ~1 minute) ---------- */
+async function addRequest(req) {
+  for (let i = 0; ; i++) {
+    const old = await getFile(qRepo(), 'requests.json');
+    let j = { list: [] };
+    try { const s = await readText(qRepo(), 'requests.json', old); if (s) j = JSON.parse(s); } catch { /* broken: start again */ }
+    const list = CM.addRequests(j.list, req);
+    const text = JSON.stringify({ updated: new Date().toISOString(), list }, null, 2);
+    try {
+      await gh(`/repos/${qRepo()}/contents/requests.json`, { method: 'PUT', body: JSON.stringify({ message: 'SocialPost edit / take-down (phone)', content: b64e(text), sha: old?.sha }) });
+      P.requests = list; cacheCloud(); return;
+    } catch (e) { if ((e.status === 409 || e.status === 422) && i < 3) { await pause(800 * (i + 1)); continue; } throw e; }
+  }
+}
+/* Starts the publisher now, instead of waiting for the next scheduled run. */
+async function runPublisher() {
+  if (!P.qBranch) { try { P.qBranch = (await gh(`/repos/${qRepo()}`)).default_branch || 'main'; } catch { P.qBranch = 'main'; } }
+  await gh(`/repos/${qRepo()}/actions/workflows/publish.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: P.qBranch }) });
+}
+async function sendRequest(req) {
+  await addRequest(req);
+  try { await runPublisher(); toast(t('reqSent')); }
+  catch (e) { toast(e.status === 403 || e.status === 404 ? t('needActions') : t('refreshFail') + e.message, { bad: true, ms: 10000 }); }
+  // look again when the publisher has had time to do it
+  setTimeout(() => loadCloud(false), 75000);
+}
+function fixText(p) {
+  const r = P.results[p.id] || {}, m = mstate()[p.id] || {};
+  const canFb = r.fbId && m.fb !== 'down', canIg = r.igId && m.ig !== 'down';
+  openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('fixText'))}</div>
+    <textarea id="fxT" rows="10">${esc(m.text || p.caption || '')}</textarea>
+    ${canFb ? `<div class="field note"><b>Facebook</b> · ${esc(t('fbNowPhone'))}</div>` : ''}
+    ${canIg ? `<div class="field note"><b>Instagram</b> · ${esc(t('igNoEdit'))}</div><button class="big" id="fxCopy">${esc(t('copyOpenIg'))}</button>` : ''}
+    ${canFb ? `<button class="big primary" id="fxSave">${esc(t('saveFb'))}</button>` : ''}
+    <button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
+    if ($('#fxCopy')) $('#fxCopy').onclick = async () => {
+      try { await navigator.clipboard.writeText($('#fxT').value); toast(t('copied')); } catch { $('#fxT').select(); document.execCommand('copy'); toast(t('copied')); }
+      window.open(r.igLink || 'https://www.instagram.com/', '_blank');
+    };
+    if ($('#fxSave')) $('#fxSave').onclick = async () => {
+      $('#fxSave').disabled = true;
+      try {
+        await sendRequest({ id: uid('r'), postId: p.id, action: 'edit', fb: true, message: $('#fxT').value, by: 'phone', at: new Date().toISOString() });
+        closeSheet(); render();
+      } catch (e) { $('#fxSave').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
+    };
+  });
+}
+function takeDown(p) {
+  const r = P.results[p.id] || {}, m = mstate()[p.id] || {};
+  const ig = r.igId && m.ig !== 'down', fb = r.fbId && m.fb !== 'down';
+  openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('takeDown'))}</div>
+    <div class="hint">${esc(t('downFrom', pname(p)))}</div>
+    ${ig ? '<label class="chk"><input type="checkbox" id="dIg" checked> Instagram</label>' : ''}
+    ${fb ? '<label class="chk"><input type="checkbox" id="dFb" checked> Facebook</label>' : ''}
+    <div class="warnbox">${esc(t('downWarn'))}</div>
+    <button class="big danger fill" id="dGo">${esc(t('downBtn'))}</button>
+    <button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
+    const upd = () => { $('#dGo').disabled = !($('#dIg')?.checked || $('#dFb')?.checked); };
+    document.querySelectorAll('#sheetIn input[type=checkbox]').forEach(x => x.onchange = upd);
+    $('#dGo').onclick = async () => {
+      $('#dGo').disabled = true;
+      try {
+        await sendRequest({ id: uid('r'), postId: p.id, action: 'delete', ig: !!$('#dIg')?.checked, fb: !!$('#dFb')?.checked, by: 'phone', at: new Date().toISOString() });
+        closeSheet(); render();
+      } catch (e) { $('#dGo').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
+    };
+  });
+}
+/* After a take-down: the post comes back as a new post in "New" (photos from the cloud, already corrected). */
+async function againToQueue(p) {
+  if (P.d && P.d.photos.length) { toast(t('draftBusy'), { bad: true }); return; }
+  closeSheet(); toast(t('downloading'));
+  try {
+    newDraft();
+    const d = P.d;
+    Object.assign(d, { aspect: '4:5', note: '', bilingual: !!p.textEl, caption: p.text || '', captionEl: p.textEl || '', hashtags: p.hashtags || '', title: p.title || '', client: p.client || '',
+      titleManual: !!(p.title || p.client), platforms: { ...(p.platforms || { ig: true, fb: true }) }, private: !!p.private, alts: (p.alts || []).slice(), step: 'photos' });
+    const urls = (p.images || []).slice(0, 10);
+    for (let i = 0; i < urls.length; i++) {
+      const res = await fetch(urls[i], { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status);
+      const blob = await res.blob(); const im = await loadImg(blob);
+      const full = toCanvas(im, im.naturalWidth, im.naturalHeight);
+      if (!i) d.aspect = Object.keys(I.ASPECTS).reduce((best, k) => Math.abs(I.aspectRatio(k) - full.width / full.height) < Math.abs(I.aspectRatio(best) - full.width / full.height) ? k : best, '4:5');
+      const ph = setImages({ id: uid('p'), name: `${i + 1}.jpg`, adj: I.defaultAdj(), crop: I.defaultCrop(d.aspect) }, full);
+      ph.hashes = (p.hashes || [])[i] || photoHashes(ph.prev);
+      await DB.put('ph:' + ph.id, blob); await DB.put('orig:' + ph.id, blob);
+      d.photos.push(ph);
+    }
+    P.cur = 0; P.tab = 'new'; saveDraft(); markDups(); render(); toast(t('againDone'));
+  } catch (e) { await discardDraft(); render(); toast(t('refreshFail') + e.message, { bad: true }); }
+}
+
+/* ---------- the phone's own queued posts: change the text or the time ---------- */
+async function saveOwn(post, msg) {
+  const posts = await updateQueue(q => CM.update(q, 'phone', (q.posts || []).filter(x => owner(x) === 'phone').map(x => x.id === post.id ? post : x), [], []));
+  updateSchedule(posts).catch(() => null);
+  closeSheet(); render(); toast(msg || t('changed'));
+}
+function changeText(p) {
+  const d = { caption: p.text || '', captionEl: p.textEl || '', bilingual: !!p.textEl, hashtags: p.hashtags || '', private: !!p.private };
+  openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('changeText'))}</div>
+    <label class="lbl">${esc(t('caption'))}</label><textarea id="ctC" rows="8">${esc(d.caption)}</textarea>
+    <label class="lbl">${esc(t('greek'))}</label><textarea id="ctE" class="el" rows="2">${esc(d.captionEl)}</textarea>
+    <label class="lbl">${esc(t('tags'))}</label><textarea id="ctH" class="tags" rows="2">${esc(d.hashtags)}</textarea>
+    <div class="hint">+ ${esc(shopTags())}</div>
+    <div class="row"><button class="pill big priv ${d.private ? 'on' : 'n'}" id="ctP">${esc(t('privateLbl'))}</button></div>
+    <button class="big primary" id="ctOk">${esc(t('save'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
+    $('#ctP').onclick = () => { d.private = !d.private; $('#ctP').classList.toggle('on', d.private); $('#ctP').classList.toggle('n', !d.private); };
+    $('#ctOk').onclick = async () => {
+      d.caption = $('#ctC').value; d.captionEl = $('#ctE').value; d.bilingual = !!d.captionEl.trim(); d.hashtags = $('#ctH').value;
+      if (!d.caption.trim()) { toast(t('noCaption'), { bad: true }); return; }
+      $('#ctOk').disabled = true;
+      try { await saveOwn({ ...p, text: d.caption, textEl: d.bilingual ? d.captionEl : '', hashtags: d.hashtags, private: d.private, caption: postText(d) }); }
+      catch (e) { $('#ctOk').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
+    };
+  });
+}
+function changeTime(p) {
+  openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('changeTime'))}</div>
+    <input type="datetime-local" id="cwT" value="${esc(localInput(p.time))}">
+    <button class="big primary" id="cwOk">${esc(t('ok'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
+    $('#cwOk').onclick = async () => {
+      const v = new Date($('#cwT').value);
+      if (isNaN(v) || v <= new Date()) { toast(t('pastTime'), { bad: true }); return; }
+      $('#cwOk').disabled = true;
+      try { await saveOwn({ ...p, time: v.toISOString() }, t('queuedOk', fmtTime(v.toISOString()))); }
+      catch (e) { $('#cwOk').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
+    };
+  });
 }
 
 /* ---------- new post: photos ---------- */
@@ -552,7 +764,7 @@ function renderPhotos() {
   });
   const move = k => { const j = P.cur + k; [d.photos[P.cur], d.photos[j]] = [d.photos[j], d.photos[P.cur]]; [d.alts[P.cur], d.alts[j]] = [d.alts[j], d.alts[P.cur]]; P.cur = j; saveDraft(); render(); };
   $('#bL').onclick = () => move(-1); $('#bR').onclick = () => move(1);
-  $('#bDel').onclick = () => { const [p] = d.photos.splice(P.cur, 1); d.alts.splice(P.cur, 1); DB.del('ph:' + p.id); if (!d.photos.length) { discardDraft(); } saveDraft(); render(); };
+  $('#bDel').onclick = () => { const [p] = d.photos.splice(P.cur, 1); d.alts.splice(P.cur, 1); DB.del('ph:' + p.id); DB.del('orig:' + p.id); if (!d.photos.length) { discardDraft(); } saveDraft(); render(); };
   $('#bDiscard').onclick = () => openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('discardQ'))}</div>
     <button class="big danger" id="yesD">${esc(t('yesDiscard'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
     $('#yesD').onclick = async () => { closeSheet(); await discardDraft(); render(); };
@@ -714,15 +926,15 @@ function renderText() {
     <div class="gl" id="gl">${found.length ? glossHtml() : ''}</div>
     <div class="row"><button class="big" id="bAi" ${P.busy.ai ? 'disabled' : ''}>${esc(P.busy.ai ? t('writing') : t('write'))}</button><button class="tog ${d.bilingual ? 'on' : ''}" id="bEl">${d.bilingual ? '✓ ' : ''}ΕΛ</button></div>
     ${d.title || d.client ? `<div class="field titlebox" id="tBox"><span style="display:flex;flex-direction:column;flex:1;min-width:0">${d.client ? `<span class="gc">${esc(d.client)}</span>` : ''}<b>${esc(d.title || '—')}</b></span><span class="pen">✎</span></div>` : ''}
-    ${d.leak ? `<div class="warnbox">${esc(t('clientInPost', d.leak))}</div>` : ''}
     <label class="lbl">${esc(t('caption'))}</label>
-    <textarea id="cap" rows="4">${esc(d.caption)}</textarea>
+    <textarea id="cap" rows="9">${esc(d.caption)}</textarea>
     ${d.bilingual ? `<label class="lbl">${esc(t('greek'))}</label><textarea id="capEl" class="el" rows="2">${esc(d.captionEl)}</textarea>` : ''}
     <label class="lbl">${esc(t('tags'))}</label>
     <textarea id="tags" class="tags" rows="2">${esc(d.hashtags)}</textarea>
-    <div class="hint">+ ${esc(tagsHint)}</div>
+    <div class="hint">+ ${esc(tagsHint)}${d.private ? ` <b class="privtag">${TX.PRIVATE_TAG}</b>` : ''}</div>
     <details class="alts"><summary>${esc(t('altTitle', `${nAlt}/${Math.min(10, d.photos.length)}`))}</summary>${d.photos.slice(0, 10).map((_, i) => `<textarea data-alt="${i}" rows="2">${esc(d.alts[i] || '')}</textarea>`).join('')}</details>
     <div class="row"><button class="pill big ${d.platforms.ig ? 'ok' : 'n'}" id="pIg">${d.platforms.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${d.platforms.fb ? 'ok' : 'n'}" id="pFb">${d.platforms.fb ? '✓ ' : ''}Facebook</button><span class="sp"></span><button class="pill acc big" id="pPrev">${esc(t('seeIt'))}</button></div>
+    <div class="row"><button class="pill big priv ${d.private ? 'on' : 'n'}" id="pPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>
     <div class="seg"><button class="${d.manual ? '' : 'on'}" data-when="auto">${esc(t('nextSlot'))}</button><button class="${d.manual ? 'on' : ''}" data-when="manual">${esc(t('myTime'))}</button></div>
     ${d.manual ? `<input type="datetime-local" id="mt" value="${esc(localInput(d.time || nextIso))}">` : `<div class="field row"><span class="hint" style="font-size:15px">${esc(t('when'))}</span><span class="sp"></span><b>${esc(fmtTime(nextIso))}</b></div>`}
     ${P.busy.q ? progHtml() : `<button class="big primary" id="bQ">${esc(t('toQueue'))}</button>`}
@@ -739,6 +951,7 @@ function renderText() {
   $('#pIg').onclick = () => { d.platforms.ig = !d.platforms.ig; saveDraft(); render(); };
   $('#pFb').onclick = () => { d.platforms.fb = !d.platforms.fb; saveDraft(); render(); };
   $('#pPrev').onclick = preview;
+  $('#pPriv').onclick = () => { d.private = !d.private; saveDraft(); render(); };
   document.querySelectorAll('[data-when]').forEach(b => b.onclick = () => { d.manual = b.dataset.when === 'manual'; if (d.manual && !d.time) d.time = nextIso; saveDraft(); render(); });
   if ($('#mt')) $('#mt').onchange = () => { const v = new Date($('#mt').value); if (!isNaN(v)) { d.time = v.toISOString(); saveDraft(); } if (v <= new Date()) toast(t('pastTime'), { bad: true }); };
   if ($('#bQ')) $('#bQ').onclick = sendToQueue;
@@ -756,12 +969,12 @@ function editTitle() {
 /* how it looks on Instagram (phone) */
 function preview() {
   const d = P.d; let i = 0;
-  const text = TX.finalText(d.caption, d.bilingual ? d.captionEl : '', d.hashtags, shopTags());
+  const text = postText(d);
   const cut = text.length > 125;
   const fmt = s => esc(s).replace(/(#[\p{L}\p{N}_]+)/gu, '<span class="tg">$1</span>');
   openSheet(`<button class="grab" data-close></button>
     <div class="ig"><div class="hd"><span class="av"></span>cyprus_graphics_prints</div>
-      <div class="car"><canvas id="pvc"></canvas></div>
+      <div class="car"><canvas id="pvc"></canvas><button class="vw-open" id="pvBig" aria-label="zoom">⤢</button></div>
       <div class="dots">${d.photos.slice(0, 10).map((_, k) => `<i class="${k === 0 ? 'on' : ''}"></i>`).join('')}</div>
       <div class="tx" id="pvt"><b>cyprus_graphics_prints</b> ${cut ? fmt(text.slice(0, 125)) + '<span class="more">… ' + (lang() === 'en' ? 'more' : 'περισσότερα') + '</span>' : fmt(text)}</div></div>
     <button class="big" data-close>${esc(t('close'))}</button>`, () => {
@@ -769,6 +982,10 @@ function preview() {
     const show = () => { cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr / I.aspectRatio(d.aspect)); drawTo(cv, d.photos[i], true); document.querySelectorAll('.dots i').forEach((x, k) => x.classList.toggle('on', k === i)); };
     show();
     cv.onclick = ev => { const r = cv.getBoundingClientRect(); i = clamp(i + (ev.clientX - r.left > r.width / 2 ? 1 : -1), 0, Math.min(10, d.photos.length) - 1); show(); };
+    // two fingers on the photo (or ⤢) = full screen with zoom
+    const big = () => viewPhotos(d.photos.slice(0, 10).map(ph => thumbUrl(ph, 1080)), i);
+    cv.addEventListener('touchstart', ev => { if (ev.touches.length >= 2) { ev.preventDefault(); big(); } }, { passive: false });
+    $('#pvBig').onclick = big;
     if ($('.more')) $('.more').onclick = () => { $('#pvt').innerHTML = `<b>cyprus_graphics_prints</b> ${fmt(text)}`; };
   });
 }
@@ -779,14 +996,15 @@ function renderPosted() {
   setTop(`<span class="ttl">${esc(t('tabPosted'))}</span><span class="sp"></span><span class="pill n">${esc(t('postsN', all.length))}</span>`);
   $('#main').innerHTML = `${all.length ? `<input type="text" class="search" id="pSearch" placeholder="${esc(t('searchPh'))}" value="${esc(P.search)}">` : ''}<div id="pgrid"></div>`;
   const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const ms = mstate();
   const draw = () => {
     const q = norm(P.search).trim();
     const list = q ? all.filter(p => norm([p.title, p.client, p.text, p.textEl, p.hashtags, p.caption].join(' ')).includes(q)) : all;
     const months = [];
     list.forEach(p => { const dt = new Date(postedAt(p)), key = dt.getFullYear() * 12 + dt.getMonth(); let m = months.find(x => x.key === key); if (!m) months.push(m = { key, name: dt.toLocaleDateString(locale(), { month: 'long', year: 'numeric' }), items: [] }); m.items.push(p); });
     $('#pgrid').innerHTML = !all.length ? `<div class="empty-msg">${esc(t('noPosted'))}</div>` : !list.length ? `<div class="empty-msg">${esc(t('noMatch'))}</div>`
-      : months.map(m => `<div class="mon">${esc(m.name)}</div><div class="pg" style="margin-top:8px">${m.items.map(p => `<button class="pc" data-post="${esc(p.id)}"><div class="im" ${cover(p)}>${(p.images || []).length > 1 ? `<span class="n">⧉ ${p.images.length}</span>` : ''}</div>
-        <div class="in">${gcl(p)}<b>${esc(pname(p))}</b><span class="when">${esc(fmtTime(postedAt(p)))} ✓</span></div></button>`).join('')}</div>`).join('');
+      : months.map(m => `<div class="mon">${esc(m.name)}</div><div class="pg" style="margin-top:8px">${m.items.map(p => { const dn = CM.isDown(P.results, p, ms[p.id]); return `<button class="pc ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><div class="im" ${cover(p)}>${(p.images || []).length > 1 ? `<span class="n">⧉ ${p.images.length}</span>` : ''}${p.private ? '<span class="lk">🔒</span>' : ''}</div>
+        <div class="in">${gcl(p)}<b>${esc(pname(p))}</b>${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : `<span class="when">${esc(fmtTime(postedAt(p)))} ✓${ms[p.id] && (ms[p.id].ig === 'pending' || ms[p.id].fb === 'pending') ? ' · ' + esc(t('downPending')) : ''}</span>`}</div></button>`; }).join('')}</div>`).join('');
     document.querySelectorAll('.pc[data-post]').forEach(b => b.onclick = () => openPost(all.find(p => p.id === b.dataset.post)));
   };
   draw();
@@ -850,6 +1068,7 @@ function openSheet(html, bind) {
   w.onclick = ev => { if (ev.target === w) closeSheet(); };
   w.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheet);
   if (bind) bind();
+  armBack();
 }
 function closeSheet() { const w = $('#sheet'); w.hidden = true; w.innerHTML = ''; }
 let toastTimer = null;
@@ -859,6 +1078,128 @@ function toast(msg, o = {}) {
   if (o.undo) $('#tUndo').onclick = () => { el.hidden = true; o.undo(); };
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, o.ms || (o.undo ? 7000 : 3500));
 }
+
+/* ================= touch navigation (Android + iPhone) =================
+   - swipe left / right on a main screen = next / previous tab
+   - swipe in from the left edge = back (also Android's back button / gesture)
+   - photos open full screen: pinch = zoom, drag = move, double tap = zoom in/out, swipe = next photo, swipe down = close */
+const TAB_ORDER = ['queue', 'new', 'posted', 'settings'];
+const viewerOpen = () => !$('#viewer').hidden;
+const sheetOpen = () => !$('#sheet').hidden;
+const atRoot = () => P.tab === 'queue' && !sheetOpen() && !viewerOpen();
+/* One step back; false when already at the start (the queue). */
+function goBack() {
+  if (viewerOpen()) { closeViewer(); return true; }
+  if (sheetOpen()) { closeSheet(); return true; }
+  if (P.tab === 'new' && P.edit !== null) { P.edit = null; saveDraft(); render(); return true; }
+  if (P.tab === 'new' && P.d?.step === 'text') { P.d.step = 'photos'; saveDraft(); render(); return true; }
+  if (P.tab !== 'queue') { P.tab = 'queue'; P.checkOut = ''; render(); $('#main').scrollTop = 0; return true; }
+  return false;
+}
+let histArmed = false;
+function armBack() { if (!atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
+window.addEventListener('popstate', () => { histArmed = false; if (goBack()) armBack(); });
+function swipeTab(dir) {
+  const i = TAB_ORDER.indexOf(P.tab), n = TAB_ORDER[i + dir];
+  if (!n) return false;
+  P.tab = n; P.edit = null; P.checkOut = '';
+  render();
+  const m = $('#main'); m.scrollTop = 0;
+  m.classList.remove('in-l', 'in-r'); void m.offsetWidth; m.classList.add(dir > 0 ? 'in-r' : 'in-l');
+  return true;
+}
+/* Main screens only: not while editing a photo or writing the text, not on sliders, fields or strips that scroll sideways. */
+const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, [data-noswipe], .sheet-wrap, #viewer'));
+const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step === 'text'));
+(function touchNav() {
+  let s = null;
+  document.addEventListener('touchstart', ev => {
+    if (ev.touches.length !== 1) { s = null; return; }
+    const tc = ev.touches[0];
+    const edge = tc.clientX < 22 && !(P.edit !== null && ev.target.closest && ev.target.closest('canvas'));
+    s = { x: tc.clientX, y: tc.clientY, t: Date.now(), edge, tab: !edge && swipeScreen() && !noSwipe(ev.target) && !viewerOpen() && !sheetOpen() };
+  }, { passive: true });
+  document.addEventListener('touchmove', ev => {
+    if (!s || ev.touches.length !== 1) return;
+    const dx = ev.touches[0].clientX - s.x, dy = ev.touches[0].clientY - s.y;
+    if (s.tab && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      const m = $('#main'); m.style.transition = 'none'; m.style.transform = `translateX(${dx * 0.35}px)`; m.style.opacity = String(1 - Math.min(0.35, Math.abs(dx) / 900));
+    }
+  }, { passive: true });
+  document.addEventListener('touchend', ev => {
+    if (!s) return;
+    const tc = ev.changedTouches[0], dx = tc.clientX - s.x, dy = tc.clientY - s.y, fast = Date.now() - s.t < 700;
+    const m = $('#main'); m.style.transition = ''; m.style.transform = ''; m.style.opacity = '';
+    const horiz = Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && fast;
+    if (s.edge && horiz && dx > 0) goBack();
+    else if (s.tab && horiz) swipeTab(dx < 0 ? 1 : -1);
+    s = null;
+  }, { passive: true });
+  document.addEventListener('touchcancel', () => { s = null; const m = $('#main'); m.style.transform = ''; m.style.opacity = ''; }, { passive: true });
+})();
+
+/* ---------- full-screen photos with pinch zoom ---------- */
+function viewPhotos(urls, start) {
+  if (!urls || !urls.length) return;
+  const v = $('#viewer'); v.hidden = false;
+  let i = clamp(start || 0, 0, urls.length - 1), z = 1, tx = 0, ty = 0;
+  v.innerHTML = `<div class="vw-top"><span id="vwN"></span><span class="sp"></span><button class="vw-x" id="vwX" aria-label="${esc(t('close'))}">✕</button></div>
+    <div class="vw-stage" id="vwS"><img id="vwI" alt="" draggable="false"></div>
+    <div class="vw-dots">${urls.length > 1 ? urls.map((_, k) => `<i data-k="${k}"></i>`).join('') : ''}</div>`;
+  const img = $('#vwI'), stage = $('#vwS');
+  const apply = anim => { img.style.transition = anim ? 'transform .2s' : 'none'; img.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`; };
+  const limit = () => { const r = stage.getBoundingClientRect(); const mx = (r.width * (z - 1)) / 2, my = (r.height * (z - 1)) / 2; tx = clamp(tx, -mx, mx); ty = clamp(ty, -my, my); };
+  const show = () => {
+    z = 1; tx = 0; ty = 0; apply(false); img.src = urls[i];
+    $('#vwN').textContent = urls.length > 1 ? `${i + 1} / ${urls.length}` : '';
+    v.querySelectorAll('.vw-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+  };
+  show();
+  $('#vwX').onclick = closeViewer;
+  let g = null, lastTap = 0;
+  const pts = ev => [...ev.touches].map(x => ({ x: x.clientX, y: x.clientY }));
+  stage.ontouchstart = ev => {
+    ev.preventDefault();
+    const p = pts(ev);
+    if (p.length >= 2) {
+      const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      g = { pinch: true, d, z0: z, tx0: tx, ty0: ty, cx: (p[0].x + p[1].x) / 2, cy: (p[0].y + p[1].y) / 2 };
+    } else {
+      g = { pinch: false, x: p[0].x, y: p[0].y, tx0: tx, ty0: ty, t: Date.now(), moved: false };
+    }
+  };
+  stage.ontouchmove = ev => {
+    ev.preventDefault(); if (!g) return;
+    const p = pts(ev);
+    if (g.pinch && p.length >= 2) {
+      const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      z = clamp(g.z0 * d / g.d, 1, 5);
+      const cx = (p[0].x + p[1].x) / 2, cy = (p[0].y + p[1].y) / 2;
+      tx = g.tx0 + (cx - g.cx); ty = g.ty0 + (cy - g.cy); limit(); apply(false);
+    } else if (!g.pinch && p.length === 1) {
+      const dx = p[0].x - g.x, dy = p[0].y - g.y;
+      if (Math.abs(dx) + Math.abs(dy) > 8) g.moved = true;
+      if (z > 1) { tx = g.tx0 + dx; ty = g.ty0 + dy; limit(); apply(false); }
+      else { img.style.transition = 'none'; img.style.transform = Math.abs(dy) > Math.abs(dx) ? `translateY(${Math.max(0, dy)}px)` : `translateX(${dx}px)`; }
+    }
+  };
+  stage.ontouchend = ev => {
+    ev.preventDefault(); if (!g) return;
+    if (g.pinch) { if (ev.touches.length === 0) { if (z < 1.05) { z = 1; tx = 0; ty = 0; } apply(true); g = null; } return; }
+    const tc = ev.changedTouches[0], dx = tc.clientX - g.x, dy = tc.clientY - g.y;
+    if (!g.moved) {
+      if (Date.now() - lastTap < 300) { if (z > 1) { z = 1; tx = 0; ty = 0; } else { const r = stage.getBoundingClientRect(); z = 2.5; tx = (r.width / 2 - (tc.clientX - r.left)) * 1.5; ty = (r.height / 2 - (tc.clientY - r.top)) * 1.5; limit(); } apply(true); lastTap = 0; }
+      else lastTap = Date.now();
+    } else if (z === 1) {
+      if (dy > 110 && Math.abs(dy) > Math.abs(dx)) { closeViewer(); g = null; return; }
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { const n = clamp(i + (dx < 0 ? 1 : -1), 0, urls.length - 1); if (n !== i) { i = n; show(); g = null; return; } }
+      apply(true);
+    }
+    g = null;
+  };
+  armBack();
+}
+function closeViewer() { const v = $('#viewer'); v.hidden = true; v.innerHTML = ''; }
 
 /* ================= start ================= */
 (async function start() {
