@@ -233,12 +233,29 @@
     const tag = words.map(w => w[0].toUpperCase() + w.slice(1)).join('');
     return tag ? '#' + tag : '';
   }
-  /* Is the title in the app's language? (Greek titles need Greek letters; an empty title is fine.) */
-  function titleInLang(title, lang) {
+  /* English words inside Greek text, e.g. "Folded cards με χρυσοτυπία" → ['Folded', 'cards'].
+     Allowed: the client's name, words the glossary gives in Greek (if any are Latin), short capitals (UV, A4), words with digits. */
+  function latinWords(text, allow) {
+    const ok = new Set([].concat(allow || []).flatMap(x => String(x || '').split(/[^\p{L}\p{N}]+/u)).filter(Boolean).map(x => x.toLowerCase()));
+    return (String(text || '').replace(/#[\p{L}\p{N}_]+/gu, ' ').match(/[A-Za-z][A-Za-z\-']*[A-Za-z]|[A-Za-z]/g) || [])
+      .filter(w => w.length >= 3 && !(w === w.toUpperCase() && w.length <= 4) && !ok.has(w.toLowerCase()));
+  }
+  /* Is the title in the app's language? A Greek title needs Greek letters and no English words (the client's name is fine). */
+  function titleInLang(title, lang, allow) {
     const t = String(title || '').trim();
     if (!t || lang === 'en') return true;
-    return /[\u0370-\u03ff\u1f00-\u1fff]/.test(t);
+    return /[Ͱ-Ͽἀ-῿]/.test(t) && !latinWords(t, allow).length;
   }
+  /* What the Instagram feed shows before "… more": the first line (the headline), at most about 2 lines (125 characters). */
+  function feedCut(text, n) {
+    const max = n || 125, full = String(text || '');
+    const first = full.split('\n')[0];
+    let short = first;
+    if (short.length > max) { let i = short.lastIndexOf(' ', max); if (i < max * 0.6) i = max; short = short.slice(0, i); }
+    return { short: short.trimEnd(), cut: short.trim().length < full.trim().length };
+  }
+  /* First letter in capitals: "διπλωμένες κάρτες" → "Διπλωμένες κάρτες". */
+  const upperFirst = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : x;   // keeps the accent: έ → Έ
   /* The posted layout: headline, one sentence, the techniques as a list (blank lines between). */
   function composeCaption(headline, sentence, techniques) {
     const list = (techniques || []).map(x => String(x || '').replace(/^[•\-–*\s]+/, '').trim()).filter(Boolean);
@@ -311,7 +328,7 @@
       const headline = String(j.headline || '').trim(), sentence = String(j.sentence || '').trim();
       const caption = headline || sentence ? composeCaption(headline, sentence, techniques) : String(j.caption || '').trim();
       return { caption, headline, sentence, techniques, captionEl: String(j.caption_el || '').trim(), hashtags: withClientTag(tags, client), altTexts: alts,
-        title: String(j.title || '').trim().replace(/[.。]+$/, '').slice(0, 80), client };
+        title: upperFirst(String(j.title || '').trim().replace(/[.。]+$/, '').slice(0, 80)), client };
     } catch { return null; }
   }
 
@@ -334,5 +351,5 @@
   /* The tag that keeps a post off the shop's website. */
   const PRIVATE_TAG = '#private';
 
-  return { L, t, captionPrompt, parseCaption, finalText, composeCaption, clientTag, withClientTag, camelTag, titleInLang, PRIVATE_TAG, cleanGlossary, glossaryMatches, hasWord, missingTerms };
+  return { L, t, captionPrompt, parseCaption, finalText, composeCaption, clientTag, withClientTag, camelTag, titleInLang, latinWords, feedCut, PRIVATE_TAG, cleanGlossary, glossaryMatches, hasWord, missingTerms };
 });

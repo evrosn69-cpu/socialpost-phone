@@ -412,13 +412,19 @@ async function writeCaption() {
     const found = TX.glossaryMatches(d.note, glossary);
     const clientOf = x => known ?? x.client ?? '';
     const noClient = x => clientOf(x) && !TX.hasWord(x.caption, clientOf(x)) ? 1 : 0;
-    const badTitle = x => !d.titleManual && !TX.titleInLang(x.title, lang()) ? 1 : 0;
-    const problems = x => TX.missingTerms(x, found, d.bilingual).length + noClient(x) + badTitle(x);
+    // Greek words must be Greek (the client's name and the glossary's own words are allowed)
+    const allow = x => [clientOf(x), ...found.map(y => y.el)];
+    const badTitle = x => !d.titleManual && !TX.titleInLang(x.title, lang(), allow(x)) ? 1 : 0;
+    const badGreek = x => d.bilingual && TX.latinWords(x.captionEl, allow(x)).length ? 1 : 0;
+    const noHeadline = x => x.headline ? 0 : 1;
+    const problems = x => TX.missingTerms(x, found, d.bilingual).length + noClient(x) + badTitle(x) + badGreek(x) + noHeadline(x);
     if (problems(c)) {
       const miss = TX.missingTerms(c, found, d.bilingual);
       const extra = [miss.length ? `IMPORTANT: a previous answer forgot these required words: ${miss.map(w => `"${w}"`).join(', ')}. Use them exactly.` : '',
         noClient(c) ? `IMPORTANT: the sentence must say "for ${clientOf(c)}".` : '',
-        badTitle(c) ? `IMPORTANT: the "title" must be written in ${lang() === 'en' ? 'English' : 'Greek'}.` : ''].filter(Boolean).join('\n');
+        badTitle(c) ? `IMPORTANT: the "title" must be written in ${lang() === 'en' ? 'English' : 'Greek'}${lang() === 'en' ? '' : ', all of it, with no English words'}.` : '',
+        badGreek(c) ? `IMPORTANT: "caption_el" must be all in Greek, with no English words (not "${TX.latinWords(c.captionEl, allow(c)).join(' ')}"; e.g. "Διπλωμένες κάρτες", not "Folded cards").` : '',
+        noHeadline(c) ? 'IMPORTANT: the "headline" is missing. Always write it, e.g. "ON THE TABLE: Custom Table Tents. ✨".' : ''].filter(Boolean).join('\n');
       const again = await ask(prompt + '\n' + extra).catch(() => null);
       if (again && again.caption && problems(again) < problems(c)) c = { ...again, title: again.title || c.title, client: again.client || c.client };
     }
@@ -970,13 +976,13 @@ function editTitle() {
 function preview() {
   const d = P.d; let i = 0;
   const text = postText(d);
-  const cut = text.length > 125;
+  const fc = TX.feedCut(text, 125), cut = fc.cut;   // like the real feed: the first line (the headline), then "… more"
   const fmt = s => esc(s).replace(/(#[\p{L}\p{N}_]+)/gu, '<span class="tg">$1</span>');
   openSheet(`<button class="grab" data-close></button>
     <div class="ig"><div class="hd"><span class="av"></span>cyprus_graphics_prints</div>
       <div class="car"><canvas id="pvc"></canvas><button class="vw-open" id="pvBig" aria-label="zoom">⤢</button></div>
       <div class="dots">${d.photos.slice(0, 10).map((_, k) => `<i class="${k === 0 ? 'on' : ''}"></i>`).join('')}</div>
-      <div class="tx" id="pvt"><b>cyprus_graphics_prints</b> ${cut ? fmt(text.slice(0, 125)) + '<span class="more">… ' + (lang() === 'en' ? 'more' : 'περισσότερα') + '</span>' : fmt(text)}</div></div>
+      <div class="tx" id="pvt"><b>cyprus_graphics_prints</b> ${cut ? fmt(fc.short) + '<span class="more"> … ' + (lang() === 'en' ? 'more' : 'περισσότερα') + '</span>' : fmt(text)}</div></div>
     <button class="big" data-close>${esc(t('close'))}</button>`, () => {
     const cv = $('#pvc'), w = $('.ig').clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1);
     const show = () => { cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr / I.aspectRatio(d.aspect)); drawTo(cv, d.photos[i], true); document.querySelectorAll('.dots i').forEach((x, k) => x.classList.toggle('on', k === i)); };
