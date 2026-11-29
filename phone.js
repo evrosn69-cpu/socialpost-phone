@@ -36,6 +36,15 @@ const W = {
     saveFb: 'Αποθήκευση στο Facebook', copied: 'Αντιγράφηκε. Στο Instagram: ⋯ → Επεξεργασία → Επικόλληση.', downFrom: n => `Από πού να κατέβει το «${n}»;`, downBtn: '⤓ Κατέβασε',
     downWarn: 'Αυτό δεν αναιρείται. Το post μένει στο «Ανέβηκαν» με την ένδειξη «κατέβηκε», και μπορείς να το ξαναβάλεις στην ουρά.',
     downMark: d => `⤓ κατέβηκε · ${d}`, downPending: '⤓ κατεβαίνει…', textPending: 'Το Facebook αλλάζει σε ~1 λεπτό.', againQueue: '☁ Ξανά στην ουρά', againDone: 'Μπήκε στο «Νέο», έτοιμο για αλλαγές και ουρά.',
+    searching: 'Ψάχνει…', updatedN: (w, n) => `✓ Ενημερώθηκε ${w} · ${n === 1 ? '1 νέα ανάρτηση' : n + ' νέες αναρτήσεις'}`, updatedNone: w => `✓ Ενημερώθηκε ${w} · τίποτα νέο`,
+    upOk: w => `✓ Ανέβηκε στο cloud · στην ουρά ${w}`, newTag: 'ΝΕΟ', allN: n => `Όλες (${n}) ›`, fewer: 'Λιγότερες ▴', thisWeek: 'Αυτή την εβδομάδα', nextWeek: 'Την άλλη εβδομάδα',
+    dShort: ['Κυ', 'Δε', 'Τρ', 'Τε', 'Πε', 'Πα', 'Σα'], schedLink: x => `✎ Πρόγραμμα: ${x}`, schedNone: 'καμία μέρα', schedTitle: 'Αυτόματο πρόγραμμα',
+    schedHint: 'Οι μέρες και οι ώρες που οι αναρτήσεις παίρνουν τις κενές θέσεις. Ίδιο με τον υπολογιστή.', perWeek: n => `${n} αναρτήσεις / εβδομάδα`,
+    schedSaved: 'Το πρόγραμμα άλλαξε. Οι αναρτήσεις του υπολογιστή μετακινούνται όταν ανοίξει ο υπολογιστής.',
+    retryNow: '↻ Δοκίμασε ξανά τώρα', retryNext: w => `Στην επόμενη κενή θέση · ${w}`, retryHint: '«Τώρα»: ανεβαίνει σε ~1 λεπτό, και με τον υπολογιστή κλειστό.', retrySent: 'Ανεβαίνει σε ~1 λεπτό.',
+    notPosted: '✗ Δεν ανέβηκε', pcSync: 'Οι αλλαγές περνούν και στον υπολογιστή. Χρώματα και κοπή φωτογραφιών αλλάζουν μόνο στον υπολογιστή.',
+    mTitle: '🎵 Μουσική για τα Reels', mHappy: 'Χαρούμενες', mPro: 'Επαγγελματικές', mMine: n => `Δικές μου · ${n}`, mOnPhone: 'στο κινητό', mDl: '↓ κατεβαίνει…', mDlFail: '✗ δεν κατέβηκε',
+    mHint: 'Τα MP3 που προσθέτεις στον υπολογιστή έρχονται εδώ μόνα τους (και σβήνουν αν τα σβήσεις εκεί). Θα παίζουν στα Reels από το κινητό.', mNoMine: 'Δεν έχεις βάλει δικά σου MP3 στον υπολογιστή.',
     reqSent: 'Στάλθηκε · γίνεται σε ~1 λεπτό.', needActions: 'Το token του κινητού θέλει και την άδεια «Actions: Read and write» (GitHub → Settings → Developer settings → το token σου).',
     changeText: '✏ Άλλαξε κείμενο', changeTime: '🕑 Άλλαξε ώρα', save: 'Αποθήκευση', changed: 'Άλλαξε.', downloading: 'Κατεβάζει τις φωτογραφίες…', draftBusy: 'Τελείωσε ή σβήσε πρώτα το post που φτιάχνεις.',
     titleEdit: 'Τίτλος (μόνο στην εφαρμογή)', clientPh: 'Πελάτης', titlePh: 'Τίτλος', ok: 'OK',
@@ -75,6 +84,15 @@ const W = {
     saveFb: 'Save to Facebook', copied: 'Copied. On Instagram: ⋯ → Edit → Paste.', downFrom: n => `Where should “${n}” be taken down from?`, downBtn: '⤓ Take down',
     downWarn: 'This cannot be undone. The post stays in “Posted” marked “taken down”, and you can put it back in the queue.',
     downMark: d => `⤓ taken down · ${d}`, downPending: '⤓ being taken down…', textPending: 'Facebook changes in ~1 minute.', againQueue: '☁ Back to the queue', againDone: 'Added to “New”, ready for changes and the queue.',
+    searching: 'Looking…', updatedN: (w, n) => `✓ Updated ${w} · ${n === 1 ? '1 new post' : n + ' new posts'}`, updatedNone: w => `✓ Updated ${w} · nothing new`,
+    upOk: w => `✓ In the cloud · queued for ${w}`, newTag: 'NEW', allN: n => `All (${n}) ›`, fewer: 'Fewer ▴', thisWeek: 'This week', nextWeek: 'Next week',
+    dShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], schedLink: x => `✎ Schedule: ${x}`, schedNone: 'no days', schedTitle: 'Automatic schedule',
+    schedHint: 'The days and times new posts take the free slots. Same as on the computer.', perWeek: n => `${n} posts / week`,
+    schedSaved: 'Schedule changed. The computer\'s posts move when the computer opens.',
+    retryNow: '↻ Try again now', retryNext: w => `In the next free slot · ${w}`, retryHint: '“Now”: goes up in ~1 minute, also with the computer off.', retrySent: 'Goes up in ~1 minute.',
+    notPosted: '✗ Not posted', pcSync: 'Changes go to the computer too. Photo colours and crop change only on the computer.',
+    mTitle: '🎵 Music for Reels', mHappy: 'Happy', mPro: 'Professional', mMine: n => `Mine · ${n}`, mOnPhone: 'on the phone', mDl: '↓ downloading…', mDlFail: '✗ not downloaded',
+    mHint: 'The MP3s you add on the computer come here by themselves (and go when you remove them there). They will play in Reels made on the phone.', mNoMine: 'You have not added your own MP3s on the computer.',
     reqSent: 'Sent · done in ~1 minute.', needActions: 'The phone token also needs the “Actions: Read and write” permission (GitHub → Settings → Developer settings → your token).',
     changeText: '✏ Change the text', changeTime: '🕑 Change the time', save: 'Save', changed: 'Changed.', downloading: 'Downloading the photos…', draftBusy: 'Finish or delete the post you are making first.',
     titleEdit: 'Title (only in the app)', clientPh: 'Client', titlePh: 'Title', ok: 'OK',
@@ -106,7 +124,7 @@ const P = {
   shared: null, queue: { posts: [], removed: [] }, results: {}, requests: [], loadedAt: 0, online: false,
   tab: 'queue', d: null, cur: 0, edit: null, etab: 'colours', panelLow: false, busy: {}, search: ''
 };
-try { const c = JSON.parse(localStorage.getItem('sp.cache')); if (c) { P.shared = c.shared; P.queue = c.queue || P.queue; P.results = c.results || {}; P.requests = c.requests || []; } } catch { /* first time */ }
+try { const c = JSON.parse(localStorage.getItem('sp.cache')); if (c) { P.shared = c.shared; P.queue = c.queue || P.queue; P.results = c.results || {}; P.requests = c.requests || []; P.music = c.music || []; P.loadedAt = c.loadedAt || 0; } } catch { /* first time */ }
 const saveCfg = () => localStorage.setItem('sp.cfg', JSON.stringify(P.cfg));
 const ready = () => !!(P.cfg.owner && P.cfg.token && P.cfg.queueRepo && P.cfg.imagesRepo);
 const qRepo = () => `${P.cfg.owner}/${P.cfg.queueRepo}`;
@@ -158,10 +176,11 @@ async function updateQueue(fn) {
     let q = { posts: [], removed: [] };
     try { const s = await readText(qRepo(), 'queue.json', old); if (s) q = JSON.parse(s); } catch { /* broken: start again */ }
     const next = fn(q);
-    const text = JSON.stringify({ updated: new Date().toISOString(), posts: next.posts, removed: next.removed || [] }, null, 2);
+    const edits = next.edits || q.edits || [];
+    const text = JSON.stringify({ updated: new Date().toISOString(), posts: next.posts, removed: next.removed || [], edits }, null, 2);
     try {
       await gh(`/repos/${qRepo()}/contents/queue.json`, { method: 'PUT', body: JSON.stringify({ message: 'SocialPost queue (phone)', content: b64e(text), sha: old?.sha }) });
-      P.queue = { posts: next.posts, removed: next.removed || [] }; cacheCloud();
+      P.queue = { posts: next.posts, removed: next.removed || [], edits }; cacheCloud();
       return next.posts;
     } catch (e) { if ((e.status === 409 || e.status === 422) && i < 3) { await pause(800 * (i + 1)); continue; } throw e; }
   }
@@ -169,16 +188,27 @@ async function updateQueue(fn) {
 async function updateSchedule(posts) {
   return putIfChanged(qRepo(), '.github/workflows/publish.yml', S.workflowYaml(CM.pendingTimes(posts, P.results), new Date()), 'SocialPost schedule (phone)');
 }
-function cacheCloud() { try { localStorage.setItem('sp.cache', JSON.stringify({ shared: P.shared, queue: P.queue, results: P.results, requests: P.requests })); } catch { /* full */ } }
+function cacheCloud() { try { localStorage.setItem('sp.cache', JSON.stringify({ shared: P.shared, queue: P.queue, results: P.results, requests: P.requests, music: P.music, loadedAt: P.loadedAt })); } catch { /* full */ } }
+const clock = ms => new Date(ms).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', hour12: false });
 async function loadCloud(showErr) {
   if (!ready()) return;
+  const before = new Set((P.queue.posts || []).map(p => p.id));
+  P.loading = true; if (P.tab === 'queue') queueTop();
   try {
-    const [shared, q, results, rq] = await Promise.all([getJson(qRepo(), 'shared.json', null), getJson(qRepo(), 'queue.json', { posts: [], removed: [] }), getJson(qRepo(), 'results.json', {}), getJson(qRepo(), 'requests.json', { list: [] })]);
+    const [shared, q, results, rq, mu] = await Promise.all([getJson(qRepo(), 'shared.json', null), getJson(qRepo(), 'queue.json', { posts: [], removed: [] }), getJson(qRepo(), 'results.json', {}),
+      getJson(qRepo(), 'requests.json', { list: [] }), getJson(qRepo(), 'music.json', { list: [] })]);
     if (shared) P.shared = shared;
-    P.queue = { posts: q.posts || [], removed: q.removed || [] }; P.results = results || {}; P.requests = rq.list || [];
+    P.queue = { posts: q.posts || [], removed: q.removed || [], edits: q.edits || [] }; P.results = results || {}; P.requests = rq.list || [];
+    P.music = (mu && mu.list) || [];
     P.loadedAt = Date.now(); P.online = true; cacheCloud();
     if (P.d) markDups();
+    if (showErr) {
+      const n = P.queue.posts.filter(p => !before.has(p.id) && !isDone(p)).length;
+      toast(n ? t('updatedN', clock(P.loadedAt), n) : t('updatedNone', clock(P.loadedAt)), { ok: true });
+    }
+    syncMusic();
   } catch (e) { P.online = false; if (showErr) toast(t('refreshFail') + e.message, { bad: true }); }
+  P.loading = false;
   render();
 }
 
@@ -482,8 +512,8 @@ async function sendToQueue() {
     try { await updateSchedule(posts); } catch (e) { wfErr = e.message; }
     P.busy.q = null;
     await discardDraft();
-    P.tab = 'queue'; render();
-    if (wfErr) toast(t('wfErr', wfErr), { bad: true, ms: 9000 }); else toast(t('queuedOk', fmtTime(post.time)));
+    P.tab = 'queue'; P.flash = post.id; P.showAll = true; render(); flashPost();
+    if (wfErr) toast(t('wfErr', wfErr), { bad: true, ms: 9000 }); else toast(t('upOk', fmtTime(post.time)), { ok: true, ms: 6000 });
   } catch (e) {
     P.busy.q = null; render();
     toast(t('refreshFail') + e.message, { bad: true, ms: 8000 });
@@ -504,6 +534,7 @@ async function removeOwn(post) {
 
 /* ================= screens ================= */
 function render() {
+  if (P.tab !== 'settings') stopMusic();
   renderTabs();
   const main = $('#main'); main.classList.remove('full');
   if (P.tab === 'queue') renderQueue();
@@ -524,10 +555,44 @@ const cover = (p, i) => p.images?.[i || 0] ? `style="background-image:url('${esc
 const gcl = p => p.client ? `<span class="gc">${esc(p.client)}</span>` : '';
 const pname = p => p.title || (owner(p) === 'phone' ? t('fromPhone') : t('fromPc'));
 
-function renderQueue() {
+const CLOUD_OK = '<svg class="cl" viewBox="0 0 24 17" width="16" height="11" aria-hidden="true"><path d="M19.2 7.3A6.2 6.2 0 0 0 7.3 5.4 4.6 4.6 0 0 0 5 14.6h14.2a3.7 3.7 0 0 0 0-7.3z" fill="currentColor"/><path d="M8.6 10.3l2.2 2.2 4.4-4.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* Top of the queue: "Cloud on · 19:25" (when it last looked), "↻ Looking…" while it looks, and the refresh button. */
+function queueTop() {
+  if (P.tab !== 'queue') return;
   setTop(`<span class="logo"></span><span class="ttl">SocialPost</span><span class="sp"></span>
-    ${ready() ? `<span class="pill ${P.online ? 'ok' : 'n'}">● ${esc(P.online ? t('cloudOn') : t('cloudOff'))}</span><button class="iconb" id="refresh" title="↻">↻</button>` : ''}`);
-  if ($('#refresh')) $('#refresh').onclick = () => loadCloud(true);
+    ${ready() ? (P.loading ? `<span class="pill acc"><span class="spin">↻</span> ${esc(t('searching'))}</span>`
+      : `<span class="pill ${P.online ? 'ok' : 'n'}">● ${esc(P.online ? t('cloudOn') : t('cloudOff'))}${P.online && P.loadedAt ? ` <span class="when2">· ${esc(clock(P.loadedAt))}</span>` : ''}</span>`)
+      + `<button class="iconb ${P.loading ? 'busy' : ''}" id="refresh" title="↻"><span>↻</span></button>` : ''}`);
+  if ($('#refresh')) $('#refresh').onclick = () => { if (!P.loading) loadCloud(true); };
+}
+// failed, unless "try again" was pressed after it (the publisher then forgets the errors: publish.mjs, post.retry)
+const isFailed = p => { const r = P.results[p.id] || {}; return !isDone(p) && !!(r.igError || r.fbError) && !(p.retry && p.retry !== r.retry); };
+const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const hm = d => d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', hour12: false });
+function schedText() {
+  const sl = slots(); if (!sl.length) return t('schedNone');
+  const order = [1, 2, 3, 4, 5, 6, 0], days = TX.L[lang()].days;
+  const ds = order.filter(d => sl.some(x => x.day === d)), times = [...new Set(sl.map(x => x.time))];
+  return ds.map(d => days[d]).join(' · ') + (times.length === 1 ? ', ' + times[0] : '');
+}
+/* This week and next week, like the computer: ✓ = posted, the photo = queued (📱 from the phone), dashed = free slot. */
+function calendarHtml(posts, free, now) {
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate()); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+  const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const cell = d => {
+    const items = posts.filter(p => p.time && sameDay(new Date(isDone(p) ? postedAt(p) : p.time), d)).map(p => {
+      const ok = isDone(p), bad = isFailed(p), t0 = new Date(ok ? postedAt(p) : p.time);
+      return `<span class="ct" data-post="${esc(p.id)}" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}${ok ? '<i>✓</i>' : bad ? '<i class="bad">✗</i>' : owner(p) === 'phone' ? '<i class="ph">📱</i>' : ''}</span><span class="tmn ${ok ? 'ok' : bad ? 'bad' : ''}">${esc(hm(t0))}</span>`;
+    }).join('') + free.filter(x => sameDay(x, d)).map(x => `<span class="ct free"></span><span class="tmn free">${esc(hm(x))}</span>`).join('');
+    return `<div class="cd ${sameDay(d, now) ? 'today' : d < today0 ? 'past' : ''}"><span class="dn">${d.getDate()}</span>${items}</div>`;
+  };
+  const week = w => [...Array(7)].map((_, i) => cell(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + w * 7 + i))).join('');
+  const heads = [1, 2, 3, 4, 5, 6, 0].map(i => `<span class="dh">${esc(t('dShort')[i])}</span>`).join('');
+  return `<div class="card cal"><div class="row7">${heads}</div><div class="wk">${esc(t('thisWeek'))}</div><div class="row7">${week(0)}</div>
+    <div class="wk">${esc(t('nextWeek'))}</div><div class="row7">${week(1)}</div><button class="schedlink" id="qSched">${esc(t('schedLink', schedText()))}</button></div>`;
+}
+function renderQueue() {
+  queueTop();
   const main = $('#main');
   if (!ready()) {
     main.innerHTML = `<div class="empty-msg">${esc(t('needSetup'))}</div><button class="big primary" id="goSet">${esc(t('goSettings'))}</button><div class="hint" style="text-align:center">${esc(t('install'))}</div>`;
@@ -538,25 +603,39 @@ function renderQueue() {
   const posts = (P.queue.posts || []);
   const pending = posts.filter(p => !isDone(p)).sort((a, b) => new Date(a.time) - new Date(b.time));
   const taken = new Set(posts.map(p => new Date(p.time).getTime()));
-  const free = S.slotTimes(slots(), new Date(now.getTime() + 10 * 60000), 3).filter(x => !taken.has(x.getTime())).slice(0, 2);
+  const freeAll = S.slotTimes(slots(), new Date(now.getTime() + 10 * 60000), 3).filter(x => !taken.has(x.getTime()));
+  const free = freeAll.slice(0, 2);
   const last = posts.filter(isDone).sort((a, b) => new Date(postedAt(b)) - new Date(postedAt(a)))[0];
   const ms = mstate();
   const item = p => {
-    const r = P.results[p.id] || {};
-    const bad = (r.igError || r.fbError) && !isDone(p);
+    const bad = isFailed(p);
     const dn = isDone(p) && CM.isDown(P.results, p, ms[p.id]);
-    return `<button class="card qi ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}</span>
-      ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))} ✓</span>` : `<span class="tm">${esc(fmtTime(p.time))}</span>`}
+    return `<button class="card qi ${dn ? 'down' : ''} ${P.flash === p.id ? 'newpost' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}${P.flash === p.id ? ` <span class="newtag">${esc(t('newTag'))}</span>` : ''}</span>
+      ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))} ✓</span>` : `<span class="tm">${bad ? '' : CLOUD_OK}${esc(fmtTime(p.time))}</span>`}
       <span class="ell">${esc(p.text || p.caption || '')}</span>
-      ${bad ? `<span class="hint bad">✗ ${esc(t('failed'))}</span>` : isDone(p) ? '' : `<span class="src">${owner(p) === 'phone' ? '📱' : '💻'} ${esc(owner(p) === 'phone' ? t('fromPhone') : t('fromPc'))}</span>`}</span></button>`;
+      ${bad ? `<span class="hint bad">${esc(t('notPosted'))}</span>` : isDone(p) ? '' : `<span class="src">${owner(p) === 'phone' ? '📱' : '💻'} ${esc(owner(p) === 'phone' ? t('fromPhone') : t('fromPc'))}</span>`}</span></button>`;
   };
   const rows = [...pending.map(p => ({ time: p.time, html: item(p) })), ...free.map(x => ({ time: x.toISOString(), html: `<div class="card qi empty"><span class="cv"></span><span class="t"><span class="nm" style="color:var(--muted)">${esc(t('emptySlot'))}</span><span class="tm" style="color:var(--muted)">${esc(fmtTime(x.toISOString()))}</span></span></div>` }))]
     .sort((a, b) => new Date(a.time) - new Date(b.time));
-  main.innerHTML = `<div class="h">${esc(t('upcoming'))}</div>${rows.length ? rows.map(r => r.html).join('') : `<div class="empty-msg">${esc(t('noQueue'))}</div>`}
-    ${last ? `<div class="h">${esc(t('lastPosted'))}</div>${item(last)}` : ''}<div style="height:70px"></div>
+  const shown = P.showAll ? rows : rows.slice(0, 4);
+  // the last post that went up stays small at the top: it never gets lost under a long queue
+  const lastBar = last ? `<button class="card lastbar" data-post="${esc(last.id)}"><span class="cv" ${cover(last)}></span><span class="t"><span class="lb">✓ ${esc(t('lastPosted'))}</span><span class="nm">${esc(pname(last))}</span><span class="when">${esc(fmtTime(postedAt(last)))} ✓</span></span><span class="go">›</span></button>` : '';
+  main.innerHTML = `${lastBar}${calendarHtml(posts, freeAll, now)}
+    <div class="hrow"><div class="h">${esc(t('upcoming'))}${pending.length ? ' · ' + pending.length : ''}</div>${rows.length > 4 ? `<button class="alllink" id="qAll">${esc(P.showAll ? t('fewer') : t('allN', pending.length))}</button>` : ''}</div>
+    ${rows.length ? shown.map(r => r.html).join('') : `<div class="empty-msg">${esc(t('noQueue'))}</div>`}
+    <div style="height:84px"></div>
     <button class="fab" id="fab">＋ ${esc(P.d ? t('continuePost') : t('newPost'))}</button>`;
   $('#fab').onclick = () => { P.tab = 'new'; render(); };
+  if ($('#qAll')) $('#qAll').onclick = () => { P.showAll = !P.showAll; render(); };
+  $('#qSched').onclick = openSchedule;
   main.querySelectorAll('[data-post]').forEach(b => b.onclick = () => openPost(posts.find(p => p.id === b.dataset.post)));
+}
+/* the post just sent from the phone: marked in the queue for a few seconds */
+function flashPost() {
+  const el = document.querySelector(`.qi[data-post="${CSS.escape(P.flash || '')}"]`);
+  if (el) el.scrollIntoView({ block: 'center' });
+  const id = P.flash;
+  setTimeout(() => { if (P.flash !== id) return; P.flash = null; const e = document.querySelector(`.qi[data-post="${CSS.escape(id)}"]`); if (e) { e.classList.remove('newpost'); const tg = e.querySelector('.newtag'); if (tg) tg.remove(); } }, 9000);
 }
 
 const mstate = () => CM.manageState(P.requests, P.results);
@@ -579,8 +658,8 @@ function openPost(p) {
     <div>${gcl(p)}<div class="ttl mid">${esc(pname(p))}${privB(p)}</div>
       <div class="${done ? 'when' : 'hint'}">${esc(done ? t('postedOn', fmtTime(postedAt(p))) : t('waitingFor', fmtTime(p.time)))} · ${mine ? '📱 ' + esc(t('fromPhone')) : '💻 ' + esc(t('fromPc'))}</div>
       ${down ? `<div class="hint">${esc(t('downMark', fmtTime(m.downAt)))}</div>` : ''}</div>
-    <div class="row" style="flex-wrap:wrap">${pill('ig', 'Instagram')}${pill('fb', 'Facebook')}</div>
-    ${r.igError || r.fbError ? `<div class="hint bad">${esc([r.igError, r.fbError].filter(Boolean).join(' · '))}</div>` : ''}
+    ${done || isFailed(p) ? `<div class="row" style="flex-wrap:wrap">${pill('ig', 'Instagram')}${pill('fb', 'Facebook')}</div>` : ''}
+    ${(done || isFailed(p)) && (r.igError || r.fbError) ? `<div class="hint bad">${esc([r.igError, r.fbError].filter(Boolean).join(' · '))}</div>` : ''}
     ${m.error && (m.ig === 'failed' || m.fb === 'failed' || m.textState === 'failed') ? `<div class="hint bad">${esc(m.error)}</div>` : ''}
     ${m.textState === 'pending' ? `<div class="hint">${esc(t('textPending'))}</div>` : ''}
     <div class="ro pre">${esc(m.text || p.caption || '')}</div>
@@ -589,14 +668,22 @@ function openPost(p) {
     ${done && !down && (up('ig') || up('fb')) ? `<button class="big" id="fixT">${esc(t('fixText'))}</button><button class="big danger" id="tDown">${esc(t('takeDown'))}</button>` : ''}
     ${down && p.kind !== 'reel' ? `<button class="big primary" id="againQ">${esc(t('againQueue'))}</button>` : ''}
     ${down && p.kind === 'reel' ? `<div class="hint">${esc(t('videoPc'))}</div>` : ''}
-    ${!done && mine ? `<button class="big" id="chT">${esc(t('changeText'))}</button><button class="big" id="chW">${esc(t('changeTime'))}</button><button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
-    ${!done && !mine ? `<div class="hint">${esc(t('pcOnly'))}</div>` : ''}
+    ${!done && isFailed(p) ? `<button class="big primary" id="rtNow">${esc(t('retryNow'))}</button><button class="big" id="rtNext">${esc(t('retryNext', fmtTime(nextSlotIso())))}</button><div class="hint">${esc(t('retryHint'))}</div>` : ''}
+    ${!done && !isFailed(p) ? `<div class="row" style="flex-wrap:wrap;gap:8px"><button class="pill big ${p.platforms?.ig ? 'ok' : 'n'}" id="plIg">${p.platforms?.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${p.platforms?.fb ? 'ok' : 'n'}" id="plFb">${p.platforms?.fb ? '✓ ' : ''}Facebook</button>
+      <button class="pill big priv ${p.private ? 'on' : 'n'}" id="plPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>` : ''}
+    ${!done ? `<button class="big" id="chT">${esc(t('changeText'))}</button><button class="big" id="chW">${esc(t('changeTime'))}</button><button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
+    ${!done && !mine ? `<div class="hint">${esc(t('pcSync'))}</div>` : ''}
     <button class="big" data-close>${esc(t('close'))}</button>`, () => {
     document.querySelectorAll('#sheetIn [data-view]').forEach(v => v.onclick = () => (p.kind === 'reel' && p.video ? window.open(p.video, '_blank') : viewPhotos(p.images || [], +v.dataset.view)));
   });
   if ($('#oIg')) $('#oIg').onclick = () => window.open(r.igLink || 'https://www.instagram.com/', '_blank');
   if ($('#oFb')) $('#oFb').onclick = () => window.open(r.fbLink || `https://www.facebook.com/${r.fbId}`, '_blank');
-  if ($('#rmPost')) $('#rmPost').onclick = () => removeOwn(p);
+  if ($('#rmPost')) $('#rmPost').onclick = () => (mine ? removeOwn(p) : removePc(p));
+  if ($('#plIg')) $('#plIg').onclick = () => togglePlatform(p, 'ig');
+  if ($('#plFb')) $('#plFb').onclick = () => togglePlatform(p, 'fb');
+  if ($('#plPriv')) $('#plPriv').onclick = () => { const priv = !p.private; changePost(p, { private: priv, caption: postText({ caption: p.text || '', captionEl: p.textEl || '', bilingual: !!p.textEl, hashtags: p.hashtags || '', private: priv }) }, t('changed')).catch(e => toast(t('refreshFail') + e.message, { bad: true })); };
+  if ($('#rtNow')) $('#rtNow').onclick = () => retryPost(p, true);
+  if ($('#rtNext')) $('#rtNext').onclick = () => retryPost(p, false);
   if ($('#fixT')) $('#fixT').onclick = () => fixText(p);
   if ($('#tDown')) $('#tDown').onclick = () => takeDown(p);
   if ($('#againQ')) $('#againQ').onclick = () => againToQueue(p);
@@ -697,11 +784,79 @@ async function againToQueue(p) {
   } catch (e) { await discardDraft(); render(); toast(t('refreshFail') + e.message, { bad: true }); }
 }
 
-/* ---------- the phone's own queued posts: change the text or the time ---------- */
+/* ---------- queued posts: change the text, the time, Instagram / Facebook, take out, try again ----------
+   The phone's own posts are written as they are; a computer post gets a change note (merge.js addEdit): it is in the
+   queue at once (the publisher uses it with the computer off) and the computer takes it in when it next uploads. */
 async function saveOwn(post, msg) {
   const posts = await updateQueue(q => CM.update(q, 'phone', (q.posts || []).filter(x => owner(x) === 'phone').map(x => x.id === post.id ? post : x), [], []));
   updateSchedule(posts).catch(() => null);
-  closeSheet(); render(); toast(msg || t('changed'));
+  closeSheet(); render(); toast(msg || t('changed'), { ok: true });
+}
+async function changePost(p, set, msg) {
+  if (owner(p) === 'phone') return saveOwn({ ...p, ...set }, msg);
+  const posts = await updateQueue(q => CM.addEdit(q, { id: uid('e'), postId: p.id, by: 'phone', set }));
+  updateSchedule(posts).catch(() => null);
+  closeSheet(); render(); toast(msg || t('changed'), { ok: true });
+}
+function togglePlatform(p, k) {
+  const pl = { ig: !!p.platforms?.ig, fb: !!p.platforms?.fb, [k]: !p.platforms?.[k] };
+  if (!pl.ig && !pl.fb) { toast(t('noPlatform'), { bad: true }); return; }
+  changePost(p, { platforms: pl }).catch(e => toast(t('refreshFail') + e.message, { bad: true }));
+}
+/* a computer post taken out from the phone (Undo puts it back) */
+async function removePc(post) {
+  closeSheet();
+  const eid = uid('e');
+  try {
+    const posts = await updateQueue(q => CM.addEdit(q, { id: eid, postId: post.id, by: 'phone', remove: true }));
+    updateSchedule(posts).catch(() => null);
+    render();
+    toast(t('removed'), { undo: async () => {
+      const back = await updateQueue(q => ({ posts: [...(q.posts || []).filter(x => x.id !== post.id), post].sort((a, b) => new Date(a.time) - new Date(b.time)),
+        removed: (q.removed || []).filter(x => x.id !== post.id), edits: (q.edits || []).filter(e => e.id !== eid) }));
+      updateSchedule(back).catch(() => null); render();
+    } });
+  } catch (e) { toast(t('refreshFail') + e.message, { bad: true }); }
+}
+/* A post that did not go up: now (the publisher starts at once, ~1 minute) or in the next free slot. */
+async function retryPost(p, now) {
+  const time = now ? new Date().toISOString() : nextSlotIso();
+  try {
+    await changePost(p, { time, manualTime: true, retry: (p.retry || 0) + 1 }, now ? t('retrySent') : t('queuedOk', fmtTime(time)));
+    if (now) { try { await runPublisher(); } catch (e) { toast(e.status === 403 || e.status === 404 ? t('needActions') : t('refreshFail') + e.message, { bad: true, ms: 10000 }); } setTimeout(() => loadCloud(false), 75000); }
+  } catch (e) { toast(t('refreshFail') + e.message, { bad: true }); }
+}
+/* The weekly schedule (same as the computer's): saved in shared.json; the computer takes it in when it next opens. */
+function openSchedule() {
+  const sl = slots().map(x => ({ ...x }));
+  const order = [1, 2, 3, 4, 5, 6, 0], days = TX.L[lang()].days;
+  const sel = (v, n, step, attr) => `<select ${attr}>${[...Array(n / step)].map((_, i) => { const x = String(i * step).padStart(2, '0'); return `<option ${x === v ? 'selected' : ''}>${x}</option>`; }).join('')}${+v % step ? `<option selected>${v}</option>` : ''}</select>`;
+  const draw = () => {
+    const rows = order.flatMap(d => sl.filter(x => x.day === d)).map(x => { const i = sl.indexOf(x), [h, m] = x.time.split(':');
+      return `<div class="tr" data-i="${i}"><b>${esc(days[x.day])}</b>${sel(h, 24, 1, 'data-h')}<span>:</span>${sel(m, 60, 5, 'data-m')}<button class="x" data-del="${i}">×</button></div>`; }).join('');
+    openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('schedTitle'))}</div><div class="hint">${esc(t('schedHint'))}</div>
+      <div class="sch"><div class="days">${order.map(d => `<button class="${sl.some(x => x.day === d) ? 'on' : ''}" data-day="${d}">${esc(days[d])}</button>`).join('')}</div>${rows}
+      <div class="hint">${esc(t('perWeek', sl.length))}</div></div>
+      <button class="big primary" id="schOk">${esc(t('save'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
+      document.querySelectorAll('#sheetIn [data-day]').forEach(b => b.onclick = () => {
+        const d = +b.dataset.day;
+        if (sl.some(x => x.day === d)) { for (let i = sl.length - 1; i >= 0; i--) if (sl[i].day === d) sl.splice(i, 1); } else sl.push({ day: d, time: '18:30' });
+        draw();
+      });
+      document.querySelectorAll('#sheetIn .tr').forEach(r => r.querySelectorAll('select').forEach(x => x.onchange = () => { sl[+r.dataset.i].time = `${r.querySelector('[data-h]').value}:${r.querySelector('[data-m]').value}`; }));
+      document.querySelectorAll('#sheetIn [data-del]').forEach(b => b.onclick = () => { sl.splice(+b.dataset.del, 1); draw(); });
+      $('#schOk').onclick = async () => {
+        $('#schOk').disabled = true;
+        try {
+          const cur = await getJson(qRepo(), 'shared.json', {}) || {};
+          const next = { ...cur, slots: sl, slotsAt: new Date().toISOString(), slotsBy: 'phone' };
+          await putFile(qRepo(), 'shared.json', b64e(JSON.stringify(next, null, 2)), 'SocialPost schedule (phone)');
+          P.shared = next; cacheCloud(); closeSheet(); render(); toast(t('schedSaved'), { ok: true, ms: 6000 });
+        } catch (e) { $('#schOk').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
+      };
+    });
+  };
+  draw();
 }
 function changeText(p) {
   const d = { caption: p.text || '', captionEl: p.textEl || '', bilingual: !!p.textEl, hashtags: p.hashtags || '', private: !!p.private };
@@ -717,7 +872,7 @@ function changeText(p) {
       d.caption = $('#ctC').value; d.captionEl = $('#ctE').value; d.bilingual = !!d.captionEl.trim(); d.hashtags = $('#ctH').value;
       if (!d.caption.trim()) { toast(t('noCaption'), { bad: true }); return; }
       $('#ctOk').disabled = true;
-      try { await saveOwn({ ...p, text: d.caption, textEl: d.bilingual ? d.captionEl : '', hashtags: d.hashtags, private: d.private, caption: postText(d) }); }
+      try { await changePost(p, { text: d.caption, textEl: d.bilingual ? d.captionEl : '', hashtags: d.hashtags, private: d.private, caption: postText(d) }); }
       catch (e) { $('#ctOk').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
     };
   });
@@ -730,7 +885,7 @@ function changeTime(p) {
       const v = new Date($('#cwT').value);
       if (isNaN(v) || v <= new Date()) { toast(t('pastTime'), { bad: true }); return; }
       $('#cwOk').disabled = true;
-      try { await saveOwn({ ...p, time: v.toISOString() }, t('queuedOk', fmtTime(v.toISOString()))); }
+      try { await changePost(p, { time: v.toISOString(), manualTime: true }, t('queuedOk', fmtTime(v.toISOString()))); }
       catch (e) { $('#cwOk').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
     };
   });
@@ -1020,10 +1175,80 @@ function renderPosted() {
 }
 
 /* ---------- settings ---------- */
+/* ================= music for Reels: the app's songs and my MP3s from the computer (kept on the phone) ================= */
+const MLIB = [1, 2, 3, 4].map(n => ({ id: 'lib:xaroumeno-' + n, kind: 'happy', n, file: `music/xaroumeno-${n}.mp3`, d: 'trh' + n }))
+  .concat([1, 2, 3, 4].map(n => ({ id: 'lib:epaggelmatiko-' + n, kind: 'pro', n, file: `music/epaggelmatiko-${n}.mp3`, d: 'trp' + n })));
+const mpKey = id => 'mp3:' + id;
+const mpHave = () => { try { return new Set(JSON.parse(localStorage.getItem('sp.mp3s')) || []); } catch { return new Set(); } };
+const mpSave = set => { try { localStorage.setItem('sp.mp3s', JSON.stringify([...set])); } catch { /* */ } };
+/* MP3s added on the computer (music.json in the private repo) come down by themselves; removed ones go. */
+async function syncMusic() {
+  if (P.mBusy || !ready()) return;
+  P.mBusy = true; P.mFail = P.mFail || {};
+  try {
+    const have = mpHave(), want = new Set((P.music || []).map(x => x.id));
+    for (const id of [...have]) if (!want.has(id)) { await DB.del(mpKey(id)); have.delete(id); }
+    mpSave(have);
+    for (const m of P.music || []) {
+      if (have.has(m.id)) continue;
+      delete P.mFail[m.id];
+      try {
+        const r = await fetch(`https://api.github.com/repos/${qRepo()}/contents/${m.path}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json', Authorization: 'Bearer ' + P.cfg.token, 'X-GitHub-Api-Version': '2022-11-28' } });
+        if (!r.ok) throw new Error('GitHub ' + r.status);
+        await DB.put(mpKey(m.id), await r.blob()); have.add(m.id); mpSave(have);
+      } catch (e) { P.mFail[m.id] = e.message; }
+      drawMusic();
+    }
+  } finally { P.mBusy = false; drawMusic(); }
+}
+function drawMusic() {
+  const box = $('#mus'); if (!box) return;
+  const tab = P.mTab || 'mine', have = mpHave();
+  const rows = tab === 'mine'
+    ? (P.music || []).map(m => ({ id: m.id, name: m.name, sub: m.src || 'MP3', ok: have.has(m.id), st: have.has(m.id) ? `${CLOUD_OK} ${esc(t('mOnPhone'))}` : esc(P.mFail && P.mFail[m.id] ? t('mDlFail') : t('mDl')) }))
+    : MLIB.filter(x => x.kind === tab).map(x => ({ id: x.id, name: TX.t(lang(), x.kind === 'happy' ? 'mHappyN' : 'mProN', x.n), sub: TX.t(lang(), x.d), lib: true }));
+  box.innerHTML = `<h4>${esc(t('mTitle'))}</h4>
+    <div class="seg2">${[['happy', t('mHappy')], ['pro', t('mPro')], ['mine', t('mMine', (P.music || []).length)]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-mtab="${k}">${esc(l)}</button>`).join('')}</div>
+    ${rows.map(r => `<div class="mr"><button class="pl" data-mplay="${esc(r.id)}" ${!r.lib && !r.ok ? 'disabled' : ''}>${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${r.lib ? '' : `<span class="st ${r.ok ? '' : 'wait'}">${r.st}</span>`}</div>`).join('')
+      || (tab === 'mine' ? `<div class="hint">${esc(t('mNoMine'))}</div>` : '')}
+    <div class="hint">${esc(t('mHint'))}</div>`;
+  box.querySelectorAll('[data-mtab]').forEach(b => b.onclick = () => { P.mTab = b.dataset.mtab; stopMusic(); drawMusic(); });
+  box.querySelectorAll('[data-mplay]').forEach(b => b.onclick = () => playMusic(b.dataset.mplay));
+  paintPlay(); prepMusic();
+}
+function stopMusic() { if (P.mAudio) P.mAudio.pause(); P.mAudio = null; P.mPlaying = null; }
+/* ▶ / ❚❚ change only the buttons: the list stays where it is */
+/* iPhone plays sound only when play() runs straight from the tap, so my MP3s are made ready (from the phone's storage) before the tap */
+async function prepMusic() {
+  P.mUrls = P.mUrls || {};
+  const have = mpHave();
+  // a fresh copy in memory: a link straight to the stored file does not play everywhere (Safari, some Chrome)
+  for (const id of have) if (!P.mUrls[id]) {
+    const b = await DB.get(mpKey(id)).catch(() => null);
+    if (b && !P.mUrls[id]) { const copy = new Blob([await b.arrayBuffer()], { type: 'audio/mpeg' }); if (!P.mUrls[id]) P.mUrls[id] = URL.createObjectURL(copy); }
+  }
+  for (const id of Object.keys(P.mUrls)) if (!have.has(id)) { URL.revokeObjectURL(P.mUrls[id]); delete P.mUrls[id]; }
+  document.querySelectorAll('[data-mplay]').forEach(b => { if (!MLIB.find(x => x.id === b.dataset.mplay)) b.disabled = !P.mUrls[b.dataset.mplay]; });
+}
+function playMusic(id) {
+  const again = P.mPlaying === id;
+  stopMusic();
+  if (!again) {
+    const lib = MLIB.find(x => x.id === id);
+    const url = lib ? lib.file : (P.mUrls || {})[id];
+    if (!url) { paintPlay(); return; }
+    P.mAudio = new Audio(url); P.mPlaying = id;
+    P.mAudio.onended = () => { P.mPlaying = null; paintPlay(); };
+    P.mAudio.play().catch(() => { P.mPlaying = null; paintPlay(); });
+  }
+  paintPlay();
+}
+function paintPlay() { document.querySelectorAll('[data-mplay]').forEach(b => { b.textContent = P.mPlaying === b.dataset.mplay ? '❚❚' : '▶'; b.classList.toggle('on', P.mPlaying === b.dataset.mplay); }); }
+
 function renderSettings() {
   setTop(`<span class="ttl">${esc(t('setTitle'))}</span>`);
   const c = P.cfg;
-  $('#main').innerHTML = `<div class="set">
+  $('#main').innerHTML = `<div class="set">${ready() ? '<div class="card mus" id="mus"></div>' : ''}
     <label class="lbl">${esc(t('ghUser'))}</label><input type="text" id="sOwner" value="${esc(c.owner)}" autocapitalize="off" autocorrect="off" spellcheck="false">
     <label class="lbl">${esc(t('ghToken'))}</label><input type="password" id="sToken" placeholder="${c.token ? esc(t('saved')) : 'github_pat_…'}" autocomplete="off">
     <div class="hint">${esc(t('ghTokenHint'))}</div>
@@ -1045,6 +1270,7 @@ function renderSettings() {
     if ($('#sGem').value.trim()) c.geminiKey = $('#sGem').value.trim();
     saveCfg();
   };
+  drawMusic(); syncMusic();
   $('#sSave').onclick = () => { store(); toast(t('savedOk')); render(); loadCloud(true); };
   $('#sCheck').onclick = async () => {
     store();
@@ -1081,7 +1307,7 @@ function openSheet(html, bind) {
 function closeSheet() { const w = $('#sheet'); w.hidden = true; w.innerHTML = ''; }
 let toastTimer = null;
 function toast(msg, o = {}) {
-  const el = $('#toast'); el.hidden = false; el.className = 'toast' + (o.bad ? ' bad' : '');
+  const el = $('#toast'); el.hidden = false; el.className = 'toast' + (o.bad ? ' bad' : o.ok ? ' ok' : '');
   el.innerHTML = `<span style="flex:1">${esc(msg)}</span>${o.undo ? `<button id="tUndo">${esc(t('undo'))}</button>` : ''}`;
   if (o.undo) $('#tUndo').onclick = () => { el.hidden = true; o.undo(); };
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, o.ms || (o.undo ? 7000 : 3500));

@@ -35,7 +35,46 @@
     const newTomb = posts0.filter(p => (rm.has(p.id) && owner(p) !== who) || (owner(p) === who && !mineIds.has(p.id)))
       .map(p => ({ id: p.id, by: who, at }));
     const removed = [...tomb.filter(tb => !backIds.has(tb.id) && !newTomb.some(n => n.id === tb.id)), ...newTomb].slice(-200);
-    return { posts, removed };
+    return { posts, removed, edits: (q && q.edits) || [] };
+  }
+
+  /* ---------- one side changing the OTHER side's queued post (the phone changing a computer post) ----------
+     The change goes into queue.json at once (so the publisher uses it even when the computer is off) and a note
+     of it stays in q.edits until the post's owner has taken it in (taken: true), so the owner does not write
+     its old copy over it. edit: { id, postId, by, at, set: { text, textEl, hashtags, caption, private, platforms,
+     time, manualTime, retry }, remove?: true, taken?: true } */
+  const EDIT_KEYS = ['text', 'textEl', 'hashtags', 'caption', 'private', 'platforms', 'time', 'manualTime', 'retry'];
+  const pick = set => { const o = {}; for (const k of EDIT_KEYS) if (set && set[k] !== undefined) o[k] = set[k]; return o; };
+  function addEdit(q, edit, now) {
+    const posts0 = (q && q.posts) || [], tomb = (q && q.removed) || [];
+    const at = edit.at || (now || new Date()).toISOString();
+    const e = { ...edit, at, set: pick(edit.set) };
+    let posts = posts0, removed = tomb;
+    if (e.remove) {
+      posts = posts0.filter(p => p.id !== e.postId);
+      if (posts.length !== posts0.length) removed = [...tomb.filter(tb => tb.id !== e.postId), { id: e.postId, by: e.by, at }].slice(-200);
+    } else posts = posts0.map(p => p.id === e.postId ? { ...p, ...e.set } : p);
+    posts = posts.slice().sort((a, b) => new Date(a.time || 8.64e15) - new Date(b.time || 8.64e15));
+    const edits = [...((q && q.edits) || []).filter(x => x.id !== e.id), e].slice(-200);
+    return { posts, removed, edits };
+  }
+  /* Changes the other side made to `who`'s posts that `who` has not taken in yet (oldest first). */
+  function editsFor(q, who) {
+    return ((q && q.edits) || []).filter(e => !e.taken && e.by !== who).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  }
+  /* `who`'s own posts with those changes on top; a post taken out from the other side is left out. */
+  function applyEdits(mine, edits) {
+    let out = (mine || []).slice();
+    for (const e of edits || []) {
+      if (e.remove) out = out.filter(p => p.id !== e.postId);
+      else out = out.map(p => p.id === e.postId ? { ...p, ...pick(e.set) } : p);
+    }
+    return out;
+  }
+  /* Marks changes as taken in; notes older than 30 days go away. */
+  function markTaken(edits, ids, now) {
+    const set = new Set(ids || []), old = (now || new Date()).getTime() - 30 * 86400000;
+    return (edits || []).map(e => set.has(e.id) ? { ...e, taken: true } : e).filter(e => !e.taken || new Date(e.at).getTime() > old);
   }
 
   /* Posts of the other side (what this side shows but does not change). */
@@ -102,5 +141,5 @@
     return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down');
   }
 
-  return { owner, mergeQueue, update, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
+  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
 });

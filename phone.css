@@ -182,3 +182,66 @@ details.alts textarea { min-height: 54px; margin-top: 6px; font-size: 14px; }
 /* a Reel (video) made on the computer */
 .qi .cv, .stripv > div { position: relative; }
 .rv { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.5); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 13px; }
+
+/* ---------- queue: last posted on top, 2-week calendar, short list ---------- */
+.pill .when2 { font-weight: 500; opacity: .8; }
+.pill .spin, .iconb.busy span { display: inline-block; animation: spspin .9s linear infinite; }
+@keyframes spspin { to { transform: rotate(360deg); } }
+.iconb.busy { background: var(--acc-bg); border-color: #9cc0e8; color: var(--acc); }
+.toast.ok { background: var(--ok); }
+.cl { flex: none; vertical-align: -1px; margin-right: 4px; color: var(--ok); }
+.lastbar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; width: 100%; text-align: left; font-family: inherit; color: var(--text); font-size: inherit; }
+.lastbar .cv { width: 40px; height: 50px; border-radius: 8px; flex: none; background: var(--line) center/cover no-repeat; }
+.lastbar .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.lastbar .lb { font-size: 11.5px; font-weight: 700; color: var(--ok); }
+.lastbar .nm { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lastbar .go { color: var(--muted); font-size: 20px; }
+.cal { padding: 10px 8px 8px; }
+.cal .wk { font-size: 12px; font-weight: 700; color: var(--muted); margin: 2px 4px 6px; }
+.cal .row7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal .row7 + .wk { margin-top: 10px; }
+.cal .dh { text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; }
+.cal .cd { min-height: 70px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px 5px; min-width: 0; }
+.cal .cd.past { opacity: .55; }
+.cal .cd.today { border: 2px solid var(--acc); background: var(--panel); }
+.cal .dn { font-size: 12px; font-weight: 700; }
+.cal .ct { width: 34px; height: 42px; border-radius: 6px; background: var(--line) center/cover no-repeat; position: relative; flex: none; }
+.cal .ct.free { background: none; border: 1.5px dashed var(--line2); }
+.cal .ct i { position: absolute; right: -5px; bottom: -5px; width: 16px; height: 16px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 10px; font-style: normal; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; }
+.cal .ct i.ph { background: var(--panel); color: var(--text); font-size: 9px; }
+.cal .ct i.bad { background: var(--bad); }
+.cal .ct i.rv { inset: 0; right: auto; bottom: auto; width: 100%; height: 100%; background: none; border: 0; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.cal .tmn { font-size: 10px; font-weight: 600; color: var(--acc); }
+.cal .tmn.ok { color: var(--ok); }
+.cal .tmn.bad { color: var(--bad); }
+.cal .tmn.free { color: var(--muted); font-weight: 500; }
+.schedlink { margin-top: 10px; width: 100%; background: none; border: 1px dashed var(--line2); border-radius: 10px; padding: 9px; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--acc); }
+.hrow { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.hrow .h { margin: 0 2px; }
+.alllink { background: var(--acc-bg); color: var(--acc); border: 0; border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 700; font-family: inherit; }
+.qi.newpost { outline: 2.5px solid var(--acc); box-shadow: 0 0 0 6px rgba(27,99,176,.15); }
+.newtag { display: inline-block; background: var(--acc); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 11px; font-weight: 700; vertical-align: 2px; }
+/* ---------- schedule ---------- */
+.sch { display: flex; flex-direction: column; gap: 10px; }
+.sch .days { display: flex; flex-wrap: wrap; gap: 8px; }
+.sch .days button { border: 1px solid var(--line2); border-radius: 999px; padding: 9px 13px; font-size: 15px; font-weight: 600; background: var(--panel); color: var(--text); font-family: inherit; }
+.sch .days button.on { background: var(--acc-bg); color: var(--acc); border-color: #9cc0e8; }
+.sch .tr { display: flex; align-items: center; gap: 8px; }
+.sch .tr b { width: 48px; font-size: 15px; }
+.sch .tr select { flex: 1; height: 46px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel); font-size: 17px; padding: 0 10px; font-family: inherit; color: var(--text); }
+.sch .tr .x { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel); font-size: 18px; color: var(--text); }
+/* ---------- music for Reels ---------- */
+.mus { padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+.mus h4 { margin: 0; font-size: 16px; }
+.mus .seg2 { display: flex; gap: 6px; }
+.mus .seg2 button { flex: 1; text-align: center; border: 1px solid var(--line2); border-radius: 10px; padding: 8px 4px; font-size: 12.5px; font-weight: 600; background: var(--panel); color: var(--text); white-space: nowrap; font-family: inherit; }
+.mus .seg2 button.on { background: var(--acc); color: #fff; border-color: var(--acc); }
+.mus .mr { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.mus .mr .pl { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line2); background: var(--panel); font-size: 15px; flex: none; color: var(--text); }
+.mus .mr .pl.on { background: var(--acc); color: #fff; border-color: var(--acc); }
+.mus .mr .pl:disabled { opacity: .4; }
+.mus .mr .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mus .mr .tx b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mus .mr .tx small { color: var(--muted); font-size: 12px; }
+.mus .mr .st { font-size: 12px; font-weight: 600; color: var(--ok); white-space: nowrap; display: inline-flex; align-items: center; }
+.mus .mr .st.wait { color: var(--muted); font-weight: 500; }
