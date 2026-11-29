@@ -63,11 +63,25 @@
     return ((q && q.edits) || []).filter(e => !e.taken && e.by !== who).sort((a, b) => String(a.at).localeCompare(String(b.at)));
   }
   /* `who`'s own posts with those changes on top; a post taken out from the other side is left out. */
+  /* A field changed on this side AFTER the other side's change keeps this side's value (post.fieldAt: when each
+     field was last changed here). The caption follows the text fields; manualTime follows the time. */
+  const FIELD_OF = { text: 'text', textEl: 'textEl', hashtags: 'hashtags', private: 'private', platforms: 'platforms', time: 'time', manualTime: 'time' };
+  function editWins(post, e) {
+    const fa = (post && post.fieldAt) || {}, set = pick(e.set), out = {}, lost = [];
+    for (const k of Object.keys(set)) {
+      if (k === 'caption') continue;
+      const f = FIELD_OF[k];
+      if (f && fa[f] && String(fa[f]) > String(e.at || '')) { if (!lost.includes(f)) lost.push(f); continue; }
+      out[k] = set[k];
+    }
+    if (set.caption !== undefined && !lost.some(f => ['text', 'textEl', 'hashtags', 'private'].includes(f))) out.caption = set.caption;
+    return { set: out, lost };
+  }
   function applyEdits(mine, edits) {
     let out = (mine || []).slice();
     for (const e of edits || []) {
       if (e.remove) out = out.filter(p => p.id !== e.postId);
-      else out = out.map(p => p.id === e.postId ? { ...p, ...pick(e.set) } : p);
+      else out = out.map(p => p.id === e.postId ? { ...p, ...editWins(p, e).set } : p);
     }
     return out;
   }
@@ -141,5 +155,5 @@
     return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down');
   }
 
-  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
+  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
 });
