@@ -42,7 +42,7 @@ const W = {
     aiLimit: 'Το δωρεάν όριο του Gemini για σήμερα τελείωσε. Δοκίμασε αργότερα ή γράψε το κείμενο μόνος σου.', aiErr: 'Το AI δεν απάντησε: ', noKey: 'Βάλε το κλειδί του Gemini στις Ρυθμίσεις.',
     searchPh: '🔍 Αναζήτηση (π.χ. JET24, stickers)', noPosted: 'Δεν έχει ανέβει τίποτα ακόμα.', noMatch: 'Δεν βρέθηκε τίποτα.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
     openIg: 'Άνοιξε στο Instagram ↗', openFb: 'Άνοιξε στο Facebook ↗', postedOn: d => `Ανέβηκε ${d}`, waitingFor: d => `Θα ανέβει ${d}`, failed: 'Δεν ανέβηκε',
-    remove: 'Βγάλε από την ουρά', removed: 'Βγήκε από την ουρά.', undo: 'Αναίρεση', pcOnly: 'Αυτό το post άλλαζει μόνο από τον υπολογιστή.', close: 'Κλείσε',
+    remove: 'Βγάλε από την ουρά', removed: 'Βγήκε από την ουρά.', undo: 'Αναίρεση', reelTap: '▶ Πάτα για να δεις το βίντεο', videoPc: 'Τα βίντεο (Reels) ξαναμπαίνουν στην ουρά από τον υπολογιστή.', pcOnly: 'Αυτό το post άλλαζει μόνο από τον υπολογιστή.', close: 'Κλείσε',
     setTitle: 'Ρυθμίσεις', ghUser: 'Χρήστης GitHub', ghToken: 'GitHub token (για το κινητό)', ghTokenHint: 'Fine-grained token · repos socialpost-queue και socialpost-images · Contents και Workflows → Read and write',
     qRepo: 'Ιδιωτικό repo (ουρά)', iRepo: 'Δημόσιο repo (φωτογραφίες)', gemKey: 'Κλειδί Gemini', saved: 'αποθηκευμένο ✓', saveBtn: 'Αποθήκευση', check: 'Έλεγχος σύνδεσης',
     keysHere: 'Τα κλειδιά μένουν μόνο σε αυτό το κινητό. Μην τα στείλεις πουθενά.', forget: 'Σβήσε τα κλειδιά από το κινητό', lang: 'Γλώσσα',
@@ -81,7 +81,7 @@ const W = {
     aiLimit: "Gemini's free limit for today is used up. Try later or write the text yourself.", aiErr: 'The AI did not answer: ', noKey: 'Put the Gemini key in Settings.',
     searchPh: '🔍 Search (e.g. JET24, stickers)', noPosted: 'Nothing posted yet.', noMatch: 'Nothing found.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
     openIg: 'Open on Instagram ↗', openFb: 'Open on Facebook ↗', postedOn: d => `Posted ${d}`, waitingFor: d => `Goes up ${d}`, failed: 'Not posted',
-    remove: 'Take out of the queue', removed: 'Taken out of the queue.', undo: 'Undo', pcOnly: 'This post can only be changed on the computer.', close: 'Close',
+    remove: 'Take out of the queue', removed: 'Taken out of the queue.', undo: 'Undo', reelTap: '▶ Tap to watch the video', videoPc: 'Videos (Reels) go back to the queue from the computer.', pcOnly: 'This post can only be changed on the computer.', close: 'Close',
     setTitle: 'Settings', ghUser: 'GitHub user', ghToken: 'GitHub token (for the phone)', ghTokenHint: 'Fine-grained token · repos socialpost-queue and socialpost-images · Contents and Workflows → Read and write',
     qRepo: 'Private repo (queue)', iRepo: 'Public repo (photos)', gemKey: 'Gemini key', saved: 'saved ✓', saveBtn: 'Save', check: 'Check the connection',
     keysHere: 'The keys stay only on this phone. Never send them anywhere.', forget: 'Delete the keys from the phone', lang: 'Language',
@@ -545,7 +545,7 @@ function renderQueue() {
     const r = P.results[p.id] || {};
     const bad = (r.igError || r.fbError) && !isDone(p);
     const dn = isDone(p) && CM.isDown(P.results, p, ms[p.id]);
-    return `<button class="card qi ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}></span><span class="t">${gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}</span>
+    return `<button class="card qi ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}</span>
       ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))} ✓</span>` : `<span class="tm">${esc(fmtTime(p.time))}</span>`}
       <span class="ell">${esc(p.text || p.caption || '')}</span>
       ${bad ? `<span class="hint bad">✗ ${esc(t('failed'))}</span>` : isDone(p) ? '' : `<span class="src">${owner(p) === 'phone' ? '📱' : '💻'} ${esc(owner(p) === 'phone' ? t('fromPhone') : t('fromPc'))}</span>`}</span></button>`;
@@ -574,7 +574,8 @@ function openPost(p) {
   };
   const up = k => r[k + 'Id'] && m[k] !== 'down' && m[k] !== 'pending';
   openSheet(`<button class="grab" data-close></button>
-    <div class="stripv ${down ? 'down' : ''}">${(p.images || []).map((_, i) => `<div ${cover(p, i)} data-view="${i}"></div>`).join('')}</div>
+    <div class="stripv ${down ? 'down' : ''}">${(p.images || []).map((_, i) => `<div ${cover(p, i)} data-view="${i}">${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</div>`).join('')}</div>
+    ${p.kind === 'reel' && p.video ? `<div class="hint">${esc(t('reelTap'))}</div>` : ''}
     <div>${gcl(p)}<div class="ttl mid">${esc(pname(p))}${privB(p)}</div>
       <div class="${done ? 'when' : 'hint'}">${esc(done ? t('postedOn', fmtTime(postedAt(p))) : t('waitingFor', fmtTime(p.time)))} · ${mine ? '📱 ' + esc(t('fromPhone')) : '💻 ' + esc(t('fromPc'))}</div>
       ${down ? `<div class="hint">${esc(t('downMark', fmtTime(m.downAt)))}</div>` : ''}</div>
@@ -586,11 +587,12 @@ function openPost(p) {
     ${done && !down && up('ig') ? `<button class="big" id="oIg">${esc(t('openIg'))}</button>` : ''}
     ${done && !down && up('fb') ? `<button class="big" id="oFb">${esc(t('openFb'))}</button>` : ''}
     ${done && !down && (up('ig') || up('fb')) ? `<button class="big" id="fixT">${esc(t('fixText'))}</button><button class="big danger" id="tDown">${esc(t('takeDown'))}</button>` : ''}
-    ${down ? `<button class="big primary" id="againQ">${esc(t('againQueue'))}</button>` : ''}
+    ${down && p.kind !== 'reel' ? `<button class="big primary" id="againQ">${esc(t('againQueue'))}</button>` : ''}
+    ${down && p.kind === 'reel' ? `<div class="hint">${esc(t('videoPc'))}</div>` : ''}
     ${!done && mine ? `<button class="big" id="chT">${esc(t('changeText'))}</button><button class="big" id="chW">${esc(t('changeTime'))}</button><button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
     ${!done && !mine ? `<div class="hint">${esc(t('pcOnly'))}</div>` : ''}
     <button class="big" data-close>${esc(t('close'))}</button>`, () => {
-    document.querySelectorAll('#sheetIn [data-view]').forEach(v => v.onclick = () => viewPhotos(p.images || [], +v.dataset.view));
+    document.querySelectorAll('#sheetIn [data-view]').forEach(v => v.onclick = () => (p.kind === 'reel' && p.video ? window.open(p.video, '_blank') : viewPhotos(p.images || [], +v.dataset.view)));
   });
   if ($('#oIg')) $('#oIg').onclick = () => window.open(r.igLink || 'https://www.instagram.com/', '_blank');
   if ($('#oFb')) $('#oFb').onclick = () => window.open(r.fbLink || `https://www.facebook.com/${r.fbId}`, '_blank');
@@ -1009,7 +1011,7 @@ function renderPosted() {
     const months = [];
     list.forEach(p => { const dt = new Date(postedAt(p)), key = dt.getFullYear() * 12 + dt.getMonth(); let m = months.find(x => x.key === key); if (!m) months.push(m = { key, name: dt.toLocaleDateString(locale(), { month: 'long', year: 'numeric' }), items: [] }); m.items.push(p); });
     $('#pgrid').innerHTML = !all.length ? `<div class="empty-msg">${esc(t('noPosted'))}</div>` : !list.length ? `<div class="empty-msg">${esc(t('noMatch'))}</div>`
-      : months.map(m => `<div class="mon">${esc(m.name)}</div><div class="pg" style="margin-top:8px">${m.items.map(p => { const dn = CM.isDown(P.results, p, ms[p.id]); return `<button class="pc ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><div class="im" ${cover(p)}>${(p.images || []).length > 1 ? `<span class="n">⧉ ${p.images.length}</span>` : ''}${p.private ? '<span class="lk">🔒</span>' : ''}</div>
+      : months.map(m => `<div class="mon">${esc(m.name)}</div><div class="pg" style="margin-top:8px">${m.items.map(p => { const dn = CM.isDown(P.results, p, ms[p.id]); return `<button class="pc ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><div class="im" ${cover(p)}>${p.kind === 'reel' ? '<span class="n">▶ Reel</span>' : (p.images || []).length > 1 ? `<span class="n">⧉ ${p.images.length}</span>` : ''}${p.private ? '<span class="lk">🔒</span>' : ''}</div>
         <div class="in">${gcl(p)}<b>${esc(pname(p))}</b>${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : `<span class="when">${esc(fmtTime(postedAt(p)))} ✓${ms[p.id] && (ms[p.id].ig === 'pending' || ms[p.id].fb === 'pending') ? ' · ' + esc(t('downPending')) : ''}</span>`}</div></button>`; }).join('')}</div>`).join('');
     document.querySelectorAll('.pc[data-post]').forEach(b => b.onclick = () => openPost(all.find(p => p.id === b.dataset.post)));
   };

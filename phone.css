@@ -178,3 +178,7 @@ details.alts textarea { min-height: 54px; margin-top: 6px; font-size: 14px; }
 .vw-dots { display: flex; gap: 6px; justify-content: center; padding: 10px 0 calc(14px + var(--safe-b)); min-height: 30px; }
 .vw-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.35); }
 .vw-dots i.on { background: #fff; }
+
+/* a Reel (video) made on the computer */
+.qi .cv, .stripv > div { position: relative; }
+.rv { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.5); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 13px; }

@@ -11,6 +11,9 @@
     '1:1': { w: 1, h: 1, outW: 1080, outH: 1080 },
     '1.91:1': { w: 1.91, h: 1, outW: 1080, outH: 566 }
   };
+  /* Reels (videos) are always 9:16, 1080 x 1920. Kept out of ASPECTS so the photo screens do not offer it. */
+  const REEL = { w: 9, h: 16, outW: 1080, outH: 1920 };
+  const shape = aspect => ASPECTS[aspect] || (aspect === '9:16' ? REEL : ASPECTS['4:5']);
 
   function defaultAdj() {
     return { auto: null, style: null, bright: 0, contrast: 0, warmth: 0, sat: 0, sharp: 0 };
@@ -168,7 +171,7 @@
 
   /* ---------- crop ---------- */
   function aspectRatio(aspect) {
-    const a = ASPECTS[aspect] || ASPECTS['4:5'];
+    const a = shape(aspect);
     return a.w / a.h;
   }
   /* Crop with straightening.
@@ -228,7 +231,7 @@
     ctx.restore();
   }
   function outputSize(aspect) {
-    const a = ASPECTS[aspect] || ASPECTS['4:5'];
+    const a = shape(aspect);
     return { w: a.outW, h: a.outH };
   }
   /* Posted sizes: Instagram takes up to 1440 px wide, Facebook shows up to 2048 px. */
@@ -236,7 +239,7 @@
   /* Final size for a platform: as wide as asked, never wider than the crop has real pixels,
      never under the usual 1080 px. */
   function finalSize(aspect, cropW, maxW) {
-    const a = ASPECTS[aspect] || ASPECTS['4:5'];
+    const a = shape(aspect);
     const w = Math.max(a.outW, Math.min(maxW || a.outW, Math.floor(cropW || 0)));
     return { w, h: Math.round(w * a.outH / a.outW) };
   }
@@ -252,6 +255,24 @@
     x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
     drawCropped(x, src, W, H, r, outW, outH);
     return out;
+  }
+
+  /* ---------- the same colours for a video ----------
+     applyAdj only changes each pixel by its own colour, so it can be written as a 3D table (.cube) that ffmpeg
+     uses on every frame of the video. 52 points per colour: every point is a whole number (0, 5, 10 … 255),
+     so the table gives exactly the photo's colours there and smooth values in between. Red changes fastest. */
+  function cubeLUT(adj, n) {
+    n = n || 52;
+    const step = 255 / (n - 1), N = n * n * n;
+    const data = new Uint8ClampedArray(N * 4);
+    for (let b = 0, i = 0; b < n; b++) for (let g = 0; g < n; g++) for (let r = 0; r < n; r++, i += 4) {
+      data[i] = Math.round(r * step); data[i + 1] = Math.round(g * step); data[i + 2] = Math.round(b * step); data[i + 3] = 255;
+    }
+    applyAdj(data, adj);
+    const lines = ['TITLE "SocialPost"', `LUT_3D_SIZE ${n}`, 'DOMAIN_MIN 0.0 0.0 0.0', 'DOMAIN_MAX 1.0 1.0 1.0'];
+    const f = x => (x / 255).toFixed(5);
+    for (let i = 0; i < N * 4; i += 4) lines.push(`${f(data[i])} ${f(data[i + 1])} ${f(data[i + 2])}`);
+    return lines.join('\n') + '\n';
   }
 
   /* ---------- duplicate fingerprints (difference hash) ----------
@@ -302,6 +323,6 @@
     return best;
   }
 
-  return { ASPECTS, insideTurned, drawCropped, defaultAdj, sharpen, stats, averageStats, matchStyle, defaultCrop, analyseAuto, applyAdj, cropRect, clampCrop, outputSize, finalSize, renderCrop, outSharp, IG_W, FB_W,
+  return { ASPECTS, REEL, cubeLUT, insideTurned, drawCropped, defaultAdj, sharpen, stats, averageStats, matchStyle, defaultCrop, analyseAuto, applyAdj, cropRect, clampCrop, outputSize, finalSize, renderCrop, outSharp, IG_W, FB_W,
     aspectRatio, dHashRGBA, dHashFromGray9x8, hamming, minDistance };
 });
