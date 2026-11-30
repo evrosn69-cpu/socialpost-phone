@@ -19,7 +19,7 @@ const W = {
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ουρά', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
-    dragHint: 'Κράτα πατημένη μια μικρή φωτογραφία και σύρε τη για να αλλάξεις σειρά.', photoDeleted: n => `Σβήστηκε η φωτογραφία ${n}`, tapEdit: 'πάτα για επεξεργασία', discard: 'Σβήσε αυτό το post', discardQ: 'Να σβηστεί το post που ετοιμάζεις;', yesDiscard: 'Ναι, σβήσ\' το', cancel: 'Άκυρο',
+    dragHint: 'Κράτα πατημένη μια μικρή φωτογραφία και σύρε τη για να αλλάξεις σειρά.', changeOrder: '↕ Σειρά φωτογραφιών', orderHint: 'Πάτα μια φωτογραφία και ◀ ▶, ή κράτα την πατημένη και σύρε τη.', orderSaved: '✓ Άλλαξε η σειρά', photoDeleted: n => `Σβήστηκε η φωτογραφία ${n}`, tapEdit: 'πάτα για επεξεργασία', discard: 'Σβήσε αυτό το post', discardQ: 'Να σβηστεί το post που ετοιμάζεις;', yesDiscard: 'Ναι, σβήσ\' το', cancel: 'Άκυρο',
     colours: 'Χρώματα', crop: 'Κοπή', style: s => `✨ Στυλ «${s}»`, styleOff: '✨ Στυλ: κλειστό', autoOnly: '✨ Αυτόματα', reset: '↺ Επαναφορά',
     bright: 'Φωτεινότητα', contrast: 'Αντίθεση', warmth: 'Ζεστασιά', sat: 'Κορεσμός', sharp: 'Ευκρίνεια', straighten: 'Ίσιωμα', zoom: 'Zoom',
     sameColours: 'Ίδια χρώματα σε όλες', sameCrop: 'Ίδια κοπή σε όλες', centre: '⊕ Κέντρο', holdBefore: 'κράτα το δάχτυλο πάνω της = Πριν',
@@ -68,7 +68,7 @@ const W = {
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Queue', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
-    dragHint: 'Hold a small photo and drag it to change the order.', photoDeleted: n => `Photo ${n} deleted`, tapEdit: 'tap to edit', discard: 'Delete this post', discardQ: 'Delete the post you are making?', yesDiscard: 'Yes, delete it', cancel: 'Cancel',
+    dragHint: 'Hold a small photo and drag it to change the order.', changeOrder: '↕ Photo order', orderHint: 'Tap a photo and ◀ ▶, or hold it and drag.', orderSaved: '✓ Order changed', photoDeleted: n => `Photo ${n} deleted`, tapEdit: 'tap to edit', discard: 'Delete this post', discardQ: 'Delete the post you are making?', yesDiscard: 'Yes, delete it', cancel: 'Cancel',
     colours: 'Colours', crop: 'Crop', style: s => `✨ Style "${s}"`, styleOff: '✨ Style: off', autoOnly: '✨ Automatic', reset: '↺ Revert',
     bright: 'Brightness', contrast: 'Contrast', warmth: 'Warmth', sat: 'Saturation', sharp: 'Sharpness', straighten: 'Straighten', zoom: 'Zoom',
     sameColours: 'Same colours for all', sameCrop: 'Same crop for all', centre: '⊕ Centre', holdBefore: 'hold your finger on it = Before',
@@ -674,6 +674,7 @@ function openPost(p) {
     ${!done && isFailed(p) ? `<button class="big primary" id="rtNow">${esc(t('retryNow'))}</button><button class="big" id="rtNext">${esc(t('retryNext', fmtTime(nextSlotIso())))}</button><div class="hint">${esc(t('retryHint'))}</div>` : ''}
     ${!done && !isFailed(p) ? `<div class="row" style="flex-wrap:wrap;gap:8px"><button class="pill big ${p.platforms?.ig ? 'ok' : 'n'}" id="plIg">${p.platforms?.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${p.platforms?.fb ? 'ok' : 'n'}" id="plFb">${p.platforms?.fb ? '✓ ' : ''}Facebook</button>
       <button class="pill big priv ${p.private ? 'on' : 'n'}" id="plPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>` : ''}
+    ${!done && mine && p.kind !== 'reel' && (p.images || []).length > 1 ? `<button class="big" id="chO">${esc(t('changeOrder'))}</button>` : ''}
     ${!done ? `<button class="big" id="chT">${esc(t('changeText'))}</button><button class="big" id="chW">${esc(t('changeTime'))}</button><button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
     ${!done && !mine ? `<div class="hint">${esc(t('pcSync'))}</div>` : ''}
     <button class="big" data-close>${esc(t('close'))}</button>`, () => {
@@ -690,6 +691,7 @@ function openPost(p) {
   if ($('#fixT')) $('#fixT').onclick = () => fixText(p);
   if ($('#tDown')) $('#tDown').onclick = () => takeDown(p);
   if ($('#againQ')) $('#againQ').onclick = () => againToQueue(p);
+  if ($('#chO')) $('#chO').onclick = () => changeOrder(p);
   if ($('#chT')) $('#chT').onclick = () => changeText(p);
   if ($('#chW')) $('#chW').onclick = () => changeTime(p);
 }
@@ -794,6 +796,27 @@ async function saveOwn(post, msg) {
   const posts = await updateQueue(q => CM.update(q, 'phone', (q.posts || []).filter(x => owner(x) === 'phone').map(x => x.id === post.id ? post : x), [], []));
   updateSchedule(posts).catch(() => null);
   closeSheet(); render(); toast(msg || t('changed'), { ok: true });
+}
+/* The order of the photos of a post waiting in the queue: ◀ ▶ or hold and drag; saved as a change (it goes to the cloud at once) */
+function changeOrder(p) {
+  let order = (p.images || []).map((_, i) => i), cur = 0;
+  const draw = () => {
+    $('#ordStrip').innerHTML = order.map((k, i) => `<button class="th ${i === cur ? 'on' : ''}" data-i="${i}" style="background-image:url('${esc(p.images[k])}')"><span class="n">${i + 1}</span></button>`).join('');
+    $('#oL').disabled = cur === 0; $('#oR').disabled = cur === order.length - 1;
+    $('#oSave').disabled = order.every((k, i) => k === i);
+    document.querySelectorAll('#ordStrip .th').forEach(b => b.onclick = () => { if (Date.now() - (P.dragged || 0) < 400) return; cur = +b.dataset.i; draw(); });
+  };
+  const move = (from, to) => { if (to < 0 || to >= order.length) return; const [k] = order.splice(from, 1); order.splice(to, 0, k); cur = to; draw(); };
+  openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('changeOrder'))}</div>
+    <div class="strip" id="ordStrip"></div>
+    <div class="btns"><button class="big" id="oL">◀</button><button class="big" id="oR">▶</button></div>
+    <div class="hint">${esc(t('orderHint'))}</div>
+    <button class="big primary" id="oSave">${esc(t('save'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
+    draw();
+    $('#oL').onclick = () => move(cur, cur - 1); $('#oR').onclick = () => move(cur, cur + 1);
+    dragStrip($('#ordStrip'), move);
+    $('#oSave').onclick = () => changePost(p, CM.reorderSet(p, order), t('orderSaved')).catch(e => toast(t('refreshFail') + e.message, { bad: true }));
+  });
 }
 async function changePost(p, set, msg) {
   if (owner(p) === 'phone') {
@@ -932,10 +955,11 @@ function zoomPhoto(ph) {
   viewPhotos([c.toDataURL('image/jpeg', 0.9)], 0);
 }
 /* Hold a thumbnail for a moment, then drag it to its new place */
-function dragStrip(strip) {
+function dragStrip(strip, onMove) {
   if (!strip) return;
+  onMove = onMove || movePhoto;
   let hold = null, drag = null, hx = 0, hy = 0;
-  const at = (x, y) => { const el = document.elementFromPoint(x, y); const th = el && el.closest && el.closest('#strip .th[data-i]'); return th ? +th.dataset.i : null; };
+  const at = (x, y) => { const el = document.elementFromPoint(x, y); const th = el && el.closest && el.closest('.th[data-i]'); return th && strip.contains(th) ? +th.dataset.i : null; };
   strip.addEventListener('touchstart', ev => {
     const th = ev.target.closest('.th[data-i]'); if (!th || ev.touches.length !== 1) return;
     const tc = ev.touches[0], from = +th.dataset.i;
@@ -954,7 +978,7 @@ function dragStrip(strip) {
     clearTimeout(hold); hold = null;
     if (!drag) return;
     const { from, to, el } = drag; drag = null; el.classList.remove('lift');
-    if (to !== from) { movePhoto(from, to); P.dragged = Date.now(); }
+    if (to !== from) { onMove(from, to); P.dragged = Date.now(); }
   };
   strip.addEventListener('touchend', end); strip.addEventListener('touchcancel', end);
 }

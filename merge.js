@@ -43,7 +43,7 @@
      of it stays in q.edits until the post's owner has taken it in (taken: true), so the owner does not write
      its old copy over it. edit: { id, postId, by, at, set: { text, textEl, hashtags, caption, private, platforms,
      time, manualTime, retry }, remove?: true, taken?: true } */
-  const EDIT_KEYS = ['text', 'textEl', 'hashtags', 'caption', 'private', 'platforms', 'time', 'manualTime', 'retry'];
+  const EDIT_KEYS = ['text', 'textEl', 'hashtags', 'caption', 'private', 'platforms', 'time', 'manualTime', 'retry', 'images', 'imagesFb', 'alts', 'hashes'];   // the last four: the order of the photos
   const pick = set => { const o = {}; for (const k of EDIT_KEYS) if (set && set[k] !== undefined) o[k] = set[k]; return o; };
   function addEdit(q, edit, now) {
     const posts0 = (q && q.posts) || [], tomb = (q && q.removed) || [];
@@ -65,7 +65,7 @@
   /* `who`'s own posts with those changes on top; a post taken out from the other side is left out. */
   /* A field changed on this side AFTER the other side's change keeps this side's value (post.fieldAt: when each
      field was last changed here). The caption follows the text fields; manualTime follows the time. */
-  const FIELD_OF = { text: 'text', textEl: 'textEl', hashtags: 'hashtags', private: 'private', platforms: 'platforms', time: 'time', manualTime: 'time' };
+  const FIELD_OF = { text: 'text', textEl: 'textEl', hashtags: 'hashtags', private: 'private', platforms: 'platforms', time: 'time', manualTime: 'time', images: 'order', imagesFb: 'order', alts: 'order', hashes: 'order' };
   function editWins(post, e) {
     const fa = (post && post.fieldAt) || {}, set = pick(e.set), out = {}, lost = [];
     for (const k of Object.keys(set)) {
@@ -76,6 +76,15 @@
     }
     if (set.caption !== undefined && !lost.some(f => ['text', 'textEl', 'hashtags', 'private'].includes(f))) out.caption = set.caption;
     return { set: out, lost };
+  }
+  /* The photo lists of a post in a new order (order = old positions, e.g. [1, 0, 2]); for a change note */
+  function reorderSet(post, order) {
+    const re = a => Array.isArray(a) && a.length === order.length ? order.map(i => a[i]) : a;
+    const set = { images: re(post.images || []) };
+    if (Array.isArray(post.imagesFb) && post.imagesFb.length) set.imagesFb = re(post.imagesFb);
+    if (Array.isArray(post.alts)) set.alts = order.map(i => post.alts[i] || '');
+    if (Array.isArray(post.hashes) && post.hashes.length) set.hashes = re(post.hashes);
+    return set;
   }
   /* fieldAt after changing `set` on a post: each changed field gets the time `at` */
   function stampSet(fieldAt, set, at) {
@@ -161,5 +170,5 @@
     return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down');
   }
 
-  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, stampSet, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
+  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, stampSet, reorderSet, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
 });
