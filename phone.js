@@ -178,7 +178,8 @@ async function updateQueue(fn) {
     let q = { posts: [], removed: [] };
     try { const s = await readText(qRepo(), 'queue.json', old); if (s) q = JSON.parse(s); } catch { /* broken: start again */ }
     const next = fn(q);
-    const edits = next.edits || q.edits || [];
+    // notes of changes the computer made to the phone's posts: already in the posts, so marked as seen
+    const edits = CM.markTaken(next.edits || q.edits || [], CM.editsFor(q, 'phone').map(e => e.id));
     const text = JSON.stringify({ updated: new Date().toISOString(), posts: next.posts, removed: next.removed || [], edits }, null, 2);
     try {
       await gh(`/repos/${qRepo()}/contents/queue.json`, { method: 'PUT', body: JSON.stringify({ message: 'SocialPost queue (phone)', content: b64e(text), sha: old?.sha }) });
@@ -795,7 +796,15 @@ async function saveOwn(post, msg) {
   closeSheet(); render(); toast(msg || t('changed'), { ok: true });
 }
 async function changePost(p, set, msg) {
-  if (owner(p) === 'phone') return saveOwn({ ...p, ...set }, msg);
+  if (owner(p) === 'phone') {
+    // only what changed, on top of the cloud's copy (the computer may have changed something else meanwhile); stamped with the time
+    const at = new Date().toISOString();
+    const posts = await updateQueue(q => CM.update(q, 'phone', (q.posts || []).filter(x => owner(x) === 'phone')
+      .map(x => x.id === p.id ? { ...x, ...set, fieldAt: CM.stampSet(x.fieldAt, set, at) } : x), [], []));
+    updateSchedule(posts).catch(() => null);
+    closeSheet(); render(); toast(msg || t('changed'), { ok: true });
+    return;
+  }
   const posts = await updateQueue(q => CM.addEdit(q, { id: uid('e'), postId: p.id, by: 'phone', set }));
   updateSchedule(posts).catch(() => null);
   closeSheet(); render(); toast(msg || t('changed'), { ok: true });

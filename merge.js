@@ -53,7 +53,7 @@
     if (e.remove) {
       posts = posts0.filter(p => p.id !== e.postId);
       if (posts.length !== posts0.length) removed = [...tomb.filter(tb => tb.id !== e.postId), { id: e.postId, by: e.by, at }].slice(-200);
-    } else posts = posts0.map(p => p.id === e.postId ? { ...p, ...e.set } : p);
+    } else posts = posts0.map(p => p.id === e.postId ? { ...p, ...editWins(p, e).set } : p);   // a newer change on the post's own side stays
     posts = posts.slice().sort((a, b) => new Date(a.time || 8.64e15) - new Date(b.time || 8.64e15));
     const edits = [...((q && q.edits) || []).filter(x => x.id !== e.id), e].slice(-200);
     return { posts, removed, edits };
@@ -76,6 +76,12 @@
     }
     if (set.caption !== undefined && !lost.some(f => ['text', 'textEl', 'hashtags', 'private'].includes(f))) out.caption = set.caption;
     return { set: out, lost };
+  }
+  /* fieldAt after changing `set` on a post: each changed field gets the time `at` */
+  function stampSet(fieldAt, set, at) {
+    const out = { ...(fieldAt || {}) };
+    for (const k of Object.keys(set || {})) { const f = FIELD_OF[k]; if (f) out[f] = at; }
+    return out;
   }
   function applyEdits(mine, edits) {
     let out = (mine || []).slice();
@@ -155,5 +161,5 @@
     return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down');
   }
 
-  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
+  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, stampSet, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
 });
