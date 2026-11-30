@@ -245,3 +245,7 @@ details.alts textarea { min-height: 54px; margin-top: 6px; font-size: 14px; }
 .mus .mr .tx small { color: var(--muted); font-size: 12px; }
 .mus .mr .st { font-size: 12px; font-weight: 600; color: var(--ok); white-space: nowrap; display: inline-flex; align-items: center; }
 .mus .mr .st.wait { color: var(--muted); font-weight: 500; }
+
+/* photos of the post being made: lifted while dragging, where it will land */
+.strip .th.lift { transform: scale(1.12); box-shadow: 0 6px 18px rgba(0,0,0,.3); z-index: 2; }
+.strip .th.drop { outline: 3px dashed var(--acc); outline-offset: 2px; }

@@ -18,7 +18,8 @@ const W = {
     fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ουρά', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
-    edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', tapEdit: 'πάτα για επεξεργασία', discard: 'Σβήσε αυτό το post', discardQ: 'Να σβηστεί το post που ετοιμάζεις;', yesDiscard: 'Ναι, σβήσ\' το', cancel: 'Άκυρο',
+    edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
+    dragHint: 'Κράτα πατημένη μια μικρή φωτογραφία και σύρε τη για να αλλάξεις σειρά.', photoDeleted: n => `Σβήστηκε η φωτογραφία ${n}`, tapEdit: 'πάτα για επεξεργασία', discard: 'Σβήσε αυτό το post', discardQ: 'Να σβηστεί το post που ετοιμάζεις;', yesDiscard: 'Ναι, σβήσ\' το', cancel: 'Άκυρο',
     colours: 'Χρώματα', crop: 'Κοπή', style: s => `✨ Στυλ «${s}»`, styleOff: '✨ Στυλ: κλειστό', autoOnly: '✨ Αυτόματα', reset: '↺ Επαναφορά',
     bright: 'Φωτεινότητα', contrast: 'Αντίθεση', warmth: 'Ζεστασιά', sat: 'Κορεσμός', sharp: 'Ευκρίνεια', straighten: 'Ίσιωμα', zoom: 'Zoom',
     sameColours: 'Ίδια χρώματα σε όλες', sameCrop: 'Ίδια κοπή σε όλες', centre: '⊕ Κέντρο', holdBefore: 'κράτα το δάχτυλο πάνω της = Πριν',
@@ -66,7 +67,8 @@ const W = {
     fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Queue', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
-    edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', tapEdit: 'tap to edit', discard: 'Delete this post', discardQ: 'Delete the post you are making?', yesDiscard: 'Yes, delete it', cancel: 'Cancel',
+    edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
+    dragHint: 'Hold a small photo and drag it to change the order.', photoDeleted: n => `Photo ${n} deleted`, tapEdit: 'tap to edit', discard: 'Delete this post', discardQ: 'Delete the post you are making?', yesDiscard: 'Yes, delete it', cancel: 'Cancel',
     colours: 'Colours', crop: 'Crop', style: s => `✨ Style "${s}"`, styleOff: '✨ Style: off', autoOnly: '✨ Automatic', reset: '↺ Revert',
     bright: 'Brightness', contrast: 'Contrast', warmth: 'Warmth', sat: 'Saturation', sharp: 'Sharpness', straighten: 'Straighten', zoom: 'Zoom',
     sameColours: 'Same colours for all', sameCrop: 'Same crop for all', centre: '⊕ Centre', holdBefore: 'hold your finger on it = Before',
@@ -892,6 +894,61 @@ function changeTime(p) {
 }
 
 /* ---------- new post: photos ---------- */
+/* ---------- the photos of the post being made: order, delete, zoom ---------- */
+function movePhoto(from, to) {
+  const d = P.d; if (!d || to < 0 || to >= d.photos.length || from === to) return;
+  d.alts = Array.isArray(d.alts) ? d.alts : [];
+  while (d.alts.length < d.photos.length) d.alts.push('');
+  const [p] = d.photos.splice(from, 1); d.photos.splice(to, 0, p);
+  const [a] = d.alts.splice(from, 1); d.alts.splice(to, 0, a);
+  P.cur = to; saveDraft(); render();
+}
+/* Delete one photo: it comes back with Undo (it stays in the phone's storage until the toast goes) */
+function deletePhoto(i) {
+  const d = P.d; if (!d || !d.photos[i]) return;
+  d.alts = Array.isArray(d.alts) ? d.alts : [];
+  if (d.photos.length === 1) {   // the last photo = the whole post: ask first, like «Σβήσε αυτό το post»
+    $('#bDiscard').click(); return;
+  }
+  const [p] = d.photos.splice(i, 1); const [a] = d.alts.splice(i, 1);
+  P.cur = clamp(i, 0, d.photos.length - 1); saveDraft(); render();
+  let undone = false;
+  toast(t('photoDeleted', i + 1), { undo: () => { undone = true; if (!P.d) return; P.d.photos.splice(i, 0, p); P.d.alts.splice(i, 0, a || ''); P.cur = i; saveDraft(); render(); } });
+  setTimeout(() => { if (!undone && !(P.d && P.d.photos.includes(p))) { DB.del('ph:' + p.id); DB.del('orig:' + p.id); } }, 8000);
+}
+/* Full screen with pinch zoom, in full quality with the colours (to see if something is wrong) */
+function zoomPhoto(ph) {
+  const w = Math.min(2400, ph.w || 2000), c = canvasOf(w, Math.round(w / I.aspectRatio(ph.crop.aspect)));
+  drawTo(c, ph, true, 0, false);
+  viewPhotos([c.toDataURL('image/jpeg', 0.9)], 0);
+}
+/* Hold a thumbnail for a moment, then drag it to its new place */
+function dragStrip(strip) {
+  if (!strip) return;
+  let hold = null, drag = null, hx = 0, hy = 0;
+  const at = (x, y) => { const el = document.elementFromPoint(x, y); const th = el && el.closest && el.closest('#strip .th[data-i]'); return th ? +th.dataset.i : null; };
+  strip.addEventListener('touchstart', ev => {
+    const th = ev.target.closest('.th[data-i]'); if (!th || ev.touches.length !== 1) return;
+    const tc = ev.touches[0], from = +th.dataset.i;
+    clearTimeout(hold); hx = tc.clientX; hy = tc.clientY;
+    hold = setTimeout(() => { drag = { from, to: from, el: th }; th.classList.add('lift'); if (navigator.vibrate) navigator.vibrate(15); }, 350);
+  }, { passive: true });
+  strip.addEventListener('touchmove', ev => {
+    const tc = ev.touches[0];
+    if (!drag) { if (hold && Math.hypot(tc.clientX - hx, tc.clientY - hy) > 8) { clearTimeout(hold); hold = null; } return; }
+    ev.preventDefault();   // dragging, not scrolling
+    const to = at(tc.clientX, tc.clientY);
+    strip.querySelectorAll('.th').forEach(x => x.classList.toggle('drop', +x.dataset.i === to && to !== drag.from));
+    if (to !== null) drag.to = to;
+  }, { passive: false });
+  const end = () => {
+    clearTimeout(hold); hold = null;
+    if (!drag) return;
+    const { from, to, el } = drag; drag = null; el.classList.remove('lift');
+    if (to !== from) { movePhoto(from, to); P.dragged = Date.now(); }
+  };
+  strip.addEventListener('touchend', end); strip.addEventListener('touchcancel', end);
+}
 function renderPhotos() {
   const d = P.d;
   const pickers = `<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fLib" accept="image/*" multiple hidden>`;
@@ -906,13 +963,14 @@ function renderPhotos() {
   setTop(`<button class="link" id="bBack">${esc(t('back'))}</button><span class="sp"></span><span class="ttl mid">${esc(t('newPost'))}</span><span class="sp"></span><button class="link" id="bNext">${esc(t('next'))}</button>`);
   const dups = d.photos.map((p, i) => p.dupe ? { i, ...p.dupe } : null).filter(Boolean);
   $('#main').innerHTML = `${pickers}
-    <div class="photo" id="bigPhoto"><canvas id="cvBig"></canvas><span class="n">${P.cur + 1} / ${d.photos.length}</span><span class="tip">${esc(t('tapEdit'))}</span></div>
-    <div class="strip">${d.photos.map((p, i) => `<button class="th ${i === P.cur ? 'on' : ''} ${p.dupe ? 'dup' : ''}" data-i="${i}" style="background-image:url(${thumbUrl(p, 124)})"><span class="n">${i + 1}</span></button>`).join('')}
+    <div class="photo" id="bigPhoto"><canvas id="cvBig"></canvas><span class="n">${P.cur + 1} / ${d.photos.length}</span><span class="tip">${esc(t('tapEdit'))}</span><button class="vw-open" id="bZoom" aria-label="zoom">⤢</button></div>
+    <div class="strip" id="strip">${d.photos.map((p, i) => `<button class="th ${i === P.cur ? 'on' : ''} ${p.dupe ? 'dup' : ''}" data-i="${i}" style="background-image:url(${thumbUrl(p, 124)})"><span class="n">${i + 1}</span></button>`).join('')}
       ${P.prog ? '' : '<button class="add" id="bAdd">＋</button>'}</div>
+    <div class="btns"><button class="big" id="bEdit">${esc(t('edit'))}</button><button class="big" id="bL" ${P.cur === 0 ? 'disabled' : ''} aria-label="${esc(t('moveLTip'))}">${t('moveL')}</button><button class="big" id="bR" ${P.cur === d.photos.length - 1 ? 'disabled' : ''} aria-label="${esc(t('moveRTip'))}">${t('moveR')}</button><button class="big" id="bDel" aria-label="${esc(t('delTip'))}">${t('del')}</button></div>
+    ${d.photos.length > 1 ? `<div class="hint" style="margin-top:-6px">${esc(t('dragHint'))}</div>` : ''}
     ${P.prog ? progHtml() : ''}
     <div class="seg">${Object.keys(I.ASPECTS).map(a => `<button class="${d.aspect === a ? 'on' : ''}" data-aspect="${a}">${a}</button>`).join('')}</div>
     ${dups.map(x => `<div class="warnbox">${esc(t('dupWarn', x.i + 1, x.l, x.d ? fmtTime(x.d) : ''))}</div>`).join('')}
-    <div class="btns"><button class="big" id="bEdit">${esc(t('edit'))}</button><button class="big" id="bL" ${P.cur === 0 ? 'disabled' : ''}>${t('moveL')}</button><button class="big" id="bR" ${P.cur === d.photos.length - 1 ? 'disabled' : ''}>${t('moveR')}</button><button class="big" id="bDel">${t('del')}</button></div>
     <button class="link" id="bDiscard" style="color:var(--bad);font-size:15px">${esc(t('discard'))}</button>`;
   const cv = $('#cvBig'), bw = $('#bigPhoto').clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(bw * dpr); cv.height = Math.round(bw * dpr / I.aspectRatio(d.aspect));
@@ -921,13 +979,15 @@ function renderPhotos() {
   $('#bBack').onclick = () => { P.tab = 'queue'; render(); };
   $('#bNext').onclick = () => { d.step = 'text'; saveDraft(); render(); $('#main').scrollTop = 0; };
   $('#bigPhoto').onclick = $('#bEdit').onclick = () => { P.edit = P.cur; P.etab = 'colours'; render(); };
-  document.querySelectorAll('.th[data-i]').forEach(b => b.onclick = () => { P.cur = +b.dataset.i; render(); });
+  document.querySelectorAll('.th[data-i]').forEach(b => b.onclick = () => { if (Date.now() - (P.dragged || 0) < 400) return; P.cur = +b.dataset.i; render(); });
   document.querySelectorAll('[data-aspect]').forEach(b => b.onclick = () => {
     d.aspect = b.dataset.aspect; d.photos.forEach(p => { p.crop = I.clampCrop(p.w, p.h, { ...p.crop, aspect: d.aspect }); }); saveDraft(); render();
   });
-  const move = k => { const j = P.cur + k; [d.photos[P.cur], d.photos[j]] = [d.photos[j], d.photos[P.cur]]; [d.alts[P.cur], d.alts[j]] = [d.alts[j], d.alts[P.cur]]; P.cur = j; saveDraft(); render(); };
-  $('#bL').onclick = () => move(-1); $('#bR').onclick = () => move(1);
-  $('#bDel').onclick = () => { const [p] = d.photos.splice(P.cur, 1); d.alts.splice(P.cur, 1); DB.del('ph:' + p.id); DB.del('orig:' + p.id); if (!d.photos.length) { discardDraft(); } saveDraft(); render(); };
+  $('#bL').onclick = () => movePhoto(P.cur, P.cur - 1); $('#bR').onclick = () => movePhoto(P.cur, P.cur + 1);
+  $('#bDel').onclick = () => deletePhoto(P.cur);
+  $('#bZoom').onclick = ev => { ev.stopPropagation(); zoomPhoto(ph); };
+  $('#bigPhoto').addEventListener('touchstart', ev => { if (ev.touches.length >= 2) { ev.preventDefault(); zoomPhoto(ph); } }, { passive: false });
+  dragStrip($('#strip'));
   $('#bDiscard').onclick = () => openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('discardQ'))}</div>
     <button class="big danger" id="yesD">${esc(t('yesDiscard'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
     $('#yesD').onclick = async () => { closeSheet(); await discardDraft(); render(); };
@@ -966,7 +1026,7 @@ function renderEdit() {
   const crop = `<div class="seg">${Object.keys(I.ASPECTS).map(a => `<button class="${d.aspect === a ? 'on' : ''}" data-aspect="${a}">${a}</button>`).join('')}</div>
     ${sl('straighten', -15, 15, 0.1, ph.crop.angle || 0, (ph.crop.angle || 0).toFixed(1) + '°')}${sl('zoom', 1, 4, 0.01, ph.crop.zoom || 1, (ph.crop.zoom || 1).toFixed(2) + '×')}
     <div class="btns"><button class="big" id="cCentre">${esc(t('centre'))}</button><button class="big" id="sameCrop">${esc(t('sameCrop'))}</button></div>`;
-  main.innerHTML = `<div class="edit"><div class="stage" id="stage"><canvas id="cvEd"></canvas><span class="tip">${esc(P.etab === 'crop' ? t('cropTip') : t('holdBefore'))}</span></div>
+  main.innerHTML = `<div class="edit"><div class="stage" id="stage"><canvas id="cvEd"></canvas><span class="tip">${esc(P.etab === 'crop' ? t('cropTip') : t('holdBefore'))}</span>${P.etab === 'crop' ? '' : '<button class="vw-open" id="eZoom" aria-label="zoom">⤢</button>'}</div>
     <div class="panel ${P.panelLow ? 'low' : ''}"><button class="grab" id="grab" aria-label="▾"></button>
       <div class="seg"><button class="${P.etab === 'colours' ? 'on' : ''}" data-etab="colours">${esc(t('colours'))}</button><button class="${P.etab === 'crop' ? 'on' : ''}" data-etab="crop">${esc(t('crop'))}</button></div>
       ${P.panelLow ? '' : P.etab === 'colours' ? `<div class="row"><button class="pill ${ph.adj.style || !st ? 'ok' : 'n'} big" id="stTog">${esc(styleChip)}</button><span class="sp"></span><button class="pill n big" id="eReset">${esc(t('reset'))}</button></div>${colours}` : crop}
@@ -989,6 +1049,10 @@ function renderEdit() {
   const later = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; draw(true); }); };
   draw();
   $('#eBack').onclick = $('#eDone').onclick = () => { P.edit = null; saveDraft(); render(); };
+  if ($('#eZoom')) {
+    $('#eZoom').onclick = () => zoomPhoto(ph);
+    cv.addEventListener('touchstart', ev => { if (P.etab !== 'crop' && ev.touches.length >= 2) { ev.preventDefault(); zoomPhoto(ph); } }, { passive: false });
+  }
   $('#grab').onclick = () => { P.panelLow = !P.panelLow; render(); };
   document.querySelectorAll('[data-etab]').forEach(b => b.onclick = () => { P.etab = b.dataset.etab; render(); });
   document.querySelectorAll('input[type=range][data-k]').forEach(inp => {
@@ -1332,7 +1396,8 @@ function goBack() {
 }
 let histArmed = false;
 function armBack() { if (!atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
-window.addEventListener('popstate', () => { histArmed = false; if (goBack()) armBack(); });
+let lastBack = 0;   // the edge swipe goes back here; if the phone ALSO goes back (iPhone), that second back is ignored
+window.addEventListener('popstate', () => { histArmed = false; if (Date.now() - lastBack < 900) { armBack(); return; } if (goBack()) armBack(); });
 function swipeTab(dir) {
   const i = TAB_ORDER.indexOf(P.tab), n = TAB_ORDER[i + dir];
   if (!n) return false;
@@ -1365,7 +1430,7 @@ const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step ===
     const tc = ev.changedTouches[0], dx = tc.clientX - s.x, dy = tc.clientY - s.y, fast = Date.now() - s.t < 700;
     const m = $('#main'); m.style.transition = ''; m.style.transform = ''; m.style.opacity = '';
     const horiz = Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && fast;
-    if (s.edge && horiz && dx > 0) goBack();
+    if (s.edge && horiz && dx > 0) { lastBack = Date.now(); goBack(); armBack(); }
     else if (s.tab && horiz) swipeTab(dx < 0 ? 1 : -1);
     s = null;
   }, { passive: true });
