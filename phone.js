@@ -44,8 +44,8 @@ const W = {
     schedSaved: 'Το πρόγραμμα άλλαξε. Οι αναρτήσεις του υπολογιστή μετακινούνται όταν ανοίξει ο υπολογιστής.',
     retryNow: '↻ Δοκίμασε ξανά τώρα', retryNext: w => `Στην επόμενη κενή θέση · ${w}`, retryHint: '«Τώρα»: ανεβαίνει σε ~1 λεπτό, και με τον υπολογιστή κλειστό.', retrySent: 'Ανεβαίνει σε ~1 λεπτό.',
     notPosted: '✗ Δεν ανέβηκε', pcSync: 'Οι αλλαγές περνούν και στον υπολογιστή. Χρώματα και κοπή φωτογραφιών αλλάζουν μόνο στον υπολογιστή.',
-    mTitle: '🎵 Μουσική για τα Reels', mHappy: 'Χαρούμενες', mPro: 'Επαγγελματικές', mMine: n => `Δικές μου · ${n}`, mOnPhone: 'στο κινητό', mDel: 'Διέγραψέ τη (και από τον υπολογιστή)', mDeleted: n => `Διαγράφηκε: ${n}`, mDelFail: 'Δεν διαγράφηκε. Δοκίμασε ξανά.', mUndoLate: 'Ο υπολογιστής την έχει ήδη βγάλει. Πρόσθεσέ την ξανά από εκεί.', mDl: '↓ κατεβαίνει…', mDlFail: '✗ δεν κατέβηκε',
-    mHint: 'Τα MP3 που προσθέτεις στον υπολογιστή έρχονται εδώ μόνα τους (και σβήνουν αν τα σβήσεις εκεί). Το 🗑 εδώ τη σβήνει και από τον υπολογιστή. Θα παίζουν στα Reels από το κινητό.', mNoMine: 'Δεν έχεις βάλει δικά σου MP3 στον υπολογιστή.',
+    mTitle: '🎵 Μουσική για τα Reels', mHappy: 'Χαρούμενες', mPro: 'Επαγγελματικές', mMine: n => `Δικές μου · ${n}`, mOnPhone: 'στο κινητό', mDel: 'Διέγραψέ τη (και από τον υπολογιστή)', mDelShort: 'Διαγραφή', mHowTo: 'Σύρε αριστερά = διαγραφή · κράτα πατημένο και σύρε = σειρά.', mOrderDone: 'Νέα σειρά (περνά και στον υπολογιστή).', mDeleted: n => `Διαγράφηκε: ${n}`, mDelFail: 'Δεν διαγράφηκε. Δοκίμασε ξανά.', mUndoLate: 'Ο υπολογιστής την έχει ήδη βγάλει. Πρόσθεσέ την ξανά από εκεί.', mDl: '↓ κατεβαίνει…', mDlFail: '✗ δεν κατέβηκε',
+    mHint: 'Τα MP3 που προσθέτεις στον υπολογιστή έρχονται εδώ μόνα τους (και σβήνουν αν τα σβήσεις εκεί). Η διαγραφή εδώ τη σβήνει και από τον υπολογιστή. Θα παίζουν στα Reels από το κινητό.', mNoMine: 'Δεν έχεις βάλει δικά σου MP3 στον υπολογιστή.',
     reqSent: 'Στάλθηκε · γίνεται σε ~1 λεπτό.', needActions: 'Το token του κινητού θέλει και την άδεια «Actions: Read and write» (GitHub → Settings → Developer settings → το token σου).',
     changeText: '✏ Άλλαξε κείμενο', changeTime: '🕑 Άλλαξε ώρα', save: 'Αποθήκευση', changed: 'Άλλαξε.', downloading: 'Κατεβάζει τις φωτογραφίες…', draftBusy: 'Τελείωσε ή σβήσε πρώτα το post που φτιάχνεις.',
     titleEdit: 'Τίτλος (μόνο στην εφαρμογή)', clientPh: 'Πελάτης', titlePh: 'Τίτλος', ok: 'OK',
@@ -53,7 +53,7 @@ const W = {
     searchPh: '🔍 Αναζήτηση (π.χ. JET24, stickers)', noPosted: 'Δεν έχει ανέβει τίποτα ακόμα.', noMatch: 'Δεν βρέθηκε τίποτα.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
     openIg: 'Άνοιξε στο Instagram ↗', openFb: 'Άνοιξε στο Facebook ↗', postedOn: d => `Ανέβηκε ${d}`, waitingFor: d => `Θα ανέβει ${d}`, failed: 'Δεν ανέβηκε',
     remove: 'Βγάλε από την ουρά', removed: 'Βγήκε από την ουρά.', undo: 'Αναίρεση', reelTap: '▶ Πάτα για να δεις το βίντεο', videoPc: 'Τα βίντεο (Reels) ξαναμπαίνουν στην ουρά από τον υπολογιστή.', pcOnly: 'Αυτό το post άλλαζει μόνο από τον υπολογιστή.', close: 'Κλείσε',
-    setTitle: 'Ρυθμίσεις', ghUser: 'Χρήστης GitHub', ghToken: 'GitHub token (για το κινητό)', ghTokenHint: 'Fine-grained token · repos socialpost-queue και socialpost-images · Contents και Workflows → Read and write',
+    setTitle: 'Ρυθμίσεις', setMusic: 'Μουσική', setSched: 'Πρόγραμμα', setLang: 'Γλώσσα', setConn: 'Σύνδεση · μία φορά', setGh: 'GitHub', setGem: 'Gemini', setChk: 'Έλεγχος σύνδεσης', setBack: 'Ρυθμίσεις', checkAgain: 'Έλεγξε', setNeed: 'Βάλε πρώτα GitHub και Gemini (μία φορά).', ghUser: 'Χρήστης GitHub', ghToken: 'GitHub token (για το κινητό)', ghTokenHint: 'Fine-grained token · repos socialpost-queue και socialpost-images · Contents και Workflows → Read and write',
     qRepo: 'Ιδιωτικό repo (ουρά)', iRepo: 'Δημόσιο repo (φωτογραφίες)', gemKey: 'Κλειδί Gemini', saved: 'αποθηκευμένο ✓', saveBtn: 'Αποθήκευση', check: 'Έλεγχος σύνδεσης',
     keysHere: 'Τα κλειδιά μένουν μόνο σε αυτό το κινητό. Μην τα στείλεις πουθενά.', forget: 'Σβήσε τα κλειδιά από το κινητό', lang: 'Γλώσσα',
     chkQueue: 'Ουρά (ιδιωτικό repo)', chkImages: 'Φωτογραφίες (δημόσιο repo)', chkShared: 'Ρυθμίσεις από τον υπολογιστή', chkGem: 'Gemini',
@@ -93,8 +93,8 @@ const W = {
     schedSaved: 'Schedule changed. The computer\'s posts move when the computer opens.',
     retryNow: '↻ Try again now', retryNext: w => `In the next free slot · ${w}`, retryHint: '“Now”: goes up in ~1 minute, also with the computer off.', retrySent: 'Goes up in ~1 minute.',
     notPosted: '✗ Not posted', pcSync: 'Changes go to the computer too. Photo colours and crop change only on the computer.',
-    mTitle: '🎵 Music for Reels', mHappy: 'Happy', mPro: 'Professional', mMine: n => `Mine · ${n}`, mOnPhone: 'on the phone', mDel: 'Delete it (from the computer too)', mDeleted: n => `Deleted: ${n}`, mDelFail: 'Not deleted. Try again.', mUndoLate: 'The computer has already taken it out. Add it again there.', mDl: '↓ downloading…', mDlFail: '✗ not downloaded',
-    mHint: 'The MP3s you add on the computer come here by themselves (and go when you remove them there). 🗑 here deletes it from the computer too. They will play in Reels made on the phone.', mNoMine: 'You have not added your own MP3s on the computer.',
+    mTitle: '🎵 Music for Reels', mHappy: 'Happy', mPro: 'Professional', mMine: n => `Mine · ${n}`, mOnPhone: 'on the phone', mDel: 'Delete it (from the computer too)', mDelShort: 'Delete', mHowTo: 'Swipe left = delete · hold and drag = order.', mOrderDone: 'New order (goes to the computer too).', mDeleted: n => `Deleted: ${n}`, mDelFail: 'Not deleted. Try again.', mUndoLate: 'The computer has already taken it out. Add it again there.', mDl: '↓ downloading…', mDlFail: '✗ not downloaded',
+    mHint: 'The MP3s you add on the computer come here by themselves (and go when you remove them there). Deleting here deletes it from the computer too. They will play in Reels made on the phone.', mNoMine: 'You have not added your own MP3s on the computer.',
     reqSent: 'Sent · done in ~1 minute.', needActions: 'The phone token also needs the “Actions: Read and write” permission (GitHub → Settings → Developer settings → your token).',
     changeText: '✏ Change the text', changeTime: '🕑 Change the time', save: 'Save', changed: 'Changed.', downloading: 'Downloading the photos…', draftBusy: 'Finish or delete the post you are making first.',
     titleEdit: 'Title (only in the app)', clientPh: 'Client', titlePh: 'Title', ok: 'OK',
@@ -102,7 +102,7 @@ const W = {
     searchPh: '🔍 Search (e.g. JET24, stickers)', noPosted: 'Nothing posted yet.', noMatch: 'Nothing found.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
     openIg: 'Open on Instagram ↗', openFb: 'Open on Facebook ↗', postedOn: d => `Posted ${d}`, waitingFor: d => `Goes up ${d}`, failed: 'Not posted',
     remove: 'Take out of the queue', removed: 'Taken out of the queue.', undo: 'Undo', reelTap: '▶ Tap to watch the video', videoPc: 'Videos (Reels) go back to the queue from the computer.', pcOnly: 'This post can only be changed on the computer.', close: 'Close',
-    setTitle: 'Settings', ghUser: 'GitHub user', ghToken: 'GitHub token (for the phone)', ghTokenHint: 'Fine-grained token · repos socialpost-queue and socialpost-images · Contents and Workflows → Read and write',
+    setTitle: 'Settings', setMusic: 'Music', setSched: 'Schedule', setLang: 'Language', setConn: 'Connection · once', setGh: 'GitHub', setGem: 'Gemini', setChk: 'Check the connection', setBack: 'Settings', checkAgain: 'Check', setNeed: 'First put in GitHub and Gemini (once).', ghUser: 'GitHub user', ghToken: 'GitHub token (for the phone)', ghTokenHint: 'Fine-grained token · repos socialpost-queue and socialpost-images · Contents and Workflows → Read and write',
     qRepo: 'Private repo (queue)', iRepo: 'Public repo (photos)', gemKey: 'Gemini key', saved: 'saved ✓', saveBtn: 'Save', check: 'Check the connection',
     keysHere: 'The keys stay only on this phone. Never send them anywhere.', forget: 'Delete the keys from the phone', lang: 'Language',
     chkQueue: 'Queue (private repo)', chkImages: 'Photos (public repo)', chkShared: 'Settings from the computer', chkGem: 'Gemini',
@@ -553,6 +553,7 @@ function renderTabs() {
     .map(([k, i]) => `<button class="${P.tab === k ? 'on' : ''} ${k === 'new' ? 'mid' : ''}" data-tab="${k}"><i>${i}</i>${esc(k === 'new' && P.d ? t('continueShort') : t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
     if (b.dataset.tab === 'queue') { P.qView = 'week'; P.qOff = 0; P.qDay = null; }   // the Calendar tab always opens on this week
+    if (b.dataset.tab === 'settings') P.setPage = '';
     P.tab = b.dataset.tab; P.edit = null; P.checkOut = ''; render(); $('#main').scrollTop = 0;
   });
 }
@@ -1365,15 +1366,70 @@ function drawMusic() {
   const rows = tab === 'mine'
     ? (P.music || []).map(m => ({ id: m.id, name: m.name, sub: m.src || 'MP3', ok: have.has(m.id), st: have.has(m.id) ? `${CLOUD_OK} ${esc(t('mOnPhone'))}` : esc(P.mFail && P.mFail[m.id] ? t('mDlFail') : t('mDl')) }))
     : MLIB.filter(x => x.kind === tab).map(x => ({ id: x.id, name: TX.t(lang(), x.kind === 'happy' ? 'mHappyN' : 'mProN', x.n), sub: TX.t(lang(), x.d), lib: true }));
-  box.innerHTML = `<h4>${esc(t('mTitle'))}</h4>
-    <div class="seg2">${[['happy', t('mHappy')], ['pro', t('mPro')], ['mine', t('mMine', (P.music || []).length)]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-mtab="${k}">${esc(l)}</button>`).join('')}</div>
-    ${rows.map(r => `<div class="mr"><button class="pl" data-mplay="${esc(r.id)}" ${!r.lib && !r.ok ? 'disabled' : ''}>${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${r.lib ? '' : `<span class="st ${r.ok ? '' : 'wait'}">${r.st}</span><button class="mdel" data-mdel="${esc(r.id)}" title="${esc(t('mDel'))}" aria-label="${esc(t('mDel'))}">🗑</button>`}</div>`).join('')
+  box.innerHTML = `<div class="seg2">${[['happy', t('mHappy')], ['pro', t('mPro')], ['mine', t('mMine', (P.music || []).length)]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-mtab="${k}">${esc(l)}</button>`).join('')}</div>
+    ${rows.map(r => r.lib ? `<div class="mr"><button class="pl" data-mplay="${esc(r.id)}">${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></div>`
+      : `<div class="mr mine" data-mid="${esc(r.id)}"><button class="mdel" data-mdel="${esc(r.id)}" aria-label="${esc(t('mDel'))}">🗑<small>${esc(t('mDelShort'))}</small></button><div class="mi"><button class="pl" data-mplay="${esc(r.id)}" ${!r.ok ? 'disabled' : ''}>${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="st ${r.ok ? '' : 'wait'}">${r.st}</span></div></div>`).join('')
       || (tab === 'mine' ? `<div class="hint">${esc(t('mNoMine'))}</div>` : '')}
-    <div class="hint">${esc(t('mHint'))}</div>`;
+    <div class="hint">${esc(tab === 'mine' && (P.music || []).length ? t('mHowTo') : '')} ${esc(t('mHint'))}</div>`;
   box.querySelectorAll('[data-mtab]').forEach(b => b.onclick = () => { P.mTab = b.dataset.mtab; stopMusic(); drawMusic(); });
   box.querySelectorAll('[data-mplay]').forEach(b => b.onclick = () => playMusic(b.dataset.mplay));
   box.querySelectorAll('[data-mdel]').forEach(b => b.onclick = () => deleteMusic(b.dataset.mdel));
+  touchMusic(box);
   paintPlay(); prepMusic();
+}
+/* My MP3s: swipe a song left = the red 🗑 Διαγραφή shows; hold it ½ second and drag up / down = new order (also on the computer). */
+function touchMusic(box) {
+  const rows = () => [...box.querySelectorAll('.mr.mine')];
+  const closeAll = except => rows().forEach(r => { if (r !== except) { r.classList.remove('open'); r.querySelector('.mi').style.transform = ''; } });
+  rows().forEach(row => {
+    const mi = row.querySelector('.mi');
+    let st = null;
+    row.addEventListener('touchstart', ev => {
+      if (ev.touches.length !== 1 || ev.target.closest('.mdel')) return;
+      const tc = ev.touches[0];
+      st = { x: tc.clientX, y: tc.clientY, mode: '', base: row.classList.contains('open') ? -84 : 0 };
+      st.timer = setTimeout(() => { if (!st || st.mode) return; st.mode = 'drag'; closeAll(); row.classList.add('lift'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
+    }, { passive: true });
+    row.addEventListener('touchmove', ev => {
+      if (!st) return;
+      const tc = ev.touches[0], dx = tc.clientX - st.x, dy = tc.clientY - st.y;
+      if (st.mode === 'drag') {
+        ev.preventDefault();
+        row.style.transform = `translateY(${dy}px)`;
+        const el = document.elementFromPoint(tc.clientX, tc.clientY), over = el && el.closest && el.closest('.mr.mine');
+        rows().forEach(r => r.classList.toggle('drop', r === over && r !== row));
+        st.over = over && over !== row ? over : null;
+        return;
+      }
+      if (!st.mode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) { clearTimeout(st.timer); st.mode = Math.abs(dx) > Math.abs(dy) ? 'swipe' : 'scroll'; if (st.mode === 'swipe') closeAll(row); }
+      if (st.mode === 'swipe') { mi.style.transition = 'none'; mi.style.transform = `translateX(${Math.max(-110, Math.min(0, st.base + dx))}px)`; }
+    }, { passive: false });
+    const end = ev => {
+      if (!st) return;
+      clearTimeout(st.timer);
+      const tc = ev.changedTouches && ev.changedTouches[0], dx = tc ? tc.clientX - st.x : 0;
+      if (st.mode === 'drag') {
+        row.classList.remove('lift'); row.style.transform = ''; rows().forEach(r => r.classList.remove('drop'));
+        if (st.over) { const ids = rows().map(r => r.dataset.mid), from = ids.indexOf(row.dataset.mid), to = ids.indexOf(st.over.dataset.mid); ids.splice(to, 0, ids.splice(from, 1)[0]); reorderMusic(ids); }
+      } else if (st.mode === 'swipe') {
+        mi.style.transition = ''; const open = st.base + dx < -40;
+        row.classList.toggle('open', open); mi.style.transform = open ? 'translateX(-84px)' : '';
+      } else if (!st.mode && row.classList.contains('open') && !ev.target.closest('[data-mplay]')) { row.classList.remove('open'); mi.style.transform = ''; }
+      st = null;
+    };
+    row.addEventListener('touchend', end); row.addEventListener('touchcancel', end);
+  });
+}
+/* New order of my MP3s: in music.json at once (the computer takes it at its next upload), with Undo */
+async function reorderMusic(ids) {
+  const before = (P.music || []).map(x => x.id);
+  if (before.join() === ids.join()) return;
+  const apply = async order => {
+    P.music = order.map(id => P.music.find(x => x.id === id)).filter(Boolean).concat(P.music.filter(x => !order.includes(x.id))); drawMusic();
+    await updateMusic(m => { const list = m.list || []; return { list: order.map(id => list.find(x => x.id === id)).filter(Boolean).concat(list.filter(x => !order.includes(x.id))), removed: m.removed, order, orderAt: new Date().toISOString() }; });
+  };
+  try { await apply(ids); toast(t('mOrderDone'), { undo: () => apply(before).catch(() => toast(t('mDelFail'), { bad: true })) }); }
+  catch (e) { toast(t('mDelFail'), { bad: true }); }
 }
 /* music.json: read, change with fn ({list, removed}), write; again if the computer wrote at the same moment */
 async function updateMusic(fn) {
@@ -1382,7 +1438,10 @@ async function updateMusic(fn) {
     let m = { list: [] };
     try { const s2 = await readText(qRepo(), 'music.json', old); if (s2) m = JSON.parse(s2); } catch { /* broken: start again */ }
     const next = fn(m); if (!next) return m;
-    const text = JSON.stringify(next.removed && next.removed.length ? { list: next.list, removed: next.removed } : { list: next.list }, null, 2);
+    const out = { list: next.list };
+    if (next.removed && next.removed.length) out.removed = next.removed;
+    if (next.order) { out.order = next.order; out.orderAt = next.orderAt; } else if (m.order && !next.dropOrder) { out.order = m.order; out.orderAt = m.orderAt; }   // a new order not yet taken by the computer stays
+    const text = JSON.stringify(out, null, 2);
     try {
       await gh(`/repos/${qRepo()}/contents/music.json`, { method: 'PUT', body: JSON.stringify({ message: 'SocialPost music (phone)', content: b64e(text), sha: old?.sha }) });
       P.music = next.list; cacheCloud(); return next;
@@ -1443,54 +1502,89 @@ function playMusic(id) {
 }
 function paintPlay() { document.querySelectorAll('[data-mplay]').forEach(b => { b.textContent = P.mPlaying === b.dataset.mplay ? '❚❚' : '▶'; b.classList.toggle('on', P.mPlaying === b.dataset.mplay); }); }
 
+/* Settings: a list of categories; each opens its own page (‹ Settings, the edge swipe or Android's back = back).
+   On top what changes often (music, schedule, language); under it the one-time connection (GitHub, Gemini, check), ✓ when ready. */
 function renderSettings() {
-  setTop(`<span class="ttl">${esc(t('setTitle'))}</span>`);
-  const c = P.cfg;
-  $('#main').innerHTML = `<div class="set">${ready() ? '<div class="card mus" id="mus"></div>' : ''}
-    <label class="lbl">${esc(t('ghUser'))}</label><input type="text" id="sOwner" value="${esc(c.owner)}" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <label class="lbl">${esc(t('ghToken'))}</label><input type="password" id="sToken" placeholder="${c.token ? esc(t('saved')) : 'github_pat_…'}" autocomplete="off">
-    <div class="hint">${esc(t('ghTokenHint'))}</div>
-    <label class="lbl">${esc(t('qRepo'))}</label><input type="text" id="sQ" value="${esc(c.queueRepo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <label class="lbl">${esc(t('iRepo'))}</label><input type="text" id="sI" value="${esc(c.imagesRepo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <label class="lbl">${esc(t('gemKey'))}</label><input type="password" id="sGem" placeholder="${c.geminiKey ? esc(t('saved')) : 'AIza…'}" autocomplete="off">
-    <div class="hint">${esc(t('keysHere'))}</div>
-    <button class="big primary" id="sSave">${esc(t('saveBtn'))}</button>
-    <button class="big" id="sCheck">${esc(t('check'))}</button>
-    <div id="sOut" class="field" ${P.checkOut ? '' : 'hidden'}>${P.checkOut || ''}</div>
-    <label class="lbl">${esc(t('lang'))}</label>
-    <div class="seg"><button class="${lang() === 'el' ? 'on' : ''}" data-lang="el">Ελληνικά</button><button class="${lang() === 'en' ? 'on' : ''}" data-lang="en">English</button></div>
-    <div class="hint">${esc(t('install'))}</div>
-    <button class="big danger" id="sForget">${esc(t('forget'))}</button>
-    <div class="hint" style="text-align:center">SocialPost phone · 1.0.0</div></div>`;
+  const pg = P.setPage || '', c = P.cfg;
+  const head = k => { setTop(`<button class="link" id="setBk">‹ ${esc(t('setBack'))}</button><span class="sp"></span>`); return `<div class="ttl setttl">${esc(t(k))}</div>`; };
+  const bindBk = () => { if ($('#setBk')) $('#setBk').onclick = () => { P.setPage = ''; render(); }; };
+  const main = $('#main');
   const store = () => {
-    c.owner = $('#sOwner').value.trim(); c.queueRepo = $('#sQ').value.trim() || 'socialpost-queue'; c.imagesRepo = $('#sI').value.trim() || 'socialpost-images';
-    if ($('#sToken').value.trim()) c.token = $('#sToken').value.trim();
-    if ($('#sGem').value.trim()) c.geminiKey = $('#sGem').value.trim();
+    if ($('#sOwner')) { c.owner = $('#sOwner').value.trim(); c.queueRepo = $('#sQ').value.trim() || 'socialpost-queue'; c.imagesRepo = $('#sI').value.trim() || 'socialpost-images'; }
+    if ($('#sToken') && $('#sToken').value.trim()) c.token = $('#sToken').value.trim();
+    if ($('#sGem') && $('#sGem').value.trim()) c.geminiKey = $('#sGem').value.trim();
     saveCfg();
   };
-  drawMusic(); syncMusic();
-  $('#sSave').onclick = () => { store(); toast(t('savedOk')); render(); loadCloud(true); };
-  $('#sCheck').onclick = async () => {
-    store();
-    const out = $('#sOut'); out.hidden = false; out.innerHTML = '…'; P.checkOut = '';
-    const line = (k, ok, msg) => `<div>${ok ? '<span class="status-ok">✓</span>' : '<span class="hint bad">✗</span>'} ${esc(t(k))}${msg ? ' – ' + esc(msg) : ''}</div>`;
-    const rows = [];
-    try { await gh(`/repos/${qRepo()}`); rows.push(line('chkQueue', true)); } catch (e) { rows.push(line('chkQueue', false, e.message)); }
-    try { await gh(`/repos/${iRepo()}`); rows.push(line('chkImages', true)); } catch (e) { rows.push(line('chkImages', false, e.message)); }
-    try { const s = await getJson(qRepo(), 'shared.json', null); rows.push(line('chkShared', !!s, s ? '' : t('noShared'))); if (s) P.shared = s; } catch (e) { rows.push(line('chkShared', false, e.message)); }
-    if (c.geminiKey) {
-      try {
-        const r = await fetch(`${GEM}/models?pageSize=1&key=${encodeURIComponent(c.geminiKey)}`); const j = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(j.error?.message || ('Gemini ' + r.status));
-        rows.push(line('chkGem', true, P.shared?.settings?.model || ''));
-      } catch (e) { rows.push(line('chkGem', false, e.message)); }
-    }
-    else rows.push(line('chkGem', false, t('noKey')));
-    P.checkOut = rows.join('');
-    await loadCloud(false);   // draws the screen again, with the results
-  };
-  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { c.lang = b.dataset.lang; saveCfg(); render(); });
-  $('#sForget').onclick = () => { c.token = ''; c.geminiKey = ''; saveCfg(); render(); };
+  if (pg === 'music') {
+    main.innerHTML = `<div class="set">${head('setMusic')}<div class="card mus" id="mus"></div></div>`; bindBk();
+    drawMusic(); syncMusic(); return;
+  }
+  if (pg === 'lang') {
+    main.innerHTML = `<div class="set">${head('setLang')}<div class="card setlist">${[['el', 'Ελληνικά'], ['en', 'English']].map(([k, l]) => `<button class="srow" data-lang="${k}"><span class="x">${l}</span>${lang() === k ? '<span class="ok">✓</span>' : ''}</button>`).join('')}</div></div>`; bindBk();
+    document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { c.lang = b.dataset.lang; saveCfg(); render(); });
+    return;
+  }
+  if (pg === 'gh') {
+    main.innerHTML = `<div class="set">${head('setGh')}
+      <label class="lbl">${esc(t('ghUser'))}</label><input type="text" id="sOwner" value="${esc(c.owner)}" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label class="lbl">${esc(t('ghToken'))}</label><input type="password" id="sToken" placeholder="${c.token ? esc(t('saved')) : 'github_pat_…'}" autocomplete="off">
+      <div class="hint">${esc(t('ghTokenHint'))}</div>
+      <label class="lbl">${esc(t('qRepo'))}</label><input type="text" id="sQ" value="${esc(c.queueRepo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label class="lbl">${esc(t('iRepo'))}</label><input type="text" id="sI" value="${esc(c.imagesRepo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="hint">${esc(t('keysHere'))}</div>
+      <button class="big primary" id="sSave">${esc(t('saveBtn'))}</button>
+      <button class="big danger" id="sForget">${esc(t('forget'))}</button></div>`; bindBk();
+    $('#sSave').onclick = () => { store(); toast(t('savedOk')); P.setPage = ''; render(); loadCloud(true); };
+    $('#sForget').onclick = () => { c.token = ''; c.geminiKey = ''; saveCfg(); P.setPage = ''; render(); };
+    return;
+  }
+  if (pg === 'gem') {
+    main.innerHTML = `<div class="set">${head('setGem')}
+      <label class="lbl">${esc(t('gemKey'))}</label><input type="password" id="sGem" placeholder="${c.geminiKey ? esc(t('saved')) : 'AIza…'}" autocomplete="off">
+      <div class="hint">${esc(t('keysHere'))}</div>
+      <button class="big primary" id="sSave">${esc(t('saveBtn'))}</button></div>`; bindBk();
+    $('#sSave').onclick = () => { store(); toast(t('savedOk')); P.setPage = ''; render(); };
+    return;
+  }
+  if (pg === 'chk') {
+    main.innerHTML = `<div class="set">${head('setChk')}<div id="sOut" class="field" ${P.checkOut ? '' : 'hidden'}>${P.checkOut || ''}</div>
+      <button class="big primary" id="sCheck">${esc(t('checkAgain'))}</button></div>`; bindBk();
+    $('#sCheck').onclick = async () => {
+      const out = $('#sOut'); out.hidden = false; out.innerHTML = '…'; P.checkOut = '';
+      const line = (k, ok, msg) => `<div>${ok ? '<span class="status-ok">✓</span>' : '<span class="hint bad">✗</span>'} ${esc(t(k))}${msg ? ' – ' + esc(msg) : ''}</div>`;
+      const rows = [];
+      try { await gh(`/repos/${qRepo()}`); rows.push(line('chkQueue', true)); } catch (e) { rows.push(line('chkQueue', false, e.message)); }
+      try { await gh(`/repos/${iRepo()}`); rows.push(line('chkImages', true)); } catch (e) { rows.push(line('chkImages', false, e.message)); }
+      try { const sh = await getJson(qRepo(), 'shared.json', null); rows.push(line('chkShared', !!sh, sh ? '' : t('noShared'))); if (sh) P.shared = sh; } catch (e) { rows.push(line('chkShared', false, e.message)); }
+      if (c.geminiKey) {
+        try {
+          const r = await fetch(`${GEM}/models?pageSize=1&key=${encodeURIComponent(c.geminiKey)}`); const j = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(j.error?.message || ('Gemini ' + r.status));
+          rows.push(line('chkGem', true, P.shared?.settings?.model || ''));
+        } catch (e) { rows.push(line('chkGem', false, e.message)); }
+      }
+      else rows.push(line('chkGem', false, t('noKey')));
+      P.checkOut = rows.join('');
+      await loadCloud(false);   // draws the screen again, with the results
+    };
+    if (!P.checkOut) $('#sCheck').click();
+    return;
+  }
+  // the list
+  P.setPage = '';
+  setTop(`<span class="ttl">${esc(t('setTitle'))}</span>`);
+  const row = (k, ic, label, val, ok) => `<button class="srow" data-set="${k}"><span class="ic">${ic}</span><span class="x">${esc(label)}</span>${val ? `<span class="v">${esc(val)}</span>` : ''}${ok ? '<span class="ok">✓</span>' : ''}<span class="go">›</span></button>`;
+  main.innerHTML = `<div class="set">
+    ${ready() ? `<div class="card setlist">${row('music', '🎵', t('setMusic'), String((P.music || []).length + MLIB.length))}${row('sched', '📅', t('setSched'), schedText())}${row('lang', '🌐', t('setLang'), lang() === 'en' ? 'English' : 'Ελληνικά')}</div>`
+      : `<div class="hint">${esc(t('setNeed'))}</div><div class="card setlist">${row('lang', '🌐', t('setLang'), lang() === 'en' ? 'English' : 'Ελληνικά')}</div>`}
+    <div class="setcap">${esc(t('setConn'))}</div>
+    <div class="card setlist">${row('gh', '🐙', t('setGh'), '', !!(c.owner && c.token))}${row('gem', '✨', t('setGem'), '', !!c.geminiKey)}${ready() ? row('chk', '🔌', t('setChk')) : ''}</div>
+    <div class="hint" style="text-align:center">${esc(t('install'))}</div>
+    <div class="hint" style="text-align:center">SocialPost phone · 1.0.0</div></div>`;
+  main.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+    if (b.dataset.set === 'sched') { openSchedule(); return; }
+    P.setPage = b.dataset.set; if (P.setPage === 'chk') P.checkOut = ''; render(); main.scrollTop = 0;
+  });
 }
 
 /* ================= sheet and messages ================= */
@@ -1525,6 +1619,7 @@ function goBack() {
   if (sheetOpen()) { closeSheet(); return true; }
   if (P.tab === 'new' && P.edit !== null) { P.edit = null; saveDraft(); render(); return true; }
   if (P.tab === 'new' && P.d?.step === 'text') { P.d.step = 'photos'; saveDraft(); render(); return true; }
+  if (P.tab === 'settings' && P.setPage) { P.setPage = ''; render(); return true; }
   if (P.tab !== 'queue') { P.tab = 'queue'; P.checkOut = ''; render(); $('#main').scrollTop = 0; return true; }
   return false;
 }
@@ -1535,15 +1630,15 @@ window.addEventListener('popstate', () => { histArmed = false; if (Date.now() - 
 function swipeTab(dir) {
   const i = TAB_ORDER.indexOf(P.tab), n = TAB_ORDER[i + dir];
   if (!n) return false;
-  P.tab = n; P.edit = null; P.checkOut = '';
+  P.tab = n; P.edit = null; P.checkOut = ''; P.setPage = '';
   render();
   const m = $('#main'); m.scrollTop = 0;
   m.classList.remove('in-l', 'in-r'); void m.offsetWidth; m.classList.add(dir > 0 ? 'in-r' : 'in-l');
   return true;
 }
 /* Main screens only: not while editing a photo or writing the text, not on sliders, fields or strips that scroll sideways. */
-const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, .cal, [data-noswipe], .sheet-wrap, #viewer'));
-const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step === 'text'));
+const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, .cal, .mr, [data-noswipe], .sheet-wrap, #viewer'));
+const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step === 'text')) && !(P.tab === 'settings' && P.setPage);
 (function touchNav() {
   let s = null;
   document.addEventListener('touchstart', ev => {
