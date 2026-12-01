@@ -12,12 +12,12 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* ================= words ================= */
 const W = {
   el: {
-    tabQueue: 'Ουρά', tabNew: 'Νέο', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις',
+    tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
     cloudOn: 'Cloud ενεργό', cloudOff: 'Χωρίς σύνδεση', needSetup: 'Βάλε πρώτα τα στοιχεία σου στις Ρυθμίσεις (GitHub και Gemini).', goSettings: 'Ρυθμίσεις',
     upcoming: 'Επόμενες αναρτήσεις', lastPosted: 'Τελευταίο που ανέβηκε', emptySlot: 'κενή θέση', noQueue: 'Η ουρά είναι άδεια.',
-    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post',
+    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', continueShort: 'Συνέχισε',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
-    back: '‹ Ουρά', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
+    back: '‹ Ημερολόγιο', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
     dragHint: 'Κράτα πατημένη μια μικρή φωτογραφία και σύρε τη για να αλλάξεις σειρά.', changeOrder: '↕ Σειρά φωτογραφιών', orderHint: 'Πάτα μια φωτογραφία και ◀ ▶, ή κράτα την πατημένη και σύρε τη.', orderSaved: '✓ Άλλαξε η σειρά', photoDeleted: n => `Σβήστηκε η φωτογραφία ${n}`, tapEdit: 'πάτα για επεξεργασία', discard: 'Σβήσε αυτό το post', discardQ: 'Να σβηστεί το post που ετοιμάζεις;', yesDiscard: 'Ναι, σβήσ\' το', cancel: 'Άκυρο',
     colours: 'Χρώματα', crop: 'Κοπή', style: s => `✨ Στυλ «${s}»`, styleOff: '✨ Στυλ: κλειστό', autoOnly: '✨ Αυτόματα', reset: '↺ Επαναφορά',
@@ -44,8 +44,8 @@ const W = {
     schedSaved: 'Το πρόγραμμα άλλαξε. Οι αναρτήσεις του υπολογιστή μετακινούνται όταν ανοίξει ο υπολογιστής.',
     retryNow: '↻ Δοκίμασε ξανά τώρα', retryNext: w => `Στην επόμενη κενή θέση · ${w}`, retryHint: '«Τώρα»: ανεβαίνει σε ~1 λεπτό, και με τον υπολογιστή κλειστό.', retrySent: 'Ανεβαίνει σε ~1 λεπτό.',
     notPosted: '✗ Δεν ανέβηκε', pcSync: 'Οι αλλαγές περνούν και στον υπολογιστή. Χρώματα και κοπή φωτογραφιών αλλάζουν μόνο στον υπολογιστή.',
-    mTitle: '🎵 Μουσική για τα Reels', mHappy: 'Χαρούμενες', mPro: 'Επαγγελματικές', mMine: n => `Δικές μου · ${n}`, mOnPhone: 'στο κινητό', mDl: '↓ κατεβαίνει…', mDlFail: '✗ δεν κατέβηκε',
-    mHint: 'Τα MP3 που προσθέτεις στον υπολογιστή έρχονται εδώ μόνα τους (και σβήνουν αν τα σβήσεις εκεί). Θα παίζουν στα Reels από το κινητό.', mNoMine: 'Δεν έχεις βάλει δικά σου MP3 στον υπολογιστή.',
+    mTitle: '🎵 Μουσική για τα Reels', mHappy: 'Χαρούμενες', mPro: 'Επαγγελματικές', mMine: n => `Δικές μου · ${n}`, mOnPhone: 'στο κινητό', mDel: 'Διέγραψέ τη (και από τον υπολογιστή)', mDeleted: n => `Διαγράφηκε: ${n}`, mDelFail: 'Δεν διαγράφηκε. Δοκίμασε ξανά.', mUndoLate: 'Ο υπολογιστής την έχει ήδη βγάλει. Πρόσθεσέ την ξανά από εκεί.', mDl: '↓ κατεβαίνει…', mDlFail: '✗ δεν κατέβηκε',
+    mHint: 'Τα MP3 που προσθέτεις στον υπολογιστή έρχονται εδώ μόνα τους (και σβήνουν αν τα σβήσεις εκεί). Το 🗑 εδώ τη σβήνει και από τον υπολογιστή. Θα παίζουν στα Reels από το κινητό.', mNoMine: 'Δεν έχεις βάλει δικά σου MP3 στον υπολογιστή.',
     reqSent: 'Στάλθηκε · γίνεται σε ~1 λεπτό.', needActions: 'Το token του κινητού θέλει και την άδεια «Actions: Read and write» (GitHub → Settings → Developer settings → το token σου).',
     changeText: '✏ Άλλαξε κείμενο', changeTime: '🕑 Άλλαξε ώρα', save: 'Αποθήκευση', changed: 'Άλλαξε.', downloading: 'Κατεβάζει τις φωτογραφίες…', draftBusy: 'Τελείωσε ή σβήσε πρώτα το post που φτιάχνεις.',
     titleEdit: 'Τίτλος (μόνο στην εφαρμογή)', clientPh: 'Πελάτης', titlePh: 'Τίτλος', ok: 'OK',
@@ -61,12 +61,12 @@ const W = {
     install: 'Για να μπει στην αρχική οθόνη: Safari → Κοινοποίηση → «Προσθήκη στην οθόνη Αφετηρίας».'
   },
   en: {
-    tabQueue: 'Queue', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings',
+    tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
     cloudOn: 'Cloud on', cloudOff: 'Not connected', needSetup: 'First put your details in Settings (GitHub and Gemini).', goSettings: 'Settings',
     upcoming: 'Next posts', lastPosted: 'Last posted', emptySlot: 'empty slot', noQueue: 'The queue is empty.',
-    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post',
+    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', continueShort: 'Continue',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
-    back: '‹ Queue', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
+    back: '‹ Calendar', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
     dragHint: 'Hold a small photo and drag it to change the order.', changeOrder: '↕ Photo order', orderHint: 'Tap a photo and ◀ ▶, or hold it and drag.', orderSaved: '✓ Order changed', photoDeleted: n => `Photo ${n} deleted`, tapEdit: 'tap to edit', discard: 'Delete this post', discardQ: 'Delete the post you are making?', yesDiscard: 'Yes, delete it', cancel: 'Cancel',
     colours: 'Colours', crop: 'Crop', style: s => `✨ Style "${s}"`, styleOff: '✨ Style: off', autoOnly: '✨ Automatic', reset: '↺ Revert',
@@ -93,8 +93,8 @@ const W = {
     schedSaved: 'Schedule changed. The computer\'s posts move when the computer opens.',
     retryNow: '↻ Try again now', retryNext: w => `In the next free slot · ${w}`, retryHint: '“Now”: goes up in ~1 minute, also with the computer off.', retrySent: 'Goes up in ~1 minute.',
     notPosted: '✗ Not posted', pcSync: 'Changes go to the computer too. Photo colours and crop change only on the computer.',
-    mTitle: '🎵 Music for Reels', mHappy: 'Happy', mPro: 'Professional', mMine: n => `Mine · ${n}`, mOnPhone: 'on the phone', mDl: '↓ downloading…', mDlFail: '✗ not downloaded',
-    mHint: 'The MP3s you add on the computer come here by themselves (and go when you remove them there). They will play in Reels made on the phone.', mNoMine: 'You have not added your own MP3s on the computer.',
+    mTitle: '🎵 Music for Reels', mHappy: 'Happy', mPro: 'Professional', mMine: n => `Mine · ${n}`, mOnPhone: 'on the phone', mDel: 'Delete it (from the computer too)', mDeleted: n => `Deleted: ${n}`, mDelFail: 'Not deleted. Try again.', mUndoLate: 'The computer has already taken it out. Add it again there.', mDl: '↓ downloading…', mDlFail: '✗ not downloaded',
+    mHint: 'The MP3s you add on the computer come here by themselves (and go when you remove them there). 🗑 here deletes it from the computer too. They will play in Reels made on the phone.', mNoMine: 'You have not added your own MP3s on the computer.',
     reqSent: 'Sent · done in ~1 minute.', needActions: 'The phone token also needs the “Actions: Read and write” permission (GitHub → Settings → Developer settings → your token).',
     changeText: '✏ Change the text', changeTime: '🕑 Change the time', save: 'Save', changed: 'Changed.', downloading: 'Downloading the photos…', draftBusy: 'Finish or delete the post you are making first.',
     titleEdit: 'Title (only in the app)', clientPh: 'Client', titlePh: 'Title', ok: 'OK',
@@ -540,18 +540,21 @@ function render() {
   if (P.tab !== 'settings') stopMusic();
   renderTabs();
   const main = $('#main'); main.classList.remove('full');
+  if (P.tab === 'posted') { P.tab = 'queue'; P.qView = 'posted'; }   // "Posted" is now a view of the calendar
   if (P.tab === 'queue') renderQueue();
   else if (P.tab === 'new') { if (P.edit !== null && P.d?.photos[P.edit]) renderEdit(); else if (P.d?.step === 'text') renderText(); else renderPhotos(); }
-  else if (P.tab === 'posted') renderPosted();
   else renderSettings();
   armBack();
 }
 function renderTabs() {
   const hide = P.tab === 'new' && P.edit !== null;
   $('#tabs').hidden = hide;
-  $('#tabs').innerHTML = [['queue', '☰'], ['new', '＋'], ['posted', '✓'], ['settings', '⚙']]
-    .map(([k, i]) => `<button class="${P.tab === k ? 'on' : ''}" data-tab="${k}"><i>${i}</i>${esc(t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { P.tab = b.dataset.tab; P.edit = null; P.checkOut = ''; render(); $('#main').scrollTop = 0; });
+  $('#tabs').innerHTML = [['queue', '📅'], ['new', '＋'], ['settings', '⚙']]
+    .map(([k, i]) => `<button class="${P.tab === k ? 'on' : ''} ${k === 'new' ? 'mid' : ''}" data-tab="${k}"><i>${i}</i>${esc(k === 'new' && P.d ? t('continueShort') : t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    if (b.dataset.tab === 'queue') { P.qView = 'week'; P.qOff = 0; P.qDay = null; }   // the Calendar tab always opens on this week
+    P.tab = b.dataset.tab; P.edit = null; P.checkOut = ''; render(); $('#main').scrollTop = 0;
+  });
 }
 function setTop(html) { $('#top').innerHTML = html; }
 const cover = (p, i) => p.images?.[i || 0] ? `style="background-image:url('${esc(p.images[i || 0])}')"` : '';
@@ -578,21 +581,39 @@ function schedText() {
   const ds = order.filter(d => sl.some(x => x.day === d)), times = [...new Set(sl.map(x => x.time))];
   return ds.map(d => days[d]).join(' · ') + (times.length === 1 ? ', ' + times[0] : '');
 }
-/* This week and next week, like the computer: ✓ = posted, the photo = queued (📱 from the phone), dashed = free slot. */
+/* ---------- the calendar (home screen) ----------
+   Week or month, ‹ › to move, a dot for every post (green = posted, red = not posted, blue = waiting, dashed = free slot).
+   Tap a day: the list shows only that day. Under it: what is waiting to go up, then the last 3 that went up. */
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const postDay = p => new Date(isDone(p) ? postedAt(p) : p.time);
+function calRange(now) {
+  const off = P.qOff || 0;
+  if ((P.qView || 'week') === 'month') {
+    const first = new Date(now.getFullYear(), now.getMonth() + off, 1);
+    const start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+    const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+    const n = Math.ceil(((last - start) / 864e5 + 1) / 7) * 7;
+    return { start, n, month: first.getMonth(), label: first.toLocaleDateString(locale(), { month: 'long', year: 'numeric' }) };
+  }
+  const start = day0(now); start.setDate(start.getDate() - ((start.getDay() + 6) % 7) + off * 7);
+  const end = new Date(start); end.setDate(end.getDate() + 6);
+  const f = d => d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
+  return { start, n: 7, month: null, label: `${f(start)} – ${f(end)}` };
+}
 function calendarHtml(posts, free, now) {
-  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate()); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
-  const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const cell = d => {
-    const items = posts.filter(p => p.time && sameDay(new Date(isDone(p) ? postedAt(p) : p.time), d)).map(p => {
-      const ok = isDone(p), bad = isFailed(p), t0 = new Date(ok ? postedAt(p) : p.time);
-      return `<span class="ct" data-post="${esc(p.id)}" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}${ok ? '<i>✓</i>' : bad ? '<i class="bad">✗</i>' : owner(p) === 'phone' ? '<i class="ph">📱</i>' : ''}</span><span class="tmn ${ok ? 'ok' : bad ? 'bad' : ''}">${esc(hm(t0))}</span>`;
-    }).join('') + free.filter(x => sameDay(x, d)).map(x => `<span class="ct free"></span><span class="tmn free">${esc(hm(x))}</span>`).join('');
-    return `<div class="cd ${sameDay(d, now) ? 'today' : d < today0 ? 'past' : ''}"><span class="dn">${d.getDate()}</span>${items}</div>`;
-  };
-  const week = w => [...Array(7)].map((_, i) => cell(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + w * 7 + i))).join('');
+  const r = calRange(now), month = r.month !== null;
+  const dot = p => `<span class="dot ${isDone(p) ? 'ok' : isFailed(p) ? 'bad' : 'wait'}" data-dpost="${esc(p.id)}"></span>`;
+  const cells = [...Array(r.n)].map((_, i) => {
+    const d = new Date(r.start.getFullYear(), r.start.getMonth(), r.start.getDate() + i);
+    const ps = posts.filter(p => p.time && sameDay(postDay(p), d));
+    const fr = free.filter(x => sameDay(x, d));
+    const cls = [sameDay(d, now) ? 'today' : d < day0(now) ? 'past' : '', month && d.getMonth() !== r.month ? 'out' : '', P.qDay === dayKey(d) ? 'sel' : ''].join(' ');
+    return `<button class="cd ${cls}" data-day="${dayKey(d)}"><span class="dn">${d.getDate()}</span><span class="dots">${ps.slice(0, 3).map(dot).join('')}${ps.length > 3 ? '<span class="more">+</span>' : ''}${!ps.length && fr.length ? '<span class="dot free"></span>' : ''}</span></button>`;
+  }).join('');
   const heads = [1, 2, 3, 4, 5, 6, 0].map(i => `<span class="dh">${esc(t('dShort')[i])}</span>`).join('');
-  return `<div class="card cal"><div class="row7">${heads}</div><div class="wk">${esc(t('thisWeek'))}</div><div class="row7">${week(0)}</div>
-    <div class="wk">${esc(t('nextWeek'))}</div><div class="row7">${week(1)}</div><button class="schedlink" id="qSched">${esc(t('schedLink', schedText()))}</button></div>`;
+  return `<div class="card cal ${month ? 'mon' : 'wkv'}"><div class="calnav"><button class="iconb" id="cPrev" title="${esc(t('prevTip'))}">‹</button><span class="cl2">${esc(r.label)}</span>${P.qOff ? `<button class="pill n" id="cToday">${esc(t('todayBtn'))}</button>` : ''}<button class="iconb" id="cNext" title="${esc(t('nextTip'))}">›</button></div>
+    <div class="row7">${heads}</div><div class="row7">${cells}</div><button class="schedlink" id="qSched">${esc(t('schedLink', schedText()))}</button></div>`;
 }
 function renderQueue() {
   queueTop();
@@ -602,36 +623,50 @@ function renderQueue() {
     $('#goSet').onclick = () => { P.tab = 'settings'; render(); };
     return;
   }
+  const view = P.qView || 'week';
+  const seg = `<div class="seg qseg">${[['week', t('qvWeek')], ['month', t('qvMonth')], ['posted', t('qvPosted')]].map(([k, l]) => `<button class="${view === k ? 'on' : ''}" data-qv="${k}">${esc(l)}</button>`).join('')}</div>`;
+  const bindSeg = () => main.querySelectorAll('[data-qv]').forEach(b => b.onclick = () => { P.qView = b.dataset.qv; P.qOff = 0; P.qDay = null; render(); main.scrollTop = 0; });
+  if (view === 'posted') { main.innerHTML = seg + '<div id="postedBox" class="col"></div>'; bindSeg(); drawPosted($('#postedBox')); return; }
   const now = new Date();
   const posts = (P.queue.posts || []);
   const pending = posts.filter(p => !isDone(p)).sort((a, b) => new Date(a.time) - new Date(b.time));
   const taken = new Set(posts.map(p => new Date(p.time).getTime()));
-  const freeAll = S.slotTimes(slots(), new Date(now.getTime() + 10 * 60000), 3).filter(x => !taken.has(x.getTime()));
-  const free = freeAll.slice(0, 2);
-  const last = posts.filter(isDone).sort((a, b) => new Date(postedAt(b)) - new Date(postedAt(a)))[0];
+  const freeAll = S.slotTimes(slots(), new Date(now.getTime() + 10 * 60000), 10).filter(x => !taken.has(x.getTime()));
   const ms = mstate();
-  const item = p => {
+  const item = (p, small) => {
     const bad = isFailed(p);
     const dn = isDone(p) && CM.isDown(P.results, p, ms[p.id]);
-    return `<button class="card qi ${dn ? 'down' : ''} ${P.flash === p.id ? 'newpost' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}${P.flash === p.id ? ` <span class="newtag">${esc(t('newTag'))}</span>` : ''}</span>
-      ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))} ✓</span>` : `<span class="tm">${bad ? '' : CLOUD_OK}${esc(fmtTime(p.time))}</span>`}
-      <span class="ell">${esc(p.text || p.caption || '')}</span>
-      ${bad ? `<span class="hint bad">${esc(t('notPosted'))}</span>` : isDone(p) ? '' : `<span class="src">${owner(p) === 'phone' ? '📱' : '💻'} ${esc(owner(p) === 'phone' ? t('fromPhone') : t('fromPc'))}</span>`}</span></button>`;
+    const r = P.results[p.id] || {};
+    const plat = isDone(p) ? ['ig', 'fb'].filter(k => p.platforms?.[k]).map(k => `${k === 'ig' ? 'IG' : 'FB'} ${r[k + 'Id'] ? '✓' : r[k + 'Error'] ? '✗' : ''}`).join(' ') : '';
+    return `<button class="card qi ${small ? 'rec' : ''} ${dn ? 'down' : ''} ${P.flash === p.id ? 'newpost' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${small ? '' : gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}${P.flash === p.id ? ` <span class="newtag">${esc(t('newTag'))}</span>` : ''}</span>
+      ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))}</span>` : `<span class="tm">${bad ? '' : CLOUD_OK}${esc(fmtTime(p.time))}</span>`}
+      ${small ? '' : `<span class="ell">${esc(p.text || p.caption || '')}</span>`}
+      ${bad ? `<span class="hint bad">${esc(t('notPosted'))}</span>` : isDone(p) || small ? '' : `<span class="src">${owner(p) === 'phone' ? '📱' : '💻'} ${esc(owner(p) === 'phone' ? t('fromPhone') : t('fromPc'))}</span>`}</span>${plat ? `<span class="plat ${/✗/.test(plat) ? 'bad' : ''}">${esc(plat)}</span>` : ''}</button>`;
   };
-  const rows = [...pending.map(p => ({ time: p.time, html: item(p) })), ...free.map(x => ({ time: x.toISOString(), html: `<div class="card qi empty"><span class="cv"></span><span class="t"><span class="nm" style="color:var(--muted)">${esc(t('emptySlot'))}</span><span class="tm" style="color:var(--muted)">${esc(fmtTime(x.toISOString()))}</span></span></div>` }))]
-    .sort((a, b) => new Date(a.time) - new Date(b.time));
-  const shown = P.showAll ? rows : rows.slice(0, 4);
-  // the last post that went up stays small at the top: it never gets lost under a long queue
-  const lastBar = last ? `<button class="card lastbar" data-post="${esc(last.id)}"><span class="cv" ${cover(last)}></span><span class="t"><span class="lb">✓ ${esc(t('lastPosted'))}</span><span class="nm">${esc(pname(last))}</span><span class="when">${esc(fmtTime(postedAt(last)))} ✓</span></span><span class="go">›</span></button>` : '';
-  main.innerHTML = `${lastBar}${calendarHtml(posts, freeAll, now)}
-    <div class="hrow"><div class="h">${esc(t('upcoming'))}${pending.length ? ' · ' + pending.length : ''}</div>${rows.length > 4 ? `<button class="alllink" id="qAll">${esc(P.showAll ? t('fewer') : t('allN', pending.length))}</button>` : ''}</div>
-    ${rows.length ? shown.map(r => r.html).join('') : `<div class="empty-msg">${esc(t('noQueue'))}</div>`}
-    <div style="height:84px"></div>
-    <button class="fab" id="fab">＋ ${esc(P.d ? t('continuePost') : t('newPost'))}</button>`;
-  $('#fab').onclick = () => { P.tab = 'new'; render(); };
+  let list;
+  if (P.qDay) {
+    const [y, mo, d] = P.qDay.split('-').map(Number), dd = new Date(y, mo - 1, d);
+    const ps = posts.filter(p => p.time && sameDay(postDay(p), dd)).sort((a, b) => postDay(a) - postDay(b));
+    list = `<div class="hrow"><div class="h">${esc(dd.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' }))}${ps.length ? ' · ' + ps.length : ''}</div><button class="alllink" id="qDayX">${esc(t('dayAll'))}</button></div>
+      ${ps.length ? ps.map(p => item(p)).join('') : `<div class="empty-msg">${esc(t('dayNone'))}</div>`}`;
+  } else {
+    const shown = P.showAll ? pending : pending.slice(0, 4);
+    const recent = posts.filter(isDone).sort((a, b) => new Date(postedAt(b)) - new Date(postedAt(a))).slice(0, 3);
+    list = `<div class="hrow"><div class="h">${esc(t('waitingN', pending.length))}</div>${pending.length > 4 ? `<button class="alllink" id="qAll">${esc(P.showAll ? t('fewer') : t('allN', pending.length))}</button>` : ''}</div>
+      ${pending.length ? shown.map(p => item(p)).join('') : `<div class="empty-msg">${esc(t('noQueue'))}</div>`}
+      ${recent.length ? `<div class="hrow"><div class="h">${esc(t('recentUp'))}</div><button class="alllink" id="qRecAll">${esc(t('allGo'))}</button></div>${recent.map(p => item(p, true)).join('')}` : ''}`;
+  }
+  main.innerHTML = `${seg}${calendarHtml(posts, freeAll, now)}${list}<div style="height:12px"></div>`;
+  bindSeg();
+  $('#cPrev').onclick = () => { P.qOff = (P.qOff || 0) - 1; render(); };
+  $('#cNext').onclick = () => { P.qOff = (P.qOff || 0) + 1; render(); };
+  if ($('#cToday')) $('#cToday').onclick = () => { P.qOff = 0; render(); };
+  main.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { P.qDay = P.qDay === b.dataset.day ? null : b.dataset.day; render(); });
+  if ($('#qDayX')) $('#qDayX').onclick = () => { P.qDay = null; render(); };
   if ($('#qAll')) $('#qAll').onclick = () => { P.showAll = !P.showAll; render(); };
+  if ($('#qRecAll')) $('#qRecAll').onclick = () => { P.qView = 'posted'; P.qDay = null; render(); main.scrollTop = 0; };
   $('#qSched').onclick = openSchedule;
-  main.querySelectorAll('[data-post]').forEach(b => b.onclick = () => openPost(posts.find(p => p.id === b.dataset.post)));
+  main.querySelectorAll('.qi[data-post]').forEach(b => b.onclick = () => openPost(posts.find(p => p.id === b.dataset.post)));
 }
 /* the post just sent from the phone: marked in the queue for a few seconds */
 function flashPost() {
@@ -643,6 +678,32 @@ function flashPost() {
 
 const mstate = () => CM.manageState(P.requests, P.results);
 const privB = p => p.private ? ` <span class="privb" title="${esc(t('privateBadge'))}">🔒</span>` : '';
+/* The post's photos, big (4:5, as they go up): swipe or ‹ › for the next one, tap = full screen with zoom, small photos under it. */
+function bigPhotos(p, down) {
+  const ims = p.images || []; if (!ims.length) return '';
+  const n = ims.length;
+  return `<div class="bigph ${down ? 'down' : ''}"><div class="bp-track" id="bpT">${ims.map((u, i) => `<div class="bp-sl" data-view="${i}" style="background-image:url('${esc(u)}')">${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</div>`).join('')}</div>
+    ${n > 1 ? `<span class="bp-n" id="bpN">1 / ${n}</span><button class="bp-ar l" id="bpL" aria-label="‹">‹</button><button class="bp-ar r" id="bpR" aria-label="›">›</button>` : ''}
+    ${p.kind === 'reel' ? '' : '<span class="bp-z" aria-hidden="true">⤢</span>'}</div>
+    ${n > 1 ? `<div class="bp-dots">${ims.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><div class="bp-th">${ims.map((u, i) => `<button class="${i ? '' : 'on'}" data-bpi="${i}" style="background-image:url('${esc(u)}')" aria-label="${i + 1}"></button>`).join('')}</div>` : ''}`;
+}
+function bindBigPhotos(p) {
+  const tr = $('#bpT'); if (!tr) return;
+  const n = (p.images || []).length;
+  const cur = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+  const go = i => tr.scrollTo({ left: clamp(i, 0, n - 1) * tr.clientWidth, behavior: 'smooth' });
+  const mark = () => {
+    const i = cur();
+    if ($('#bpN')) $('#bpN').textContent = `${i + 1} / ${n}`;
+    document.querySelectorAll('#sheetIn .bp-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    document.querySelectorAll('#sheetIn [data-bpi]').forEach((b, k) => b.classList.toggle('on', k === i));
+  };
+  tr.addEventListener('scroll', mark, { passive: true });
+  if ($('#bpL')) $('#bpL').onclick = () => go(cur() - 1);
+  if ($('#bpR')) $('#bpR').onclick = () => go(cur() + 1);
+  document.querySelectorAll('#sheetIn [data-bpi]').forEach(b => b.onclick = () => go(+b.dataset.bpi));
+  tr.querySelectorAll('[data-view]').forEach(v => v.onclick = () => (p.kind === 'reel' && p.video ? window.open(p.video, '_blank') : viewPhotos(p.images || [], +v.dataset.view)));
+}
 function openPost(p) {
   if (!p) return;
   const r = P.results[p.id] || {}, done = isDone(p), mine = owner(p) === 'phone';
@@ -656,7 +717,7 @@ function openPost(p) {
   };
   const up = k => r[k + 'Id'] && m[k] !== 'down' && m[k] !== 'pending';
   openSheet(`<button class="grab" data-close></button>
-    <div class="stripv ${down ? 'down' : ''}">${(p.images || []).map((_, i) => `<div ${cover(p, i)} data-view="${i}">${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</div>`).join('')}</div>
+    ${bigPhotos(p, down)}
     ${p.kind === 'reel' && p.video ? `<div class="hint">${esc(t('reelTap'))}</div>` : ''}
     <div>${gcl(p)}<div class="ttl mid">${esc(pname(p))}${privB(p)}</div>
       <div class="${done ? 'when' : 'hint'}">${esc(done ? t('postedOn', fmtTime(postedAt(p))) : t('waitingFor', fmtTime(p.time)))} · ${mine ? '📱 ' + esc(t('fromPhone')) : '💻 ' + esc(t('fromPc'))}</div>
@@ -678,7 +739,7 @@ function openPost(p) {
     ${!done ? `<button class="big" id="chT">${esc(t('changeText'))}</button><button class="big" id="chW">${esc(t('changeTime'))}</button><button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
     ${!done && !mine ? `<div class="hint">${esc(t('pcSync'))}</div>` : ''}
     <button class="big" data-close>${esc(t('close'))}</button>`, () => {
-    document.querySelectorAll('#sheetIn [data-view]').forEach(v => v.onclick = () => (p.kind === 'reel' && p.video ? window.open(p.video, '_blank') : viewPhotos(p.images || [], +v.dataset.view)));
+    bindBigPhotos(p);
   });
   if ($('#oIg')) $('#oIg').onclick = () => window.open(r.igLink || 'https://www.instagram.com/', '_blank');
   if ($('#oFb')) $('#oFb').onclick = () => window.open(r.fbLink || `https://www.facebook.com/${r.fbId}`, '_blank');
@@ -1251,10 +1312,10 @@ function preview() {
 }
 
 /* ---------- posted ---------- */
-function renderPosted() {
+/* "Posted": every post that went up, by month, with search (a view of the calendar) */
+function drawPosted(box) {
   const all = (P.queue.posts || []).filter(isDone).sort((a, b) => new Date(postedAt(b)) - new Date(postedAt(a)));
-  setTop(`<span class="ttl">${esc(t('tabPosted'))}</span><span class="sp"></span><span class="pill n">${esc(t('postsN', all.length))}</span>`);
-  $('#main').innerHTML = `${all.length ? `<input type="text" class="search" id="pSearch" placeholder="${esc(t('searchPh'))}" value="${esc(P.search)}">` : ''}<div id="pgrid"></div>`;
+  box.innerHTML = `${all.length ? `<div class="row"><input type="text" class="search" id="pSearch" placeholder="${esc(t('searchPh'))}" value="${esc(P.search)}"><span class="pill n">${esc(t('postsN', all.length))}</span></div>` : ''}<div id="pgrid"></div>`;
   const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const ms = mstate();
   const draw = () => {
@@ -1306,12 +1367,52 @@ function drawMusic() {
     : MLIB.filter(x => x.kind === tab).map(x => ({ id: x.id, name: TX.t(lang(), x.kind === 'happy' ? 'mHappyN' : 'mProN', x.n), sub: TX.t(lang(), x.d), lib: true }));
   box.innerHTML = `<h4>${esc(t('mTitle'))}</h4>
     <div class="seg2">${[['happy', t('mHappy')], ['pro', t('mPro')], ['mine', t('mMine', (P.music || []).length)]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-mtab="${k}">${esc(l)}</button>`).join('')}</div>
-    ${rows.map(r => `<div class="mr"><button class="pl" data-mplay="${esc(r.id)}" ${!r.lib && !r.ok ? 'disabled' : ''}>${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${r.lib ? '' : `<span class="st ${r.ok ? '' : 'wait'}">${r.st}</span>`}</div>`).join('')
+    ${rows.map(r => `<div class="mr"><button class="pl" data-mplay="${esc(r.id)}" ${!r.lib && !r.ok ? 'disabled' : ''}>${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${r.lib ? '' : `<span class="st ${r.ok ? '' : 'wait'}">${r.st}</span><button class="mdel" data-mdel="${esc(r.id)}" title="${esc(t('mDel'))}" aria-label="${esc(t('mDel'))}">🗑</button>`}</div>`).join('')
       || (tab === 'mine' ? `<div class="hint">${esc(t('mNoMine'))}</div>` : '')}
     <div class="hint">${esc(t('mHint'))}</div>`;
   box.querySelectorAll('[data-mtab]').forEach(b => b.onclick = () => { P.mTab = b.dataset.mtab; stopMusic(); drawMusic(); });
   box.querySelectorAll('[data-mplay]').forEach(b => b.onclick = () => playMusic(b.dataset.mplay));
+  box.querySelectorAll('[data-mdel]').forEach(b => b.onclick = () => deleteMusic(b.dataset.mdel));
   paintPlay(); prepMusic();
+}
+/* music.json: read, change with fn ({list, removed}), write; again if the computer wrote at the same moment */
+async function updateMusic(fn) {
+  for (let i = 0; ; i++) {
+    const old = await getFile(qRepo(), 'music.json');
+    let m = { list: [] };
+    try { const s2 = await readText(qRepo(), 'music.json', old); if (s2) m = JSON.parse(s2); } catch { /* broken: start again */ }
+    const next = fn(m); if (!next) return m;
+    const text = JSON.stringify(next.removed && next.removed.length ? { list: next.list, removed: next.removed } : { list: next.list }, null, 2);
+    try {
+      await gh(`/repos/${qRepo()}/contents/music.json`, { method: 'PUT', body: JSON.stringify({ message: 'SocialPost music (phone)', content: b64e(text), sha: old?.sha }) });
+      P.music = next.list; cacheCloud(); return next;
+    } catch (e) { if ((e.status === 409 || e.status === 422) && i < 3) { await pause(800 * (i + 1)); continue; } throw e; }
+  }
+}
+/* My MP3 deleted on the phone: out of the list at once; the computer takes it out of the app and deletes the file at its next upload.
+   Undo puts it back, as long as the computer has not taken it out yet. */
+async function deleteMusic(id) {
+  const it = (P.music || []).find(x => x.id === id); if (!it) return;
+  if (P.mPlaying === id) stopMusic();
+  const before = P.music;
+  P.music = P.music.filter(x => x.id !== id); drawMusic();
+  try {
+    await updateMusic(m => ({ list: (m.list || []).filter(x => x.id !== id), removed: (m.removed || []).filter(r => r.id !== id).concat({ ...((m.list || []).find(x => x.id === id) || it), by: 'phone', at: new Date().toISOString() }) }));
+  } catch (e) { P.music = before; drawMusic(); toast(t('mDelFail'), { bad: true }); return; }
+  syncMusic();
+  toast(t('mDeleted', it.name), { undo: async () => {
+    try {
+      let late = false;
+      await updateMusic(m => {
+        const r = (m.removed || []).find(x => x.id === id);
+        if (!r || r.taken) { late = true; return null; }
+        const { by, at, ...back } = r;
+        return { list: (m.list || []).filter(x => x.id !== id).concat(back), removed: (m.removed || []).filter(x => x.id !== id) };
+      });
+      if (late) toast(t('mUndoLate'), { bad: true });
+      drawMusic(); syncMusic();
+    } catch (e) { toast(t('mDelFail'), { bad: true }); }
+  } });
 }
 function stopMusic() { if (P.mAudio) P.mAudio.pause(); P.mAudio = null; P.mPlaying = null; }
 /* ▶ / ❚❚ change only the buttons: the list stays where it is */
@@ -1414,7 +1515,7 @@ function toast(msg, o = {}) {
    - swipe left / right on a main screen = next / previous tab
    - swipe in from the left edge = back (also Android's back button / gesture)
    - photos open full screen: pinch = zoom, drag = move, double tap = zoom in/out, swipe = next photo, swipe down = close */
-const TAB_ORDER = ['queue', 'new', 'posted', 'settings'];
+const TAB_ORDER = ['queue', 'new', 'settings'];
 const viewerOpen = () => !$('#viewer').hidden;
 const sheetOpen = () => !$('#sheet').hidden;
 const atRoot = () => P.tab === 'queue' && !sheetOpen() && !viewerOpen();
@@ -1441,7 +1542,7 @@ function swipeTab(dir) {
   return true;
 }
 /* Main screens only: not while editing a photo or writing the text, not on sliders, fields or strips that scroll sideways. */
-const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, [data-noswipe], .sheet-wrap, #viewer'));
+const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, .cal, [data-noswipe], .sheet-wrap, #viewer'));
 const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step === 'text'));
 (function touchNav() {
   let s = null;
@@ -1449,7 +1550,8 @@ const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step ===
     if (ev.touches.length !== 1) { s = null; return; }
     const tc = ev.touches[0];
     const edge = tc.clientX < 22 && !(P.edit !== null && ev.target.closest && ev.target.closest('canvas'));
-    s = { x: tc.clientX, y: tc.clientY, t: Date.now(), edge, tab: !edge && swipeScreen() && !noSwipe(ev.target) && !viewerOpen() && !sheetOpen() };
+    s = { x: tc.clientX, y: tc.clientY, t: Date.now(), edge, tab: !edge && swipeScreen() && !noSwipe(ev.target) && !viewerOpen() && !sheetOpen(),
+      cal: !edge && P.tab === 'queue' && !!(ev.target.closest && ev.target.closest('.cal')) && !viewerOpen() && !sheetOpen() };
   }, { passive: true });
   document.addEventListener('touchmove', ev => {
     if (!s || ev.touches.length !== 1) return;
@@ -1465,6 +1567,7 @@ const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step ===
     const horiz = Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && fast;
     if (s.edge && horiz && dx > 0) { lastBack = Date.now(); goBack(); armBack(); }
     else if (s.tab && horiz) swipeTab(dx < 0 ? 1 : -1);
+    else if (s.cal && horiz) { P.qOff = (P.qOff || 0) + (dx < 0 ? 1 : -1); render(); }
     s = null;
   }, { passive: true });
   document.addEventListener('touchcancel', () => { s = null; const m = $('#main'); m.style.transform = ''; m.style.opacity = ''; }, { passive: true });
