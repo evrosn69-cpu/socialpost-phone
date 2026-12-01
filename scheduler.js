@@ -72,19 +72,28 @@
     return result;
   }
 
-  /* Cron lines (UTC) for GitHub Actions: one per pending post time, plus a daily safety run.
+  /* Cron lines (UTC) for GitHub Actions. GitHub sometimes starts a scheduled run late or skips it,
+     so each pending post time gets a second line 10 minutes later, and while anything is waiting
+     there is an hourly catch-up run (the publisher posts anything up to 3 days late).
+     With nothing waiting, one daily safety run is enough.
      A date-specific line ("M H D Mo *") only fires on that day. */
   function cronLines(isoTimes, now) {
     const lines = new Set();
     const n = now ? now.getTime() : Date.now();
+    const line = d => `${d.getUTCMinutes()} ${d.getUTCHours()} ${d.getUTCDate()} ${d.getUTCMonth() + 1} *`;
+    let pending = false;
     for (const iso of isoTimes) {
       if (!iso) continue;
       const d = new Date(iso);
-      if (d.getTime() < n - 3600000) continue;
-      lines.add(`${d.getUTCMinutes()} ${d.getUTCHours()} ${d.getUTCDate()} ${d.getUTCMonth() + 1} *`);
+      if (isNaN(d)) continue;
+      if (d.getTime() < n - 3 * 24 * 3600000) continue;   // the publisher gives up after 3 days
+      pending = true;
+      if (d.getTime() < n - 3600000) continue;             // already past: the hourly run covers it
+      lines.add(line(d));
+      lines.add(line(new Date(d.getTime() + 10 * 60000)));
     }
     const arr = Array.from(lines).slice(0, 60);
-    arr.push('17 3 * * *');
+    arr.push(pending ? '7 * * * *' : '17 3 * * *');
     return arr;
   }
 
