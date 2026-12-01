@@ -50,7 +50,7 @@ const W = {
     changeText: '✏ Άλλαξε κείμενο', changeTime: '🕑 Άλλαξε ώρα', save: 'Αποθήκευση', changed: 'Άλλαξε.', downloading: 'Κατεβάζει τις φωτογραφίες…', draftBusy: 'Τελείωσε ή σβήσε πρώτα το post που φτιάχνεις.',
     titleEdit: 'Τίτλος (μόνο στην εφαρμογή)', clientPh: 'Πελάτης', titlePh: 'Τίτλος', ok: 'OK',
     aiLimit: 'Το δωρεάν όριο του Gemini για σήμερα τελείωσε. Δοκίμασε αργότερα ή γράψε το κείμενο μόνος σου.', aiErr: 'Το AI δεν απάντησε: ', noKey: 'Βάλε το κλειδί του Gemini στις Ρυθμίσεις.',
-    searchPh: '🔍 Αναζήτηση (π.χ. JET24, stickers)', noPosted: 'Δεν έχει ανέβει τίποτα ακόμα.', noMatch: 'Δεν βρέθηκε τίποτα.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
+    searchPh: 'Αναζήτηση (π.χ. JET24, stickers)', noPosted: 'Δεν έχει ανέβει τίποτα ακόμα.', noMatch: 'Δεν βρέθηκε τίποτα.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
     openIg: 'Άνοιξε στο Instagram ↗', openFb: 'Άνοιξε στο Facebook ↗', postedOn: d => `Ανέβηκε ${d}`, waitingFor: d => `Θα ανέβει ${d}`, failed: 'Δεν ανέβηκε',
     remove: 'Βγάλε από την ουρά', removed: 'Βγήκε από την ουρά.', undo: 'Αναίρεση', reelTap: '▶ Πάτα για να δεις το βίντεο', videoPc: 'Τα βίντεο (Reels) ξαναμπαίνουν στην ουρά από τον υπολογιστή.', pcOnly: 'Αυτό το post άλλαζει μόνο από τον υπολογιστή.', close: 'Κλείσε',
     setTitle: 'Ρυθμίσεις', setMusic: 'Μουσική', setSched: 'Πρόγραμμα', setLang: 'Γλώσσα', setConn: 'Σύνδεση · μία φορά', setGh: 'GitHub', setGem: 'Gemini', setChk: 'Έλεγχος σύνδεσης', setBack: 'Ρυθμίσεις', checkAgain: 'Έλεγξε', setNeed: 'Βάλε πρώτα GitHub και Gemini (μία φορά).', ghUser: 'Χρήστης GitHub', ghToken: 'GitHub token (για το κινητό)', ghTokenHint: 'Fine-grained token · repos socialpost-queue και socialpost-images · Contents και Workflows → Read and write',
@@ -99,7 +99,7 @@ const W = {
     changeText: '✏ Change the text', changeTime: '🕑 Change the time', save: 'Save', changed: 'Changed.', downloading: 'Downloading the photos…', draftBusy: 'Finish or delete the post you are making first.',
     titleEdit: 'Title (only in the app)', clientPh: 'Client', titlePh: 'Title', ok: 'OK',
     aiLimit: "Gemini's free limit for today is used up. Try later or write the text yourself.", aiErr: 'The AI did not answer: ', noKey: 'Put the Gemini key in Settings.',
-    searchPh: '🔍 Search (e.g. JET24, stickers)', noPosted: 'Nothing posted yet.', noMatch: 'Nothing found.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
+    searchPh: 'Search (e.g. JET24, stickers)', noPosted: 'Nothing posted yet.', noMatch: 'Nothing found.', postsN: n => `${n} post${n === 1 ? '' : 's'}`,
     openIg: 'Open on Instagram ↗', openFb: 'Open on Facebook ↗', postedOn: d => `Posted ${d}`, waitingFor: d => `Goes up ${d}`, failed: 'Not posted',
     remove: 'Take out of the queue', removed: 'Taken out of the queue.', undo: 'Undo', reelTap: '▶ Tap to watch the video', videoPc: 'Videos (Reels) go back to the queue from the computer.', pcOnly: 'This post can only be changed on the computer.', close: 'Close',
     setTitle: 'Settings', setMusic: 'Music', setSched: 'Schedule', setLang: 'Language', setConn: 'Connection · once', setGh: 'GitHub', setGem: 'Gemini', setChk: 'Check the connection', setBack: 'Settings', checkAgain: 'Check', setNeed: 'First put in GitHub and Gemini (once).', ghUser: 'GitHub user', ghToken: 'GitHub token (for the phone)', ghTokenHint: 'Fine-grained token · repos socialpost-queue and socialpost-images · Contents and Workflows → Read and write',
@@ -535,6 +535,53 @@ async function removeOwn(post) {
   } catch (e) { toast(t('refreshFail') + e.message, { bad: true }); }
 }
 
+
+/* ================= simple line icons (instead of emoji: same look on every phone) ================= */
+const ICP = {
+  calendar: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  settings: '<path d="M10.3 4.3c.4-1.8 2.9-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.4 1.8 2.9 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.8 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-2.9 1.8-3.4 0a1.7 1.7 0 0 0-2.5-1c-1.6.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1.1-2.6c-1.7-.5-1.7-3 0-3.4a1.7 1.7 0 0 0 1.1-2.5c-.9-1.6.8-3.3 2.4-2.4a1.7 1.7 0 0 0 2.5-1.1z"/><circle cx="12" cy="12" r="3"/>',
+  music: '<circle cx="6" cy="17" r="3"/><circle cx="16" cy="17" r="3"/><path d="M9 17V4h10v13M9 8h10"/>',
+  world: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>',
+  github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2c2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2a4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6c-.6.6-.6 1.2-.5 2V21"/>',
+  sparkles: '<path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2zm0-12a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2zM9 18a6 6 0 0 1 6-6a6 6 0 0 1-6-6a6 6 0 0 1-6 6a6 6 0 0 1 6 6z"/>',
+  plug: '<path d="M7 12l5 5l-1.5 1.5a3.5 3.5 0 1 1-5-5L7 12zM17 12l-5-5l1.5-1.5a3.5 3.5 0 1 1 5 5L17 12zM3 21l2.5-2.5M18.5 5.5L21 3M10 11l-2 2M13 14l-2 2"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>',
+  play: '<path d="M7 4v16l13-8z" fill="currentColor"/>',
+  pause: '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>',
+  camera: '<path d="M5 7h1a2 2 0 0 0 2-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2"/><circle cx="12" cy="13" r="3"/>',
+  photo: '<path d="M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6z"/><path d="M3 16l5-5c.9-.9 2.1-.9 3 0l5 5M14 14l1-1c.9-.9 2.1-.9 3 0l3 3"/>',
+  pencil: '<path d="M4 20h4L18.5 9.5a2.8 2.8 0 1 0-4-4L4 16v4M13.5 6.5l4 4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/>',
+  eye: '<circle cx="12" cy="12" r="2"/><path d="M22 12c-2.7 4.7-6 7-10 7s-7.3-2.3-10-7c2.7-4.7 6-7 10-7s7.3 2.3 10 7"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  mobile: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2M12 17v.01"/>',
+  laptop: '<path d="M3 19h18M5 6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10H5z"/>',
+  chevron: '<path d="M9 6l6 6l-6 6"/>',
+  cloud: '<path d="M7 18a4.6 4.4 0 0 1 0-9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M9 15l3-3l3 3M12 12v9"/>'
+};
+const ico = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n] || ''}</svg>`;
+/* the emoji still written in the words become the same line icons (one place for the whole app) */
+const EMO = { '📷': 'camera', '🖼': 'photo', '✏': 'pencil', '✎': 'pencil', '🕑': 'clock', '🔒': 'lock', '👁': 'eye', '📋': 'copy', '🎵': 'music', '✨': 'sparkles', '✦': 'sparkles', '☁': 'cloud', '🗑': 'trash', '📱': 'mobile', '💻': 'laptop', '📅': 'calendar' };
+const EMO_RE = /(📷|🖼|✏|✎|🕑|🔒|👁|📋|🎵|✨|✦|☁|🗑|📱|💻|📅)️?\s?/;
+function iconize(root) {
+  if (!root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), todo = [];
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (EMO_RE.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest('textarea, .ro, .ell, .nm, .tx, .gc, option, .sr'))) todo.push(n);
+  for (const n of todo) {
+    const frag = document.createDocumentFragment(); let rest = n.nodeValue, m;
+    while ((m = EMO_RE.exec(rest))) {
+      if (m.index) frag.appendChild(document.createTextNode(rest.slice(0, m.index)));
+      const sp = document.createElement('span'); sp.className = 'icw'; sp.innerHTML = ico(EMO[m[1]]); frag.appendChild(sp);
+      rest = rest.slice(m.index + m[0].length);
+    }
+    if (rest) frag.appendChild(document.createTextNode(rest));
+    n.parentNode.replaceChild(frag, n);
+  }
+}
+new MutationObserver(() => ['#top', '#main', '#tabs', '#sheet', '#toast'].forEach(s => iconize(document.querySelector(s)))).observe(document.body, { childList: true, subtree: true, characterData: true });
+
 /* ================= screens ================= */
 function render() {
   if (P.tab !== 'settings') stopMusic();
@@ -549,8 +596,8 @@ function render() {
 function renderTabs() {
   const hide = P.tab === 'new' && P.edit !== null;
   $('#tabs').hidden = hide;
-  $('#tabs').innerHTML = [['queue', '📅'], ['new', '＋'], ['settings', '⚙']]
-    .map(([k, i]) => `<button class="${P.tab === k ? 'on' : ''} ${k === 'new' ? 'mid' : ''}" data-tab="${k}"><i>${i}</i>${esc(k === 'new' && P.d ? t('continueShort') : t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
+  $('#tabs').innerHTML = [['queue', 'calendar'], ['new', 'plus'], ['settings', 'settings']]
+    .map(([k, i]) => `<button class="${P.tab === k ? 'on' : ''} ${k === 'new' ? 'mid' : ''}" data-tab="${k}"><i>${ico(i)}</i>${esc(k === 'new' && P.d ? t('continueShort') : t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
     if (b.dataset.tab === 'queue') { P.qView = 'week'; P.qOff = 0; P.qDay = null; }   // the Calendar tab always opens on this week
     if (b.dataset.tab === 'settings') P.setPage = '';
@@ -678,7 +725,7 @@ function flashPost() {
 }
 
 const mstate = () => CM.manageState(P.requests, P.results);
-const privB = p => p.private ? ` <span class="privb" title="${esc(t('privateBadge'))}">🔒</span>` : '';
+const privB = p => p.private ? ` <span class="privb" title="${esc(t('privateBadge'))}">${ico('lock')}</span>` : '';
 /* The post's photos, big (4:5, as they go up): swipe or ‹ › for the next one, tap = full screen with zoom, small photos under it. */
 function bigPhotos(p, down) {
   const ims = p.images || []; if (!ims.length) return '';
@@ -1367,8 +1414,8 @@ function drawMusic() {
     ? (P.music || []).map(m => ({ id: m.id, name: m.name, sub: m.src || 'MP3', ok: have.has(m.id), st: have.has(m.id) ? `${CLOUD_OK} ${esc(t('mOnPhone'))}` : esc(P.mFail && P.mFail[m.id] ? t('mDlFail') : t('mDl')) }))
     : MLIB.filter(x => x.kind === tab).map(x => ({ id: x.id, name: TX.t(lang(), x.kind === 'happy' ? 'mHappyN' : 'mProN', x.n), sub: TX.t(lang(), x.d), lib: true }));
   box.innerHTML = `<div class="seg2">${[['happy', t('mHappy')], ['pro', t('mPro')], ['mine', t('mMine', (P.music || []).length)]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-mtab="${k}">${esc(l)}</button>`).join('')}</div>
-    ${rows.map(r => r.lib ? `<div class="mr"><button class="pl" data-mplay="${esc(r.id)}">${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></div>`
-      : `<div class="mr mine" data-mid="${esc(r.id)}"><button class="mdel" data-mdel="${esc(r.id)}" aria-label="${esc(t('mDel'))}">🗑<small>${esc(t('mDelShort'))}</small></button><div class="mi"><button class="pl" data-mplay="${esc(r.id)}" ${!r.ok ? 'disabled' : ''}>${P.mPlaying === r.id ? '❚❚' : '▶'}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="st ${r.ok ? '' : 'wait'}">${r.st}</span></div></div>`).join('')
+    ${rows.map(r => r.lib ? `<div class="mr"><button class="pl" data-mplay="${esc(r.id)}">${playIco(P.mPlaying === r.id)}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></div>`
+      : `<div class="mr mine" data-mid="${esc(r.id)}"><button class="mdel" data-mdel="${esc(r.id)}" aria-label="${esc(t('mDel'))}">${ico('trash')}<small>${esc(t('mDelShort'))}</small></button><div class="mi"><button class="pl" data-mplay="${esc(r.id)}" ${!r.ok ? 'disabled' : ''}>${playIco(P.mPlaying === r.id)}</button><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="st ${r.ok ? '' : 'wait'}">${r.st}</span></div></div>`).join('')
       || (tab === 'mine' ? `<div class="hint">${esc(t('mNoMine'))}</div>` : '')}
     <div class="hint">${esc(tab === 'mine' && (P.music || []).length ? t('mHowTo') : '')} ${esc(t('mHint'))}</div>`;
   box.querySelectorAll('[data-mtab]').forEach(b => b.onclick = () => { P.mTab = b.dataset.mtab; stopMusic(); drawMusic(); });
@@ -1500,7 +1547,8 @@ function playMusic(id) {
   }
   paintPlay();
 }
-function paintPlay() { document.querySelectorAll('[data-mplay]').forEach(b => { b.textContent = P.mPlaying === b.dataset.mplay ? '❚❚' : '▶'; b.classList.toggle('on', P.mPlaying === b.dataset.mplay); }); }
+const playIco = on => `${ico(on ? 'pause' : 'play')}<span class="sr">${on ? '❚❚' : '▶'}</span>`;
+function paintPlay() { document.querySelectorAll('[data-mplay]').forEach(b => { const on = P.mPlaying === b.dataset.mplay; if (b.querySelector('.sr')?.textContent !== (on ? '❚❚' : '▶')) b.innerHTML = playIco(on); b.classList.toggle('on', on); }); }
 
 /* Settings: a list of categories; each opens its own page (‹ Settings, the edge swipe or Android's back = back).
    On top what changes often (music, schedule, language); under it the one-time connection (GitHub, Gemini, check), ✓ when ready. */
@@ -1573,12 +1621,12 @@ function renderSettings() {
   // the list
   P.setPage = '';
   setTop(`<span class="ttl">${esc(t('setTitle'))}</span>`);
-  const row = (k, ic, label, val, ok) => `<button class="srow" data-set="${k}"><span class="ic">${ic}</span><span class="x">${esc(label)}</span>${val ? `<span class="v">${esc(val)}</span>` : ''}${ok ? '<span class="ok">✓</span>' : ''}<span class="go">›</span></button>`;
+  const row = (k, ic, label, val, ok) => `<button class="srow" data-set="${k}"><span class="ic">${ico(ic)}</span><span class="x">${esc(label)}</span>${val ? `<span class="v">${esc(val)}</span>` : ''}${ok ? '<span class="ok">✓</span>' : ''}<span class="go">${ico('chevron')}</span></button>`;
   main.innerHTML = `<div class="set">
-    ${ready() ? `<div class="card setlist">${row('music', '🎵', t('setMusic'), String((P.music || []).length + MLIB.length))}${row('sched', '📅', t('setSched'), schedText())}${row('lang', '🌐', t('setLang'), lang() === 'en' ? 'English' : 'Ελληνικά')}</div>`
-      : `<div class="hint">${esc(t('setNeed'))}</div><div class="card setlist">${row('lang', '🌐', t('setLang'), lang() === 'en' ? 'English' : 'Ελληνικά')}</div>`}
+    ${ready() ? `<div class="card setlist">${row('music', 'music', t('setMusic'), String((P.music || []).length + MLIB.length))}${row('sched', 'calendar', t('setSched'), schedText())}${row('lang', 'world', t('setLang'), lang() === 'en' ? 'English' : 'Ελληνικά')}</div>`
+      : `<div class="hint">${esc(t('setNeed'))}</div><div class="card setlist">${row('lang', 'world', t('setLang'), lang() === 'en' ? 'English' : 'Ελληνικά')}</div>`}
     <div class="setcap">${esc(t('setConn'))}</div>
-    <div class="card setlist">${row('gh', '🐙', t('setGh'), '', !!(c.owner && c.token))}${row('gem', '✨', t('setGem'), '', !!c.geminiKey)}${ready() ? row('chk', '🔌', t('setChk')) : ''}</div>
+    <div class="card setlist">${row('gh', 'github', t('setGh'), '', !!(c.owner && c.token))}${row('gem', 'sparkles', t('setGem'), '', !!c.geminiKey)}${ready() ? row('chk', 'plug', t('setChk')) : ''}</div>
     <div class="hint" style="text-align:center">${esc(t('install'))}</div>
     <div class="hint" style="text-align:center">SocialPost phone · 1.0.0</div></div>`;
   main.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
@@ -1612,7 +1660,8 @@ function toast(msg, o = {}) {
 const TAB_ORDER = ['queue', 'new', 'settings'];
 const viewerOpen = () => !$('#viewer').hidden;
 const sheetOpen = () => !$('#sheet').hidden;
-const atRoot = () => P.tab === 'queue' && !sheetOpen() && !viewerOpen();
+// the very start: this week of the calendar, no day picked, nothing open (Back from here leaves the app)
+const atRoot = () => P.tab === 'queue' && (P.qView || 'week') === 'week' && !P.qOff && !P.qDay && !sheetOpen() && !viewerOpen();
 /* One step back; false when already at the start (the queue). */
 function goBack() {
   if (viewerOpen()) { closeViewer(); return true; }
@@ -1620,7 +1669,11 @@ function goBack() {
   if (P.tab === 'new' && P.edit !== null) { P.edit = null; saveDraft(); render(); return true; }
   if (P.tab === 'new' && P.d?.step === 'text') { P.d.step = 'photos'; saveDraft(); render(); return true; }
   if (P.tab === 'settings' && P.setPage) { P.setPage = ''; render(); return true; }
-  if (P.tab !== 'queue') { P.tab = 'queue'; P.checkOut = ''; render(); $('#main').scrollTop = 0; return true; }
+  // the calendar: a picked day → all days; another week / month → this one; Month or Posted → Week
+  if (P.tab === 'queue' && P.qDay) { P.qDay = null; render(); return true; }
+  if (P.tab === 'queue' && P.qOff) { P.qOff = 0; render(); return true; }
+  if (P.tab === 'queue' && (P.qView || 'week') !== 'week') { P.qView = 'week'; render(); $('#main').scrollTop = 0; return true; }
+  if (P.tab !== 'queue') { P.tab = 'queue'; P.qView = 'week'; P.qOff = 0; P.qDay = null; P.setPage = ''; P.checkOut = ''; render(); $('#main').scrollTop = 0; return true; }
   return false;
 }
 let histArmed = false;
