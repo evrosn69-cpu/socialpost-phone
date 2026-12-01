@@ -1678,8 +1678,10 @@ function goBack() {
 }
 let histArmed = false;
 function armBack() { if (!atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
-let lastBack = 0;   // the edge swipe goes back here; if the phone ALSO goes back (iPhone), that second back is ignored
-window.addEventListener('popstate', () => { histArmed = false; if (Date.now() - lastBack < 900) { armBack(); return; } if (goBack()) armBack(); });
+/* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
+   the app's own back: whichever comes second within 0.9 s is the same swipe and is ignored. */
+let lastBack = 0, lastPop = 0;
+window.addEventListener('popstate', () => { histArmed = false; if (Date.now() - lastBack < 900) { armBack(); return; } lastPop = Date.now(); if (goBack()) armBack(); });
 function swipeTab(dir) {
   const i = TAB_ORDER.indexOf(P.tab), n = TAB_ORDER[i + dir];
   if (!n) return false;
@@ -1713,7 +1715,7 @@ const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step ===
     const tc = ev.changedTouches[0], dx = tc.clientX - s.x, dy = tc.clientY - s.y, fast = Date.now() - s.t < 700;
     const m = $('#main'); m.style.transition = ''; m.style.transform = ''; m.style.opacity = '';
     const horiz = Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && fast;
-    if (s.edge && horiz && dx > 0) { lastBack = Date.now(); goBack(); armBack(); }
+    if (s.edge && horiz && dx > 0) { if (Date.now() - lastPop > 900) { lastBack = Date.now(); goBack(); armBack(); } }
     else if (s.tab && horiz) swipeTab(dx < 0 ? 1 : -1);
     else if (s.cal && horiz) { P.qOff = (P.qOff || 0) + (dx < 0 ? 1 : -1); render(); }
     s = null;
