@@ -1628,7 +1628,7 @@ function renderSettings() {
     <div class="setcap">${esc(t('setConn'))}</div>
     <div class="card setlist">${row('gh', 'github', t('setGh'), '', !!(c.owner && c.token))}${row('gem', 'sparkles', t('setGem'), '', !!c.geminiKey)}${ready() ? row('chk', 'plug', t('setChk')) : ''}</div>
     <div class="hint" style="text-align:center">${esc(t('install'))}</div>
-    <div class="hint" style="text-align:center">SocialPost phone · 1.0.0</div></div>`;
+    <div class="hint buildno" style="text-align:center">SocialPost phone 1.0.0 · build ${BUILD.n} · ${esc(new Date(BUILD.at).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }))}</div></div>`;
   main.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
     if (b.dataset.set === 'sched') { openSchedule(); return; }
     P.setPage = b.dataset.set; if (P.setPage === 'chk') P.checkOut = ''; render(); main.scrollTop = 0;
@@ -1677,7 +1677,12 @@ function goBack() {
   return false;
 }
 let histArmed = false;
-function armBack() { if (!atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
+/* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
+   swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
+   own swipe in from the left edge does the back there, one clean step. */
+const BUILD = { n: 10, at: '2026-12-01T09:00' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
    the app's own back: whichever comes second within 0.9 s is the same swipe and is ignored. */
 let lastBack = 0, lastPop = 0;
@@ -1699,7 +1704,7 @@ const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step ===
   document.addEventListener('touchstart', ev => {
     if (ev.touches.length !== 1) { s = null; return; }
     const tc = ev.touches[0];
-    const edge = tc.clientX < 22 && !(P.edit !== null && ev.target.closest && ev.target.closest('canvas'));
+    const edge = tc.clientX < 28 && !(P.edit !== null && ev.target.closest && ev.target.closest('canvas'));
     s = { x: tc.clientX, y: tc.clientY, t: Date.now(), edge, tab: !edge && swipeScreen() && !noSwipe(ev.target) && !viewerOpen() && !sheetOpen(),
       cal: !edge && P.tab === 'queue' && !!(ev.target.closest && ev.target.closest('.cal')) && !viewerOpen() && !sheetOpen() };
   }, { passive: true });
