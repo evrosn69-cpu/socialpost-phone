@@ -15,7 +15,7 @@ const W = {
     tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
     cloudOn: 'Cloud ενεργό', cloudOff: 'Χωρίς σύνδεση', needSetup: 'Βάλε πρώτα τα στοιχεία σου στις Ρυθμίσεις (GitHub και Gemini).', goSettings: 'Ρυθμίσεις',
     upcoming: 'Επόμενες αναρτήσεις', lastPosted: 'Τελευταίο που ανέβηκε', emptySlot: 'κενή θέση', noQueue: 'Η ουρά είναι άδεια.',
-    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', doneOk: 'Έτοιμο ✓', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
+    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', doneOk: 'Έτοιμο ✓', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ημερολόγιο', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
@@ -64,7 +64,7 @@ const W = {
     tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
     cloudOn: 'Cloud on', cloudOff: 'Not connected', needSetup: 'First put your details in Settings (GitHub and Gemini).', goSettings: 'Settings',
     upcoming: 'Next posts', lastPosted: 'Last posted', emptySlot: 'empty slot', noQueue: 'The queue is empty.',
-    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', doneOk: 'Done ✓', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
+    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', doneOk: 'Done ✓', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Calendar', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
@@ -1131,7 +1131,8 @@ function renderPhotos() {
   const pickers = `<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fLib" accept="image/*" multiple hidden>`;
   if (!d || !d.photos.length) {
     setTop(`<span class="ttl">${esc(t('newPost'))}</span>`);
-    $('#main').innerHTML = `${pickers}<div class="pick"><div class="hint">${esc(t('pickHint'))}</div>${P.prog ? progHtml() : ''}</div>`;
+    $('#main').innerHTML = `${pickers}<div class="pick">${P.prog ? progHtml() : pickInfo()}</div>`;
+    document.querySelectorAll('.pk-rec [data-post]').forEach(b => b.onclick = () => openPost((P.queue.posts || []).find(p => p.id === b.dataset.post)));
     if (!P.prog) setAct(`<button class="big" id="bLib">${esc(t('fromLibrary'))}</button><button class="big primary" id="bCam">${esc(t('takePhoto'))}</button>`, 'col');
     bindPickers(); return;
   }
@@ -1180,6 +1181,30 @@ function renderPhotos() {
     <button class="big danger" id="yesD">${esc(t('yesDiscard'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
     $('#yesD').onclick = async () => { closeSheet(); await discardDraft(); render(); };
   });
+}
+/* New post, before any photo: the 3 steps, where it will go (the week of the next free slot) and the last ones that went up */
+function pickInfo() {
+  const posts = P.queue.posts || [];
+  const steps = `<div class="card pk-steps">${[['pkS1', 'pkS1h'], ['pkS2', 'pkS2h'], ['pkS3', 'pkS3h']].map(([a, b], i) => `${i ? '<span class="ln"></span>' : ''}<div class="s ${i ? '' : 'on'}"><i>${i + 1}</i><b>${esc(t(a))}</b><small>${esc(t(b))}</small></div>`).join('')}</div>`;
+  let when = '';
+  if (ready()) {
+    const iso = nextSlotIso(), nx = iso ? new Date(iso) : null;
+    if (nx) {
+      const st = new Date(nx.getFullYear(), nx.getMonth(), nx.getDate()); st.setDate(st.getDate() - ((st.getDay() + 6) % 7));
+      const taken = new Set(posts.map(p => new Date(p.time).getTime()));
+      const free = S.slotTimes(slots(), new Date(), 3).filter(x => !taken.has(x.getTime()));
+      const days = [...Array(7)].map((_, i) => {
+        const d = new Date(st.getFullYear(), st.getMonth(), st.getDate() + i);
+        const ps = posts.filter(p => p.time && sameDay(postDay(p), d));
+        const isNext = sameDay(d, nx), fr = free.some(x => sameDay(x, d));
+        return `<div class="pd ${isNext ? 'nx' : ''}"><span>${esc(t('dShort')[d.getDay()])}</span><b>${d.getDate()}</b><span class="dots">${ps.slice(0, 2).map(p => `<i class="dot ${isDone(p) ? 'ok' : isFailed(p) ? 'bad' : 'wait'}"></i>`).join('')}${isNext ? '<i class="dot me"></i>' : !ps.length && fr ? '<i class="dot free"></i>' : ''}</span></div>`;
+      }).join('');
+      when = `<div class="card pk-when"><span class="lbl2">${esc(t('pkWillGo'))}</span><b class="pk-t">${esc(fmtTime(iso))}</b><div class="pk-wk">${days}</div></div>`;
+    }
+  }
+  const rec = posts.filter(isDone).sort((a, b) => new Date(postedAt(b)) - new Date(postedAt(a))).slice(0, 6);
+  const recHtml = rec.length ? `<div class="lbl2">${esc(t('recentUp'))}</div><div class="pk-rec">${rec.map(p => `<button data-post="${esc(p.id)}" ${coverSm(p)}><small>${esc(p.title || pname(p))}</small></button>`).join('')}</div>` : '';
+  return `${steps}${when}${recHtml}`;
 }
 function bindPickers() {
   const pick = id => { const f = $(id); f.value = ''; f.click(); };
@@ -1751,7 +1776,7 @@ let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 12, at: '2026-12-03T08:00' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 13, at: '2026-12-03T08:15' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after

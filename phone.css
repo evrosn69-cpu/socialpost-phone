@@ -329,3 +329,28 @@ details.alts textarea { min-height: 54px; margin-top: 6px; font-size: 14px; }
 
 #act.col { flex-direction: column; }
 #act.col .big { flex: none; width: 100%; }
+
+/* New post, before any photo: steps, where it will go, the last ones that went up */
+.pick { gap: 12px; }
+.pk-steps { display: flex; align-items: flex-start; gap: 4px; padding: 12px 10px; }
+.pk-steps .s { flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pk-steps .s i { width: 30px; height: 30px; border-radius: 50%; background: var(--acc-bg); color: var(--acc); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; margin-bottom: 2px; }
+.pk-steps .s.on i { background: var(--acc); color: #fff; }
+.pk-steps .s b { font-size: 13.5px; }
+.pk-steps .s small { font-size: 11.5px; color: var(--muted); line-height: 1.25; }
+.pk-steps .ln { flex: none; width: 14px; height: 2px; background: var(--line2); margin-top: 15px; }
+.pk-when { border-color: var(--acc); background: var(--acc-bg); padding: 12px; }
+.pk-when .lbl2 { color: var(--acc); }
+.pk-when .pk-t { display: block; font-size: 18px; margin: 2px 0 10px; }
+.pk-wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.pk-wk .pd { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 11px; color: var(--muted); }
+.pk-wk .pd b { font-size: 15px; color: var(--text); }
+.pk-wk .dots { display: flex; gap: 3px; min-height: 10px; align-items: center; }
+.pk-wk .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.pk-wk .dot.ok { background: var(--ok); } .pk-wk .dot.bad { background: var(--bad); }
+.pk-wk .dot.free { background: none; box-shadow: inset 0 0 0 1.5px var(--line2); }
+.pk-wk .dot.me { background: var(--acc); outline: 2px solid var(--acc); outline-offset: 2px; }
+.lbl2 { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.pk-rec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pk-rec button { aspect-ratio: 4/5; border-radius: 10px; border: 0; padding: 0; position: relative; background: var(--line) center/cover no-repeat; overflow: hidden; }
+.pk-rec button small { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 5px; color: #fff; font-size: 11px; font-weight: 600; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.55)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
