@@ -15,7 +15,7 @@ const W = {
     tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
     cloudOn: 'Cloud ενεργό', cloudOff: 'Χωρίς σύνδεση', needSetup: 'Βάλε πρώτα τα στοιχεία σου στις Ρυθμίσεις (GitHub και Gemini).', goSettings: 'Ρυθμίσεις',
     upcoming: 'Επόμενες αναρτήσεις', lastPosted: 'Τελευταίο που ανέβηκε', emptySlot: 'κενή θέση', noQueue: 'Η ουρά είναι άδεια.',
-    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', continueShort: 'Συνέχισε',
+    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', doneOk: 'Έτοιμο ✓', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ημερολόγιο', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
@@ -64,7 +64,7 @@ const W = {
     tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
     cloudOn: 'Cloud on', cloudOff: 'Not connected', needSetup: 'First put your details in Settings (GitHub and Gemini).', goSettings: 'Settings',
     upcoming: 'Next posts', lastPosted: 'Last posted', emptySlot: 'empty slot', noQueue: 'The queue is empty.',
-    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', continueShort: 'Continue',
+    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', doneOk: 'Done ✓', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Calendar', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
@@ -587,6 +587,7 @@ function render() {
   if (P.tab !== 'settings') stopMusic();
   renderTabs();
   const main = $('#main'); main.classList.remove('full');
+  setAct('');
   if (P.tab === 'posted') { P.tab = 'queue'; P.qView = 'posted'; }   // "Posted" is now a view of the calendar
   if (P.tab === 'queue') renderQueue();
   else if (P.tab === 'new') { if (P.edit !== null && P.d?.photos[P.edit]) renderEdit(); else if (P.d?.step === 'text') renderText(); else renderPhotos(); }
@@ -605,6 +606,9 @@ function renderTabs() {
   });
 }
 function setTop(html) { $('#top').innerHTML = html; }
+/* the bar for the thumb: Back and the big Next / Done sit at the bottom, just over the tabs (the top keeps only the title) */
+function setAct(html) { const a = $('#act'); a.innerHTML = html || ''; a.hidden = !html; }
+const stepsTop = (title, n, of) => `<span class="ttl">${esc(title)}</span><span class="sp"></span>${of ? `<span class="stepn">${esc(t('stepN', n, of))}<span class="stepb">${[...Array(of)].map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span></span>` : ''}`;
 const cover = (p, i) => p.images?.[i || 0] ? `style="background-image:url('${esc(p.images[i || 0])}')"` : '';
 const gcl = p => p.client ? `<span class="gc">${esc(p.client)}</span>` : '';
 const pname = p => p.title || (owner(p) === 'phone' ? t('fromPhone') : t('fromPc'));
@@ -1102,7 +1106,8 @@ function renderPhotos() {
   }
   P.cur = clamp(P.cur, 0, d.photos.length - 1);
   const ph = d.photos[P.cur];
-  setTop(`<button class="link" id="bBack">${esc(t('back'))}</button><span class="sp"></span><span class="ttl mid">${esc(t('newPost'))}</span><span class="sp"></span><button class="link" id="bNext">${esc(t('next'))}</button>`);
+  setTop(stepsTop(t('newPost'), 1, 2));
+  setAct(`<button class="big" id="bBack">${esc(t('back'))}</button><button class="big primary" id="bNext">${esc(t('nextText'))}</button>`);
   const dups = d.photos.map((p, i) => p.dupe ? { i, ...p.dupe } : null).filter(Boolean);
   $('#main').innerHTML = `${pickers}
     <div class="photo" id="bigPhoto"><canvas id="cvBig"></canvas><span class="n">${P.cur + 1} / ${d.photos.length}</span><span class="tip">${esc(t('tapEdit'))}</span><button class="vw-open" id="bZoom" aria-label="zoom">⤢</button></div>
@@ -1158,7 +1163,8 @@ function updProg() { const el = $('#prog'); if (el) el.outerHTML = progHtml(); e
 function renderEdit() {
   const d = P.d, ph = d.photos[P.edit], main = $('#main');
   main.classList.add('full');
-  setTop(`<button class="link" id="eBack">${esc(t('backShort'))}</button><span class="sp"></span><span class="ttl mid">${esc(t('photoN', P.edit + 1, d.photos.length))}</span><span class="sp"></span><button class="link" id="eDone">${esc(t('done'))}</button>`);
+  setTop(`<span class="ttl">${esc(t('photoN', P.edit + 1, d.photos.length))}</span>`);
+  setAct(`<button class="big" id="eBack">${esc(t('backPhotosShort'))}</button><button class="big primary" id="eDone">${esc(t('doneOk'))}</button>`);
   const st = P.shared?.style;
   const styleChip = st ? (ph.adj.style ? t('style', st.name) : t('styleOff')) : t('autoOnly');
   const sl = (k, min, max, step, val, show) => `<div class="sl"><span>${esc(t(k))}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="v" id="v_${k}">${show}</span></div>`;
@@ -1168,7 +1174,9 @@ function renderEdit() {
   const crop = `<div class="seg">${Object.keys(I.ASPECTS).map(a => `<button class="${d.aspect === a ? 'on' : ''}" data-aspect="${a}">${a}</button>`).join('')}</div>
     ${sl('straighten', -15, 15, 0.1, ph.crop.angle || 0, (ph.crop.angle || 0).toFixed(1) + '°')}${sl('zoom', 1, 4, 0.01, ph.crop.zoom || 1, (ph.crop.zoom || 1).toFixed(2) + '×')}
     <div class="btns"><button class="big" id="cCentre">${esc(t('centre'))}</button><button class="big" id="sameCrop">${esc(t('sameCrop'))}</button></div>`;
-  main.innerHTML = `<div class="edit"><div class="stage" id="stage"><canvas id="cvEd"></canvas><span class="tip">${esc(P.etab === 'crop' ? t('cropTip') : t('holdBefore'))}</span>${P.etab === 'crop' ? '' : '<button class="vw-open" id="eZoom" aria-label="zoom">⤢</button>'}</div>
+  const many = d.photos.length > 1;
+  main.innerHTML = `<div class="edit"><div class="stage" id="stage"><canvas id="cvEd"></canvas><span class="tip">${esc(P.etab === 'crop' ? t('cropTip') : many ? t('holdBeforeSwipe') : t('holdBefore'))}</span>${P.etab === 'crop' ? '' : '<button class="vw-open" id="eZoom" aria-label="zoom">⤢</button>'}
+      ${many ? `<span class="en">${P.edit + 1} / ${d.photos.length}</span><button class="ear l" id="ePrev" ${P.edit === 0 ? 'disabled' : ''} aria-label="‹">‹</button><button class="ear r" id="eNext" ${P.edit === d.photos.length - 1 ? 'disabled' : ''} aria-label="›">›</button>` : ''}</div>
     <div class="panel ${P.panelLow ? 'low' : ''}"><button class="grab" id="grab" aria-label="▾"></button>
       <div class="seg"><button class="${P.etab === 'colours' ? 'on' : ''}" data-etab="colours">${esc(t('colours'))}</button><button class="${P.etab === 'crop' ? 'on' : ''}" data-etab="crop">${esc(t('crop'))}</button></div>
       ${P.panelLow ? '' : P.etab === 'colours' ? `<div class="row"><button class="pill ${ph.adj.style || !st ? 'ok' : 'n'} big" id="stTog">${esc(styleChip)}</button><span class="sp"></span><button class="pill n big" id="eReset">${esc(t('reset'))}</button></div>${colours}` : crop}
@@ -1191,6 +1199,11 @@ function renderEdit() {
   const later = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; draw(true); }); };
   draw();
   $('#eBack').onclick = $('#eDone').onclick = () => { P.edit = null; saveDraft(); render(); };
+  // the next / previous photo without leaving the editing (the changes of this one are kept)
+  const goPhoto = i => { if (i < 0 || i >= d.photos.length || i === P.edit) return; saveDraft(); P.edit = i; P.cur = i; render(); };
+  if ($('#ePrev')) $('#ePrev').onclick = () => goPhoto(P.edit - 1);
+  if ($('#eNext')) $('#eNext').onclick = () => goPhoto(P.edit + 1);
+  let sw0 = null;
   if ($('#eZoom')) {
     $('#eZoom').onclick = () => zoomPhoto(ph);
     cv.addEventListener('touchstart', ev => { if (P.etab !== 'crop' && ev.touches.length >= 2) { ev.preventDefault(); zoomPhoto(ph); } }, { passive: false });
@@ -1231,12 +1244,13 @@ function renderEdit() {
   cv.onpointerdown = ev => {
     cv.setPointerCapture(ev.pointerId);
     pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-    if (P.etab === 'colours') { holdT = setTimeout(() => { before = true; draw(true); }, 160); return; }
+    if (P.etab === 'colours') { sw0 = pts.size === 1 && ev.clientX > 28 ? { x: ev.clientX, y: ev.clientY, t: Date.now() } : null; holdT = setTimeout(() => { if (sw0 && sw0.moved) return; before = true; draw(true); }, 160); return; }
     start();
   };
   cv.onpointermove = ev => {
     if (!pts.has(ev.pointerId)) return;
     pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (P.etab === 'colours' && sw0 && Math.abs(ev.clientX - sw0.x) > 14 && !before) { sw0.moved = true; clearTimeout(holdT); }
     if (P.etab !== 'crop' || !g0) return;
     const r0 = I.cropRect(ph.w, ph.h, ph.crop);
     const perPx = r0.w / (cv.clientWidth / (1 + 2 * margin));   // photo pixels per screen pixel
@@ -1254,6 +1268,10 @@ function renderEdit() {
   };
   const end = ev => {
     pts.delete(ev.pointerId); clearTimeout(holdT);
+    if (P.etab === 'colours' && sw0 && !before) {   // swipe ← → on the photo = the next / previous one
+      const dx = ev.clientX - sw0.x, dy = ev.clientY - sw0.y; const s0 = sw0; sw0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - s0.t < 800) { goPhoto(P.edit + (dx < 0 ? 1 : -1)); return; }
+    }
     if (before) { before = false; draw(); }
     if (P.etab === 'crop') {
       if (pts.size) start(); else { g0 = null; P.gesture = null; draw(); saveDraft(); const a = $('[data-k=straighten]'), z = $('[data-k=zoom]');
@@ -1283,7 +1301,7 @@ function overlay(cv, m, fine) {
 /* ---------- new post: text and queue ---------- */
 function renderText() {
   const d = P.d;
-  setTop(`<button class="link" id="tBack">${esc(t('backPhotos'))}</button><span class="sp"></span><span class="ttl mid">${esc(t('text'))}</span><span class="sp"></span><span style="width:60px"></span>`);
+  setTop(stepsTop(t('text'), 2, 2));
   const found = TX.glossaryMatches(d.note, P.shared?.glossary || []);
   const glossHtml = () => { const f = TX.glossaryMatches($('#note') ? $('#note').value : d.note, P.shared?.glossary || []); return f.length ? `<span>${esc(t('gloss'))}</span>${f.map(x => `<span class="t">${esc(x.mine)} → ${esc([x.en, d.bilingual ? x.el : ''].filter(Boolean).join(' · '))}</span>`).join('')}` : ''; };
   const nextIso = nextSlotIso();
@@ -1306,8 +1324,9 @@ function renderText() {
     <div class="row"><button class="pill big priv ${d.private ? 'on' : 'n'}" id="pPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>
     <div class="seg"><button class="${d.manual ? '' : 'on'}" data-when="auto">${esc(t('nextSlot'))}</button><button class="${d.manual ? 'on' : ''}" data-when="manual">${esc(t('myTime'))}</button></div>
     ${d.manual ? `<input type="datetime-local" id="mt" value="${esc(localInput(d.time || nextIso))}">` : `<div class="field row"><span class="hint" style="font-size:15px">${esc(t('when'))}</span><span class="sp"></span><b>${esc(fmtTime(nextIso))}</b></div>`}
-    ${P.busy.q ? progHtml() : `<button class="big primary" id="bQ">${esc(t('toQueue'))}</button>`}
+    ${P.busy.q ? progHtml() : ''}
     <div style="height:10px"></div>`;
+  setAct(`<button class="big" id="tBack">${esc(t('backShort'))}</button>${P.busy.q ? '' : `<button class="big primary" id="bQ">${esc(t('toQueue'))}</button>`}`);
   const bind = (id, k) => { const el = $(id); if (el) el.oninput = () => { d[k] = el.value; saveDraft(); }; };
   bind('#cap', 'caption'); bind('#capEl', 'captionEl'); bind('#tags', 'hashtags');
   $('#note').oninput = () => { d.note = $('#note').value; $('#gl').innerHTML = glossHtml(); saveDraft(); };
@@ -1555,7 +1574,7 @@ function paintPlay() { document.querySelectorAll('[data-mplay]').forEach(b => { 
 function renderSettings() {
   const pg = P.setPage || '', c = P.cfg;
   const head = k => { setTop(`<button class="link" id="setBk">‹ ${esc(t('setBack'))}</button><span class="sp"></span>`); return `<div class="ttl setttl">${esc(t(k))}</div>`; };
-  const bindBk = () => { if ($('#setBk')) $('#setBk').onclick = () => { P.setPage = ''; render(); }; };
+  const bindBk = () => { if ($('#setBk')) $('#setBk').onclick = () => { P.setPage = ''; render(); }; queueMicrotask(() => { if ($('#setBk2')) $('#setBk2').onclick = () => { P.setPage = ''; render(); }; }); };
   const main = $('#main');
   const store = () => {
     if ($('#sOwner')) { c.owner = $('#sOwner').value.trim(); c.queueRepo = $('#sQ').value.trim() || 'socialpost-queue'; c.imagesRepo = $('#sI').value.trim() || 'socialpost-images'; }
@@ -1580,8 +1599,8 @@ function renderSettings() {
       <label class="lbl">${esc(t('qRepo'))}</label><input type="text" id="sQ" value="${esc(c.queueRepo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
       <label class="lbl">${esc(t('iRepo'))}</label><input type="text" id="sI" value="${esc(c.imagesRepo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
       <div class="hint">${esc(t('keysHere'))}</div>
-      <button class="big primary" id="sSave">${esc(t('saveBtn'))}</button>
       <button class="big danger" id="sForget">${esc(t('forget'))}</button></div>`; bindBk();
+    setAct(`<button class="big" id="setBk2">${esc(t('backShort'))}</button><button class="big primary" id="sSave">${esc(t('saveBtn'))}</button>`);
     $('#sSave').onclick = () => { store(); toast(t('savedOk')); P.setPage = ''; render(); loadCloud(true); };
     $('#sForget').onclick = () => { c.token = ''; c.geminiKey = ''; saveCfg(); P.setPage = ''; render(); };
     return;
@@ -1589,14 +1608,15 @@ function renderSettings() {
   if (pg === 'gem') {
     main.innerHTML = `<div class="set">${head('setGem')}
       <label class="lbl">${esc(t('gemKey'))}</label><input type="password" id="sGem" placeholder="${c.geminiKey ? esc(t('saved')) : 'AIza…'}" autocomplete="off">
-      <div class="hint">${esc(t('keysHere'))}</div>
-      <button class="big primary" id="sSave">${esc(t('saveBtn'))}</button></div>`; bindBk();
+      <div class="hint">${esc(t('keysHere'))}</div></div>`; bindBk();
+    setAct(`<button class="big" id="setBk2">${esc(t('backShort'))}</button><button class="big primary" id="sSave">${esc(t('saveBtn'))}</button>`);
     $('#sSave').onclick = () => { store(); toast(t('savedOk')); P.setPage = ''; render(); };
     return;
   }
   if (pg === 'chk') {
     main.innerHTML = `<div class="set">${head('setChk')}<div id="sOut" class="field" ${P.checkOut ? '' : 'hidden'}>${P.checkOut || ''}</div>
-      <button class="big primary" id="sCheck">${esc(t('checkAgain'))}</button></div>`; bindBk();
+      </div>`; bindBk();
+    setAct(`<button class="big" id="setBk2">${esc(t('backShort'))}</button><button class="big primary" id="sCheck">${esc(t('checkAgain'))}</button>`);
     $('#sCheck').onclick = async () => {
       const out = $('#sOut'); out.hidden = false; out.innerHTML = '…'; P.checkOut = '';
       const line = (k, ok, msg) => `<div>${ok ? '<span class="status-ok">✓</span>' : '<span class="hint bad">✗</span>'} ${esc(t(k))}${msg ? ' – ' + esc(msg) : ''}</div>`;
@@ -1680,7 +1700,7 @@ let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 10, at: '2026-12-01T09:00' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 11, at: '2026-12-03T07:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
