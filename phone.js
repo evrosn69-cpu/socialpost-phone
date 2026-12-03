@@ -580,7 +580,7 @@ function iconize(root) {
     n.parentNode.replaceChild(frag, n);
   }
 }
-new MutationObserver(() => ['#top', '#main', '#tabs', '#sheet', '#toast'].forEach(s => iconize(document.querySelector(s)))).observe(document.body, { childList: true, subtree: true, characterData: true });
+new MutationObserver(() => { ['#top', '#main', '#act', '#tabs', '#sheet', '#toast'].forEach(s => iconize(document.querySelector(s))); if (document.querySelector('[data-tsrc]')) loadThumbs(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
 /* ================= screens ================= */
 function render() {
@@ -593,6 +593,7 @@ function render() {
   else if (P.tab === 'new') { if (P.edit !== null && P.d?.photos[P.edit]) renderEdit(); else if (P.d?.step === 'text') renderText(); else renderPhotos(); }
   else renderSettings();
   armBack();
+  placeToast();
 }
 function renderTabs() {
   const hide = P.tab === 'new' && P.edit !== null;
@@ -607,9 +608,34 @@ function renderTabs() {
 }
 function setTop(html) { $('#top').innerHTML = html; }
 /* the bar for the thumb: Back and the big Next / Done sit at the bottom, just over the tabs (the top keeps only the title) */
-function setAct(html) { const a = $('#act'); a.innerHTML = html || ''; a.hidden = !html; }
+function setAct(html, cls) { const a = $('#act'); a.innerHTML = html || ''; a.hidden = !html; a.className = cls || ''; }
 const stepsTop = (title, n, of) => `<span class="ttl">${esc(title)}</span><span class="sp"></span>${of ? `<span class="stepn">${esc(t('stepN', n, of))}<span class="stepb">${[...Array(of)].map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span></span>` : ''}`;
 const cover = (p, i) => p.images?.[i || 0] ? `style="background-image:url('${esc(p.images[i || 0])}')"` : '';
+/* Small photos (lists, the calendar): a small copy made once and kept (the iPhone drew the full-size photos only in part
+   when many were on the screen). Until it is ready the element waits with data-tsrc. */
+const THUMBS = new Map();
+try { Object.entries(JSON.parse(localStorage.getItem('sp.thumbs') || '{}')).forEach(([k, v]) => THUMBS.set(k, v)); } catch { /* none */ }
+const coverSm = (p, i) => { const u = p.images?.[i || 0]; if (!u) return ''; const th = THUMBS.get(u); return th ? `style="background-image:url('${th}')"` : `data-tsrc="${esc(u)}"`; };
+let thumbSave = 0;
+function loadThumbs(root) {
+  (root || document).querySelectorAll('[data-tsrc]').forEach(el => {
+    const u = el.getAttribute('data-tsrc'); el.removeAttribute('data-tsrc');
+    if (THUMBS.has(u)) { el.style.backgroundImage = `url('${THUMBS.get(u)}')`; return; }
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      try {
+        const k = Math.min(1, 360 / Math.max(im.naturalWidth, im.naturalHeight)), c = canvasOf(Math.round(im.naturalWidth * k), Math.round(im.naturalHeight * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        const du = c.toDataURL('image/jpeg', 0.75); THUMBS.set(u, du);
+        document.querySelectorAll('[data-twait]').forEach(x => { if (x.getAttribute('data-twait') === u) { x.style.backgroundImage = `url('${du}')`; x.removeAttribute('data-twait'); } });
+        el.style.backgroundImage = `url('${du}')`;
+        clearTimeout(thumbSave); thumbSave = setTimeout(() => { try { const keep = [...THUMBS.entries()].slice(-60); localStorage.setItem('sp.thumbs', JSON.stringify(Object.fromEntries(keep))); } catch { /* full: kept for this time only */ } }, 800);
+      } catch { el.style.backgroundImage = `url('${u}')`; }
+    };
+    im.onerror = () => { el.style.backgroundImage = `url('${u}')`; };
+    im.src = u;
+  });
+}
 const gcl = p => p.client ? `<span class="gc">${esc(p.client)}</span>` : '';
 const pname = p => p.title || (owner(p) === 'phone' ? t('fromPhone') : t('fromPc'));
 
@@ -690,7 +716,7 @@ function renderQueue() {
     const dn = isDone(p) && CM.isDown(P.results, p, ms[p.id]);
     const r = P.results[p.id] || {};
     const plat = isDone(p) ? ['ig', 'fb'].filter(k => p.platforms?.[k]).map(k => `${k === 'ig' ? 'IG' : 'FB'} ${r[k + 'Id'] ? '✓' : r[k + 'Error'] ? '✗' : ''}`).join(' ') : '';
-    return `<button class="card qi ${small ? 'rec' : ''} ${dn ? 'down' : ''} ${P.flash === p.id ? 'newpost' : ''}" data-post="${esc(p.id)}"><span class="cv" ${cover(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${small ? '' : gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}${P.flash === p.id ? ` <span class="newtag">${esc(t('newTag'))}</span>` : ''}</span>
+    return `<button class="card qi ${small ? 'rec' : ''} ${dn ? 'down' : ''} ${P.flash === p.id ? 'newpost' : ''}" data-post="${esc(p.id)}"><span class="cv" ${coverSm(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${small ? '' : gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}${P.flash === p.id ? ` <span class="newtag">${esc(t('newTag'))}</span>` : ''}</span>
       ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))}</span>` : `<span class="tm">${bad ? '' : CLOUD_OK}${esc(fmtTime(p.time))}</span>`}
       ${small ? '' : `<span class="ell">${esc(p.text || p.caption || '')}</span>`}
       ${bad ? `<span class="hint bad">${esc(t('notPosted'))}</span>` : isDone(p) || small ? '' : `<span class="src">${owner(p) === 'phone' ? '📱' : '💻'} ${esc(owner(p) === 'phone' ? t('fromPhone') : t('fromPc'))}</span>`}</span>${plat ? `<span class="plat ${/✗/.test(plat) ? 'bad' : ''}">${esc(plat)}</span>` : ''}</button>`;
@@ -1062,10 +1088,15 @@ function deletePhoto(i) {
   setTimeout(() => { if (!undone && !(P.d && P.d.photos.includes(p))) { DB.del('ph:' + p.id); DB.del('orig:' + p.id); } }, 8000);
 }
 /* Full screen with pinch zoom, in full quality with the colours (to see if something is wrong) */
+/* Full screen with pinch zoom. The picture is made at 1600 px (sharp enough at 3× on a phone, and quick:
+   the old 2400 px one could take seconds on the iPhone, so it looked as if the zoom did nothing). */
+let zoomBusy = 0;
 function zoomPhoto(ph) {
-  const w = Math.min(2400, ph.w || 2000), c = canvasOf(w, Math.round(w / I.aspectRatio(ph.crop.aspect)));
+  if (Date.now() - zoomBusy < 900 || viewerOpen()) return;
+  zoomBusy = Date.now();
+  const w = Math.min(1600, ph.w || 1600), c = canvasOf(w, Math.round(w / I.aspectRatio(ph.crop.aspect)));
   drawTo(c, ph, true, 0, false);
-  viewPhotos([c.toDataURL('image/jpeg', 0.9)], 0);
+  c.toBlob(b => { zoomBusy = Date.now(); viewPhotos([b ? URL.createObjectURL(b) : c.toDataURL('image/jpeg', 0.88)], 0); }, 'image/jpeg', 0.88);
 }
 /* Hold a thumbnail for a moment, then drag it to its new place */
 function dragStrip(strip, onMove) {
@@ -1100,8 +1131,8 @@ function renderPhotos() {
   const pickers = `<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fLib" accept="image/*" multiple hidden>`;
   if (!d || !d.photos.length) {
     setTop(`<span class="ttl">${esc(t('newPost'))}</span>`);
-    $('#main').innerHTML = `${pickers}<div class="pick"><div class="hint">${esc(t('pickHint'))}</div>
-      ${P.prog ? progHtml() : `<button class="big primary" id="bCam">${esc(t('takePhoto'))}</button><button class="big" id="bLib">${esc(t('fromLibrary'))}</button>`}</div>`;
+    $('#main').innerHTML = `${pickers}<div class="pick"><div class="hint">${esc(t('pickHint'))}</div>${P.prog ? progHtml() : ''}</div>`;
+    if (!P.prog) setAct(`<button class="big" id="bLib">${esc(t('fromLibrary'))}</button><button class="big primary" id="bCam">${esc(t('takePhoto'))}</button>`, 'col');
     bindPickers(); return;
   }
   P.cur = clamp(P.cur, 0, d.photos.length - 1);
@@ -1125,7 +1156,17 @@ function renderPhotos() {
   bindPickers();
   $('#bBack').onclick = () => { P.tab = 'queue'; render(); };
   $('#bNext').onclick = () => { d.step = 'text'; saveDraft(); render(); $('#main').scrollTop = 0; };
-  $('#bigPhoto').onclick = $('#bEdit').onclick = () => { P.edit = P.cur; P.etab = 'colours'; render(); };
+  $('#bigPhoto').onclick = $('#bEdit').onclick = () => { if (Date.now() - (P.swiped || 0) < 400) return; P.edit = P.cur; P.etab = 'colours'; render(); };
+  // swipe ← → on the big photo = the next / previous one (a tap still opens the editing)
+  { const bp = $('#bigPhoto'); let s0 = null;
+    bp.addEventListener('touchstart', ev => { s0 = ev.touches.length === 1 && ev.touches[0].clientX > 28 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
+    bp.addEventListener('touchend', ev => {
+      if (!s0) return; const tc = ev.changedTouches[0], dx = tc.clientX - s0.x, dy = tc.clientY - s0.y, st0 = s0; s0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st0.t < 800) {
+        const n = clamp(P.cur + (dx < 0 ? 1 : -1), 0, d.photos.length - 1); P.swiped = Date.now();
+        if (n !== P.cur) { P.cur = n; render(); }
+      }
+    }); }
   document.querySelectorAll('.th[data-i]').forEach(b => b.onclick = () => { if (Date.now() - (P.dragged || 0) < 400) return; P.cur = +b.dataset.i; render(); });
   document.querySelectorAll('[data-aspect]').forEach(b => b.onclick = () => {
     d.aspect = b.dataset.aspect; d.photos.forEach(p => { p.crop = I.clampCrop(p.w, p.h, { ...p.crop, aspect: d.aspect }); }); saveDraft(); render();
@@ -1242,9 +1283,12 @@ function renderEdit() {
     if (pts.size >= 2) Object.assign(g0, two());
   };
   cv.onpointerdown = ev => {
-    cv.setPointerCapture(ev.pointerId);
+    try { cv.setPointerCapture(ev.pointerId); } catch { /* not capturable: fine */ }
     pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-    if (P.etab === 'colours') { sw0 = pts.size === 1 && ev.clientX > 28 ? { x: ev.clientX, y: ev.clientY, t: Date.now() } : null; holdT = setTimeout(() => { if (sw0 && sw0.moved) return; before = true; draw(true); }, 160); return; }
+    if (P.etab === 'colours') {
+      if (pts.size >= 2) { clearTimeout(holdT); sw0 = null; if (before) { before = false; draw(); } zoomPhoto(ph); return; }   // two fingers = zoom, never a swipe
+      sw0 = ev.clientX > 28 ? { x: ev.clientX, y: ev.clientY, t: Date.now() } : null; holdT = setTimeout(() => { if (sw0 && sw0.moved) return; before = true; draw(true); }, 160); return;
+    }
     start();
   };
   cv.onpointermove = ev => {
@@ -1391,7 +1435,7 @@ function drawPosted(box) {
     const months = [];
     list.forEach(p => { const dt = new Date(postedAt(p)), key = dt.getFullYear() * 12 + dt.getMonth(); let m = months.find(x => x.key === key); if (!m) months.push(m = { key, name: dt.toLocaleDateString(locale(), { month: 'long', year: 'numeric' }), items: [] }); m.items.push(p); });
     $('#pgrid').innerHTML = !all.length ? `<div class="empty-msg">${esc(t('noPosted'))}</div>` : !list.length ? `<div class="empty-msg">${esc(t('noMatch'))}</div>`
-      : months.map(m => `<div class="mon">${esc(m.name)}</div><div class="pg" style="margin-top:8px">${m.items.map(p => { const dn = CM.isDown(P.results, p, ms[p.id]); return `<button class="pc ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><div class="im" ${cover(p)}>${p.kind === 'reel' ? '<span class="n">▶ Reel</span>' : (p.images || []).length > 1 ? `<span class="n">⧉ ${p.images.length}</span>` : ''}${p.private ? '<span class="lk">🔒</span>' : ''}</div>
+      : months.map(m => `<div class="mon">${esc(m.name)}</div><div class="pg" style="margin-top:8px">${m.items.map(p => { const dn = CM.isDown(P.results, p, ms[p.id]); return `<button class="pc ${dn ? 'down' : ''}" data-post="${esc(p.id)}"><div class="im" ${coverSm(p)}>${p.kind === 'reel' ? '<span class="n">▶ Reel</span>' : (p.images || []).length > 1 ? `<span class="n">⧉ ${p.images.length}</span>` : ''}${p.private ? '<span class="lk">🔒</span>' : ''}</div>
         <div class="in">${gcl(p)}<b>${esc(pname(p))}</b>${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : `<span class="when">${esc(fmtTime(postedAt(p)))} ✓${ms[p.id] && (ms[p.id].ig === 'pending' || ms[p.id].fb === 'pending') ? ' · ' + esc(t('downPending')) : ''}</span>`}</div></button>`; }).join('')}</div>`).join('');
     document.querySelectorAll('.pc[data-post]').forEach(b => b.onclick = () => openPost(all.find(p => p.id === b.dataset.post)));
   };
@@ -1666,8 +1710,15 @@ function openSheet(html, bind) {
 }
 function closeSheet() { const w = $('#sheet'); w.hidden = true; w.innerHTML = ''; }
 let toastTimer = null;
+/* a message sits above the thumb bar (or the tabs) — never on top of their buttons; again after every screen change */
+function placeToast() {
+  const el = $('#toast'); if (!el || el.hidden) return;
+  const low = [$('#act'), $('#tabs')].find(x => x && !x.hidden && x.getBoundingClientRect().height);
+  el.style.bottom = low ? `${Math.round(innerHeight - low.getBoundingClientRect().top + 10)}px` : '';
+}
 function toast(msg, o = {}) {
   const el = $('#toast'); el.hidden = false; el.className = 'toast' + (o.bad ? ' bad' : o.ok ? ' ok' : '');
+  placeToast();
   el.innerHTML = `<span style="flex:1">${esc(msg)}</span>${o.undo ? `<button id="tUndo">${esc(t('undo'))}</button>` : ''}`;
   if (o.undo) $('#tUndo').onclick = () => { el.hidden = true; o.undo(); };
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, o.ms || (o.undo ? 7000 : 3500));
@@ -1700,7 +1751,7 @@ let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 11, at: '2026-12-03T07:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 12, at: '2026-12-03T08:00' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
@@ -1717,7 +1768,7 @@ function swipeTab(dir) {
   return true;
 }
 /* Main screens only: not while editing a photo or writing the text, not on sliders, fields or strips that scroll sideways. */
-const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, .cal, .mr, [data-noswipe], .sheet-wrap, #viewer'));
+const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, .cal, .mr, #bigPhoto, .bigph, [data-noswipe], .sheet-wrap, #viewer'));
 const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step === 'text')) && !(P.tab === 'settings' && P.setPage);
 (function touchNav() {
   let s = null;

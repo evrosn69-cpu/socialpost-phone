@@ -13,7 +13,8 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 body { font-size: 15px; }
 [hidden] { display: none !important; }
 #app { display: flex; flex-direction: column; height: 100%; }
-#top { flex: none; display: flex; align-items: center; gap: 10px; padding: calc(10px + var(--safe-t)) 16px 10px; min-height: 56px; }
+/* the top bar sits a bit lower: the iPhone blurs whatever is right under its clock and camera island */
+#top { flex: none; display: flex; align-items: center; gap: 10px; padding: calc(24px + var(--safe-t)) 16px 12px; min-height: 56px; background: var(--bg); position: relative; z-index: 2; }
 #main { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 24px; display: flex; flex-direction: column; gap: 12px; }
 #main.full { padding: 0; overflow: hidden; }
 #tabs { flex: none; display: flex; background: var(--panel); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + var(--safe-b)); }
@@ -325,3 +326,6 @@ details.alts textarea { min-height: 54px; margin-top: 6px; font-size: 14px; }
 .stage .ear { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.85); color: var(--text); font-size: 24px; line-height: 1; font-family: inherit; z-index: 2; }
 .stage .ear.l { left: 8px; } .stage .ear.r { right: 8px; }
 .stage .ear:disabled { opacity: .3; }
+
+#act.col { flex-direction: column; }
+#act.col .big { flex: none; width: 100%; }
