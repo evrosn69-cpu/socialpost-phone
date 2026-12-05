@@ -12,10 +12,10 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* ================= words ================= */
 const W = {
   el: {
-    tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
+    tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', lWait: 'Περιμένουν', lPosted: 'Ανέβηκαν', calMonth: 'Όλος ο μήνας', calWeek: 'Μόνο η εβδομάδα', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
     cloudOn: 'Cloud ενεργό', cloudOff: 'Χωρίς σύνδεση', needSetup: 'Βάλε πρώτα τα στοιχεία σου στις Ρυθμίσεις (GitHub και Gemini).', goSettings: 'Ρυθμίσεις',
     upcoming: 'Επόμενες αναρτήσεις', lastPosted: 'Τελευταίο που ανέβηκε', emptySlot: 'κενή θέση', noQueue: 'Η ουρά είναι άδεια.',
-    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', doneOk: 'Έτοιμο ✓', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
+    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', rot90Tip: 'Γύρνα τη φωτογραφία 90°', rotated: 'Γύρισε 90°', tapBig: 'Πάτα = μεγάλη · κράτα = πριν · σύρε ← →', showSliders: '▴ Ρυθμίσεις', hideSliders: '▾ Κρύψε', doneOk: 'Έτοιμο ✓', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ημερολόγιο', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
@@ -61,10 +61,10 @@ const W = {
     install: 'Για να μπει στην αρχική οθόνη: Safari → Κοινοποίηση → «Προσθήκη στην οθόνη Αφετηρίας».'
   },
   en: {
-    tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
+    tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', lWait: 'Waiting', lPosted: 'Posted', calMonth: 'Whole month', calWeek: 'Just the week', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
     cloudOn: 'Cloud on', cloudOff: 'Not connected', needSetup: 'First put your details in Settings (GitHub and Gemini).', goSettings: 'Settings',
     upcoming: 'Next posts', lastPosted: 'Last posted', emptySlot: 'empty slot', noQueue: 'The queue is empty.',
-    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', doneOk: 'Done ✓', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
+    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', rot90Tip: 'Turn the photo 90°', rotated: 'Turned 90°', tapBig: 'Tap = big · hold = before · swipe ← →', showSliders: '▴ Settings', hideSliders: '▾ Hide', doneOk: 'Done ✓', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Calendar', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
@@ -239,7 +239,7 @@ function saveDraft() {
   draftTimer = setTimeout(() => {
     if (!P.d) { DB.del('draft'); return; }
     const meta = {}; META_KEYS.forEach(k => { meta[k] = P.d[k]; });
-    meta.photos = P.d.photos.map(p => ({ id: p.id, name: p.name, w: p.w, h: p.h, adj: p.adj, crop: p.crop, hashes: p.hashes }));
+    meta.photos = P.d.photos.map(p => ({ id: p.id, name: p.name, w: p.w, h: p.h, adj: p.adj, crop: p.crop, hashes: p.hashes, rot: p.rot || 0 }));
     DB.put('draft', meta);
   }, 400);
 }
@@ -386,7 +386,13 @@ async function renderOut(ph, aspect, maxW, platW) {
 async function sourceOf(ph) {
   const blob = await DB.get('orig:' + ph.id).catch(() => null);
   if (blob) {
-    try { const im = await loadImg(blob); if (im.naturalWidth >= ph.img.width) return { img: im, w: im.naturalWidth, h: im.naturalHeight }; } catch { /* use the working copy */ }
+    try {
+      const im = await loadImg(blob);
+      if (im.naturalWidth >= ph.img.width || (ph.rot && Math.max(im.naturalWidth, im.naturalHeight) >= Math.max(ph.w, ph.h))) {
+        if (!ph.rot) return { img: im, w: im.naturalWidth, h: im.naturalHeight };
+        const c = rotCanvas(im, im.naturalWidth, im.naturalHeight, ph.rot); return { img: c, w: c.width, h: c.height };
+      }
+    } catch { /* use the working copy */ }
   }
   return { img: ph.img, w: ph.w, h: ph.h };
 }
@@ -587,13 +593,31 @@ function render() {
   if (P.tab !== 'settings') stopMusic();
   renderTabs();
   const main = $('#main'); main.classList.remove('full');
+  if (!(P.tab === 'new' && P.edit !== null)) P.efull = false;
+  $('#app').classList.toggle('efull', false);
   setAct('');
-  if (P.tab === 'posted') { P.tab = 'queue'; P.qView = 'posted'; }   // "Posted" is now a view of the calendar
+  if (P.tab === 'posted') { P.tab = 'queue'; P.qList = 'posted'; }   // "Posted" is now the second list under the calendar
+  if (P.qView === 'posted') { P.qView = calSize(); P.qList = 'posted'; }
   if (P.tab === 'queue') renderQueue();
   else if (P.tab === 'new') { if (P.edit !== null && P.d?.photos[P.edit]) renderEdit(); else if (P.d?.step === 'text') renderText(); else renderPhotos(); }
   else renderSettings();
+  hoistBack();
   armBack();
   placeToast();
+}
+/* Back sits at the top left, blue (as on the iPhone); the bottom bar keeps only the big Next / Done for the thumb. */
+function hoistBack() {
+  const act = $('#act'), top = $('#top');
+  const dup = act.querySelector('#setBk2'); if (dup) dup.remove();   // Settings pages already have ‹ Ρυθμίσεις at the top
+  const b = act.querySelector('#bBack, #eBack, #tBack');
+  if (b) {
+    b.className = 'link tback';
+    const tx = b.textContent.replace(/^[‹←\s]+/, '');
+    b.innerHTML = `<span class="chev">‹</span>${esc(tx)}`;
+    top.querySelector('.tback')?.remove();
+    top.prepend(b);
+  }
+  if (!act.querySelector('button')) { act.hidden = true; act.innerHTML = ''; }
 }
 function renderTabs() {
   const hide = P.tab === 'new' && P.edit !== null;
@@ -601,7 +625,7 @@ function renderTabs() {
   $('#tabs').innerHTML = [['queue', 'calendar'], ['new', 'plus'], ['settings', 'settings']]
     .map(([k, i]) => `<button class="${P.tab === k ? 'on' : ''} ${k === 'new' ? 'mid' : ''}" data-tab="${k}"><i>${ico(i)}</i>${esc(k === 'new' && P.d ? t('continueShort') : t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-    if (b.dataset.tab === 'queue') { P.qView = 'week'; P.qOff = 0; P.qDay = null; }   // the Calendar tab always opens on this week
+    if (b.dataset.tab === 'queue') { P.qView = calSize(); P.qOff = 0; P.qDay = null; P.qList = 'wait'; }   // the Calendar tab always opens on now, with what is waiting
     if (b.dataset.tab === 'settings') P.setPage = '';
     P.tab = b.dataset.tab; P.edit = null; P.checkOut = ''; render(); $('#main').scrollTop = 0;
   });
@@ -667,7 +691,7 @@ const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const postDay = p => new Date(isDone(p) ? postedAt(p) : p.time);
 function calRange(now) {
   const off = P.qOff || 0;
-  if ((P.qView || 'week') === 'month') {
+  if ((P.qView || calSize()) === 'month') {
     const first = new Date(now.getFullYear(), now.getMonth() + off, 1);
     const start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
     const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
@@ -679,19 +703,24 @@ function calRange(now) {
   const f = d => d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
   return { start, n: 7, month: null, label: `${f(start)} – ${f(end)}` };
 }
+/* the calendar opens as the whole month or just the week: as it was left (▾ / ▴ under it) */
+const calSize = () => (P.cfg.calSize === 'week' ? 'week' : 'month');
 function calendarHtml(posts, free, now) {
   const r = calRange(now), month = r.month !== null;
-  const dot = p => `<span class="dot ${isDone(p) ? 'ok' : isFailed(p) ? 'bad' : 'wait'}" data-dpost="${esc(p.id)}"></span>`;
   const cells = [...Array(r.n)].map((_, i) => {
     const d = new Date(r.start.getFullYear(), r.start.getMonth(), r.start.getDate() + i);
-    const ps = posts.filter(p => p.time && sameDay(postDay(p), d));
+    const ps = posts.filter(p => p.time && sameDay(postDay(p), d)).sort((a, b) => postDay(a) - postDay(b));
     const fr = free.filter(x => sameDay(x, d));
-    const cls = [sameDay(d, now) ? 'today' : d < day0(now) ? 'past' : '', month && d.getMonth() !== r.month ? 'out' : '', P.qDay === dayKey(d) ? 'sel' : ''].join(' ');
-    return `<button class="cd ${cls}" data-day="${dayKey(d)}"><span class="dn">${d.getDate()}</span><span class="dots">${ps.slice(0, 3).map(dot).join('')}${ps.length > 3 ? '<span class="more">+</span>' : ''}${!ps.length && fr.length ? '<span class="dot free"></span>' : ''}</span></button>`;
+    const p0 = ps[0];
+    const cls = [sameDay(d, now) ? 'today' : d < day0(now) ? 'past' : '', month && d.getMonth() !== r.month ? 'out' : '', P.qDay === dayKey(d) ? 'sel' : '', p0 ? 'hasph' : ''].join(' ');
+    const badge = ps.length > 1 ? `<span class="pl">+${ps.length - 1}</span>` : p0 && isDone(p0) ? '<span class="ck">✓</span>' : p0 && isFailed(p0) ? '<span class="ck bad">!</span>' : '';
+    return `<button class="cd ${cls}" data-day="${dayKey(d)}">${p0 ? `<span class="im" ${coverSm(p0)}></span>` : ''}<span class="dn">${d.getDate()}</span>${badge}${!p0 && fr.length ? '<span class="dot free"></span>' : ''}</button>`;
   }).join('');
   const heads = [1, 2, 3, 4, 5, 6, 0].map(i => `<span class="dh">${esc(t('dShort')[i])}</span>`).join('');
   return `<div class="card cal ${month ? 'mon' : 'wkv'}"><div class="calnav"><button class="iconb" id="cPrev" title="${esc(t('prevTip'))}">‹</button><span class="cl2">${esc(r.label)}</span>${P.qOff ? `<button class="pill n" id="cToday">${esc(t('todayBtn'))}</button>` : ''}<button class="iconb" id="cNext" title="${esc(t('nextTip'))}">›</button></div>
-    <div class="row7">${heads}</div><div class="row7">${cells}</div><button class="schedlink" id="qSched">${esc(t('schedLink', schedText()))}</button></div>`;
+    <div class="row7">${heads}</div><div class="row7">${cells}</div>
+    <button class="grab ${month ? 'up' : ''}" id="cSize"><i>▾</i><span>${esc(month ? t('calWeek') : t('calMonth'))}</span></button>
+    <button class="schedlink" id="qSched">${esc(t('schedLink', schedText()))}</button></div>`;
 }
 function renderQueue() {
   queueTop();
@@ -701,10 +730,7 @@ function renderQueue() {
     $('#goSet').onclick = () => { P.tab = 'settings'; render(); };
     return;
   }
-  const view = P.qView || 'week';
-  const seg = `<div class="seg qseg">${[['week', t('qvWeek')], ['month', t('qvMonth')], ['posted', t('qvPosted')]].map(([k, l]) => `<button class="${view === k ? 'on' : ''}" data-qv="${k}">${esc(l)}</button>`).join('')}</div>`;
-  const bindSeg = () => main.querySelectorAll('[data-qv]').forEach(b => b.onclick = () => { P.qView = b.dataset.qv; P.qOff = 0; P.qDay = null; render(); main.scrollTop = 0; });
-  if (view === 'posted') { main.innerHTML = seg + '<div id="postedBox" class="col"></div>'; bindSeg(); drawPosted($('#postedBox')); return; }
+  P.qView = calSize();
   const now = new Date();
   const posts = (P.queue.posts || []);
   const pending = posts.filter(p => !isDone(p)).sort((a, b) => new Date(a.time) - new Date(b.time));
@@ -727,22 +753,24 @@ function renderQueue() {
     const ps = posts.filter(p => p.time && sameDay(postDay(p), dd)).sort((a, b) => postDay(a) - postDay(b));
     list = `<div class="hrow"><div class="h">${esc(dd.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' }))}${ps.length ? ' · ' + ps.length : ''}</div><button class="alllink" id="qDayX">${esc(t('dayAll'))}</button></div>
       ${ps.length ? ps.map(p => item(p)).join('') : `<div class="empty-msg">${esc(t('dayNone'))}</div>`}`;
-  } else {
-    const shown = P.showAll ? pending : pending.slice(0, 4);
-    const recent = posts.filter(isDone).sort((a, b) => new Date(postedAt(b)) - new Date(postedAt(a))).slice(0, 3);
-    list = `<div class="hrow"><div class="h">${esc(t('waitingN', pending.length))}</div>${pending.length > 4 ? `<button class="alllink" id="qAll">${esc(P.showAll ? t('fewer') : t('allN', pending.length))}</button>` : ''}</div>
-      ${pending.length ? shown.map(p => item(p)).join('') : `<div class="empty-msg">${esc(t('noQueue'))}</div>`}
-      ${recent.length ? `<div class="hrow"><div class="h">${esc(t('recentUp'))}</div><button class="alllink" id="qRecAll">${esc(t('allGo'))}</button></div>${recent.map(p => item(p, true)).join('')}` : ''}`;
+  } else if (P.qList === 'posted') list = '<div id="postedBox" class="col"></div>';
+  else {
+    const shown = P.showAll ? pending : pending.slice(0, 6);
+    list = `${pending.length > 6 ? `<div class="hrow"><span></span><button class="alllink" id="qAll">${esc(P.showAll ? t('fewer') : t('allN', pending.length))}</button></div>` : ''}
+      ${pending.length ? shown.map(p => item(p)).join('') : `<div class="empty-msg">${esc(t('noQueue'))}</div>`}`;
   }
-  main.innerHTML = `${seg}${calendarHtml(posts, freeAll, now)}${list}<div style="height:12px"></div>`;
-  bindSeg();
+  const nDone = posts.filter(isDone).length;
+  const lseg = `<div class="seg lseg">${[['wait', t('lWait'), pending.length], ['posted', t('lPosted'), nDone]].map(([k, l, n]) => `<button class="${(P.qList || 'wait') === k && !P.qDay ? 'on' : ''}" data-ql="${k}">${esc(l)} <small>${n}</small></button>`).join('')}</div>`;
+  main.innerHTML = `${calendarHtml(posts, freeAll, now)}${lseg}${list}<div style="height:12px"></div>`;
+  if ($('#postedBox')) drawPosted($('#postedBox'));
+  main.querySelectorAll('[data-ql]').forEach(b => b.onclick = () => { P.qList = b.dataset.ql; P.qDay = null; render(); });
+  $('#cSize').onclick = () => { P.cfg.calSize = calSize() === 'month' ? 'week' : 'month'; saveCfg(); P.qOff = 0; render(); };
   $('#cPrev').onclick = () => { P.qOff = (P.qOff || 0) - 1; render(); };
   $('#cNext').onclick = () => { P.qOff = (P.qOff || 0) + 1; render(); };
   if ($('#cToday')) $('#cToday').onclick = () => { P.qOff = 0; render(); };
   main.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { P.qDay = P.qDay === b.dataset.day ? null : b.dataset.day; render(); });
   if ($('#qDayX')) $('#qDayX').onclick = () => { P.qDay = null; render(); };
   if ($('#qAll')) $('#qAll').onclick = () => { P.showAll = !P.showAll; render(); };
-  if ($('#qRecAll')) $('#qRecAll').onclick = () => { P.qView = 'posted'; P.qDay = null; render(); main.scrollTop = 0; };
   $('#qSched').onclick = openSchedule;
   main.querySelectorAll('.qi[data-post]').forEach(b => b.onclick = () => openPost(posts.find(p => p.id === b.dataset.post)));
 }
@@ -1229,8 +1257,10 @@ function updProg() { const el = $('#prog'); if (el) el.outerHTML = progHtml(); e
 function renderEdit() {
   const d = P.d, ph = d.photos[P.edit], main = $('#main');
   main.classList.add('full');
-  setTop(`<span class="ttl">${esc(t('photoN', P.edit + 1, d.photos.length))}</span>`);
-  setAct(`<button class="big" id="eBack">${esc(t('backPhotosShort'))}</button><button class="big primary" id="eDone">${esc(t('doneOk'))}</button>`);
+  const full = !!P.efull;
+  $('#app').classList.toggle('efull', full);
+  setTop(`<span class="ttl">${esc(t('photoN', P.edit + 1, d.photos.length))}</span><span class="sp"></span><button class="iconb rot90" id="eRot" title="${esc(t('rot90Tip'))}">↻ 90°</button>`);
+  setAct(`<button class="big" id="eBack">${esc(full ? t('backShort') : t('backPhotosShort'))}</button><button class="big primary" id="eDone">${esc(t('doneOk'))}</button>`);
   const st = P.shared?.style;
   const styleChip = st ? (ph.adj.style ? t('style', st.name) : t('styleOff')) : t('autoOnly');
   const sl = (k, min, max, step, val, show) => `<div class="sl"><span>${esc(t(k))}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="v" id="v_${k}">${show}</span></div>`;
@@ -1239,11 +1269,13 @@ function renderEdit() {
     <div class="btns"><button class="big" id="sameCol">${esc(t('sameColours'))}</button></div>`;
   const crop = `<div class="seg">${Object.keys(I.ASPECTS).map(a => `<button class="${d.aspect === a ? 'on' : ''}" data-aspect="${a}">${a}</button>`).join('')}</div>
     ${sl('straighten', -15, 15, 0.1, ph.crop.angle || 0, (ph.crop.angle || 0).toFixed(1) + '°')}${sl('zoom', 1, 4, 0.01, ph.crop.zoom || 1, (ph.crop.zoom || 1).toFixed(2) + '×')}
-    <div class="btns"><button class="big" id="cCentre">${esc(t('centre'))}</button><button class="big" id="sameCrop">${esc(t('sameCrop'))}</button></div>`;
+    <div class="btns"><button class="big" id="cRot">↻ 90°</button><button class="big" id="cCentre">${esc(t('centre'))}</button><button class="big" id="sameCrop">${esc(t('sameCrop'))}</button></div>`;
   const many = d.photos.length > 1;
-  main.innerHTML = `<div class="edit"><div class="stage" id="stage"><canvas id="cvEd"></canvas><span class="tip">${esc(P.etab === 'crop' ? t('cropTip') : many ? t('holdBeforeSwipe') : t('holdBefore'))}</span>${P.etab === 'crop' ? '' : '<button class="vw-open" id="eZoom" aria-label="zoom">⤢</button>'}
+  const strip = many ? `<div class="strip estrip" id="eStrip">${d.photos.map((p, i) => `<button class="th ${i === P.edit ? 'on' : ''}" data-ei="${i}" style="background-image:url(${thumbUrl(p, 124)})"><span class="n">${i + 1}</span></button>`).join('')}</div>` : '';
+  main.innerHTML = `<div class="edit ${full ? 'isfull' : ''}"><div class="stage" id="stage"><canvas id="cvEd"></canvas><span class="tip">${esc(P.etab === 'crop' ? t('cropTip') : full ? (many ? t('holdBeforeSwipe') : t('holdBefore')) : t('tapBig'))}</span>${P.etab === 'crop' ? '' : '<button class="vw-open" id="eZoom" aria-label="zoom">⤢</button>'}
       ${many ? `<span class="en">${P.edit + 1} / ${d.photos.length}</span><button class="ear l" id="ePrev" ${P.edit === 0 ? 'disabled' : ''} aria-label="‹">‹</button><button class="ear r" id="eNext" ${P.edit === d.photos.length - 1 ? 'disabled' : ''} aria-label="›">›</button>` : ''}</div>
-    <div class="panel ${P.panelLow ? 'low' : ''}"><button class="grab" id="grab" aria-label="▾"></button>
+    ${full ? '' : strip}
+    <div class="panel ${P.panelLow ? 'low' : ''}"><button class="grab ${full ? 'fgrab' : ''}" id="grab" aria-label="▾">${full ? esc(P.panelLow ? t('showSliders') : t('hideSliders')) : ''}</button>
       <div class="seg"><button class="${P.etab === 'colours' ? 'on' : ''}" data-etab="colours">${esc(t('colours'))}</button><button class="${P.etab === 'crop' ? 'on' : ''}" data-etab="crop">${esc(t('crop'))}</button></div>
       ${P.panelLow ? '' : P.etab === 'colours' ? `<div class="row"><button class="pill ${ph.adj.style || !st ? 'ok' : 'n'} big" id="stTog">${esc(styleChip)}</button><span class="sp"></span><button class="pill n big" id="eReset">${esc(t('reset'))}</button></div>${colours}` : crop}
     </div></div>`;
@@ -1252,7 +1284,12 @@ function renderEdit() {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const margin = P.etab === 'crop' ? 0.08 : 0;
   const ar = I.aspectRatio(d.aspect);
-  const sw = stage.clientWidth - 24, sh = stage.clientHeight - 24;
+  if (full) {   // the photo sits between the top bar and the sliders, so nothing of it is hidden under them
+    const tH = ($('#top')?.offsetHeight || 70), pH = ($('.edit .panel')?.offsetHeight || 0);
+    stage.style.paddingTop = tH + 'px'; stage.style.paddingBottom = pH + 'px'; stage.style.boxSizing = 'border-box';
+  }
+  if (full) { const mid = (parseFloat(stage.style.paddingTop) + stage.clientHeight - parseFloat(stage.style.paddingBottom)) / 2; stage.querySelectorAll('.ear').forEach(e => { e.style.top = mid + 'px'; }); }
+  const pad = full ? 0 : 4, sw = stage.clientWidth - pad, sh = stage.clientHeight - (full ? parseFloat(stage.style.paddingTop) + parseFloat(stage.style.paddingBottom) : pad);
   const k = 1 + 2 * margin;
   const cw = Math.max(40, Math.min(sw / k, (sh / k) * ar)), chh = cw / ar;   // the crop frame; the margin goes around it
   cv.style.width = Math.round(cw * k) + 'px'; cv.style.height = Math.round(chh * k) + 'px';
@@ -1264,7 +1301,12 @@ function renderEdit() {
   };
   const later = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; draw(true); }); };
   draw();
-  $('#eBack').onclick = $('#eDone').onclick = () => { P.edit = null; saveDraft(); render(); };
+  $('#eDone').onclick = () => { P.edit = null; P.efull = false; saveDraft(); render(); };
+  $('#eBack').onclick = () => { if (P.efull) P.efull = false; else P.edit = null; saveDraft(); render(); };
+  $('#eRot').onclick = () => rotate90(ph);
+  if ($('#cRot')) $('#cRot').onclick = () => rotate90(ph);
+  document.querySelectorAll('[data-ei]').forEach(b => b.onclick = () => goPhoto(+b.dataset.ei));
+  { const on = $('#eStrip .th.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }
   // the next / previous photo without leaving the editing (the changes of this one are kept)
   const goPhoto = i => { if (i < 0 || i >= d.photos.length || i === P.edit) return; saveDraft(); P.edit = i; P.cur = i; render(); };
   if ($('#ePrev')) $('#ePrev').onclick = () => goPhoto(P.edit - 1);
@@ -1312,7 +1354,7 @@ function renderEdit() {
     pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (P.etab === 'colours') {
       if (pts.size >= 2) { clearTimeout(holdT); sw0 = null; if (before) { before = false; draw(); } zoomPhoto(ph); return; }   // two fingers = zoom, never a swipe
-      sw0 = ev.clientX > 28 ? { x: ev.clientX, y: ev.clientY, t: Date.now() } : null; holdT = setTimeout(() => { if (sw0 && sw0.moved) return; before = true; draw(true); }, 160); return;
+      sw0 = ev.clientX > 28 ? { x: ev.clientX, y: ev.clientY, t: Date.now() } : null; holdT = setTimeout(() => { if (sw0 && sw0.moved) return; before = true; draw(true); }, 260); return;
     }
     start();
   };
@@ -1340,6 +1382,8 @@ function renderEdit() {
     if (P.etab === 'colours' && sw0 && !before) {   // swipe ← → on the photo = the next / previous one
       const dx = ev.clientX - sw0.x, dy = ev.clientY - sw0.y; const s0 = sw0; sw0 = null;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - s0.t < 800) { goPhoto(P.edit + (dx < 0 ? 1 : -1)); return; }
+      // a tap: the photo big on the whole screen (sliders over it); on the whole screen a tap hides / shows them
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - s0.t < 260) { if (P.efull) P.panelLow = !P.panelLow; else { P.efull = true; P.panelLow = false; } render(); return; }
     }
     if (before) { before = false; draw(); }
     if (P.etab === 'crop') {
@@ -1349,6 +1393,27 @@ function renderEdit() {
     }
   };
   cv.onpointerup = cv.onpointercancel = end;
+}
+/* ↻ 90°: the photo itself is turned (working copy + the kept one); the original file is turned the same way when posted */
+function rotCanvas(src, w, h, deg) {
+  const q = ((deg % 360) + 360) % 360, side = q === 90 || q === 270;
+  const c = canvasOf(side ? h : w, side ? w : h), x = c.getContext('2d');
+  x.imageSmoothingQuality = 'high';
+  x.translate(c.width / 2, c.height / 2); x.rotate(q * Math.PI / 180); x.drawImage(src, -w / 2, -h / 2, w, h);
+  return c;
+}
+let rotBusy = false;
+async function rotate90(ph) {
+  if (rotBusy || !P.d) return; rotBusy = true;
+  try {
+    const before = { img: ph.img, crop: ph.crop, rot: ph.rot || 0 };
+    const c = rotCanvas(ph.img, ph.w, ph.h, 90);
+    setImages(ph, c); ph.rot = ((ph.rot || 0) + 90) % 360;
+    ph.crop = I.clampCrop(ph.w, ph.h, { ...I.defaultCrop(P.d.aspect), aspect: P.d.aspect, angle: 0 });
+    render();
+    await DB.put('ph:' + ph.id, await toBlob(c, 0.92)); saveDraft();
+    toast(t('rotated'), { undo: async () => { setImages(ph, before.img); ph.rot = before.rot; ph.crop = before.crop; render(); await DB.put('ph:' + ph.id, await toBlob(before.img, 0.92)); saveDraft(); } });
+  } finally { rotBusy = false; }
 }
 /* crop frame: darker outside, thirds (fine grid while turning) */
 function overlay(cv, m, fine) {
@@ -1757,26 +1822,27 @@ const TAB_ORDER = ['queue', 'new', 'settings'];
 const viewerOpen = () => !$('#viewer').hidden;
 const sheetOpen = () => !$('#sheet').hidden;
 // the very start: this week of the calendar, no day picked, nothing open (Back from here leaves the app)
-const atRoot = () => P.tab === 'queue' && (P.qView || 'week') === 'week' && !P.qOff && !P.qDay && !sheetOpen() && !viewerOpen();
+const atRoot = () => P.tab === 'queue' && (P.qList || 'wait') === 'wait' && !P.qOff && !P.qDay && !sheetOpen() && !viewerOpen();
 /* One step back; false when already at the start (the queue). */
 function goBack() {
   if (viewerOpen()) { closeViewer(); return true; }
   if (sheetOpen()) { closeSheet(); return true; }
+  if (P.tab === 'new' && P.edit !== null && P.efull) { P.efull = false; saveDraft(); render(); return true; }
   if (P.tab === 'new' && P.edit !== null) { P.edit = null; saveDraft(); render(); return true; }
   if (P.tab === 'new' && P.d?.step === 'text') { P.d.step = 'photos'; saveDraft(); render(); return true; }
   if (P.tab === 'settings' && P.setPage) { P.setPage = ''; render(); return true; }
   // the calendar: a picked day → all days; another week / month → this one; Month or Posted → Week
   if (P.tab === 'queue' && P.qDay) { P.qDay = null; render(); return true; }
   if (P.tab === 'queue' && P.qOff) { P.qOff = 0; render(); return true; }
-  if (P.tab === 'queue' && (P.qView || 'week') !== 'week') { P.qView = 'week'; render(); $('#main').scrollTop = 0; return true; }
-  if (P.tab !== 'queue') { P.tab = 'queue'; P.qView = 'week'; P.qOff = 0; P.qDay = null; P.setPage = ''; P.checkOut = ''; render(); $('#main').scrollTop = 0; return true; }
+  if (P.tab === 'queue' && (P.qList || 'wait') !== 'wait') { P.qList = 'wait'; render(); $('#main').scrollTop = 0; return true; }
+  if (P.tab !== 'queue') { P.tab = 'queue'; P.qList = 'wait'; P.qOff = 0; P.qDay = null; P.setPage = ''; P.checkOut = ''; render(); $('#main').scrollTop = 0; return true; }
   return false;
 }
 let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 13, at: '2026-12-03T08:15' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 14, at: '2026-12-05T13:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
