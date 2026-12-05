@@ -594,7 +594,7 @@ function render() {
   renderTabs();
   const main = $('#main'); main.classList.remove('full');
   if (!(P.tab === 'new' && P.edit !== null)) P.efull = false;
-  $('#app').classList.toggle('efull', false);
+  $('#app').classList.toggle('efull', false); document.documentElement.classList.remove('efull');
   setAct('');
   if (P.tab === 'posted') { P.tab = 'queue'; P.qList = 'posted'; }   // "Posted" is now the second list under the calendar
   if (P.qView === 'posted') { P.qView = calSize(); P.qList = 'posted'; }
@@ -1258,7 +1258,7 @@ function renderEdit() {
   const d = P.d, ph = d.photos[P.edit], main = $('#main');
   main.classList.add('full');
   const full = !!P.efull;
-  $('#app').classList.toggle('efull', full);
+  $('#app').classList.toggle('efull', full); document.documentElement.classList.toggle('efull', full);
   setTop(`<span class="ttl">${esc(t('photoN', P.edit + 1, d.photos.length))}</span><span class="sp"></span><button class="iconb rot90" id="eRot" title="${esc(t('rot90Tip'))}">↻ 90°</button>`);
   setAct(`<button class="big" id="eBack">${esc(full ? t('backShort') : t('backPhotosShort'))}</button><button class="big primary" id="eDone">${esc(t('doneOk'))}</button>`);
   const st = P.shared?.style;
@@ -1276,7 +1276,7 @@ function renderEdit() {
       ${many ? `<span class="en">${P.edit + 1} / ${d.photos.length}</span><button class="ear l" id="ePrev" ${P.edit === 0 ? 'disabled' : ''} aria-label="‹">‹</button><button class="ear r" id="eNext" ${P.edit === d.photos.length - 1 ? 'disabled' : ''} aria-label="›">›</button>` : ''}</div>
     ${full ? '' : strip}
     <div class="panel ${P.panelLow ? 'low' : ''}"><button class="grab ${full ? 'fgrab' : ''}" id="grab" aria-label="▾">${full ? esc(P.panelLow ? t('showSliders') : t('hideSliders')) : ''}</button>
-      <div class="seg"><button class="${P.etab === 'colours' ? 'on' : ''}" data-etab="colours">${esc(t('colours'))}</button><button class="${P.etab === 'crop' ? 'on' : ''}" data-etab="crop">${esc(t('crop'))}</button></div>
+      ${full && P.panelLow ? '' : `<div class="seg"><button class="${P.etab === 'colours' ? 'on' : ''}" data-etab="colours">${esc(t('colours'))}</button><button class="${P.etab === 'crop' ? 'on' : ''}" data-etab="crop">${esc(t('crop'))}</button></div>`}
       ${P.panelLow ? '' : P.etab === 'colours' ? `<div class="row"><button class="pill ${ph.adj.style || !st ? 'ok' : 'n'} big" id="stTog">${esc(styleChip)}</button><span class="sp"></span><button class="pill n big" id="eReset">${esc(t('reset'))}</button></div>${colours}` : crop}
     </div></div>`;
   renderTabs();
@@ -1284,11 +1284,12 @@ function renderEdit() {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const margin = P.etab === 'crop' ? 0.08 : 0;
   const ar = I.aspectRatio(d.aspect);
-  if (full) {   // the photo sits between the top bar and the sliders, so nothing of it is hidden under them
-    const tH = ($('#top')?.offsetHeight || 70), pH = ($('.edit .panel')?.offsetHeight || 0);
+  if (full) {   // colours: the photo on the whole screen, the see-through sliders over it; crop: between the top and the sliders (the frame must show whole)
+    const cropping = P.etab === 'crop';
+    const tH = cropping ? ($('#top')?.offsetHeight || 70) : 0, pH = cropping ? ($('.edit .panel')?.offsetHeight || 0) : 0;
     stage.style.paddingTop = tH + 'px'; stage.style.paddingBottom = pH + 'px'; stage.style.boxSizing = 'border-box';
   }
-  if (full) { const mid = (parseFloat(stage.style.paddingTop) + stage.clientHeight - parseFloat(stage.style.paddingBottom)) / 2; stage.querySelectorAll('.ear').forEach(e => { e.style.top = mid + 'px'; }); }
+  if (full) { const mid = (parseFloat(stage.style.paddingTop) + stage.clientHeight - parseFloat(stage.style.paddingBottom)) / 2; stage.querySelectorAll('.ear').forEach(e => { e.style.top = mid + 'px'; e.style.display = P.panelLow || P.etab === 'crop' ? '' : 'none'; }); }
   const pad = full ? 0 : 4, sw = stage.clientWidth - pad, sh = stage.clientHeight - (full ? parseFloat(stage.style.paddingTop) + parseFloat(stage.style.paddingBottom) : pad);
   const k = 1 + 2 * margin;
   const cw = Math.max(40, Math.min(sw / k, (sh / k) * ar)), chh = cw / ar;   // the crop frame; the margin goes around it
@@ -1842,7 +1843,7 @@ let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 14, at: '2026-12-05T13:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 15, at: '2026-12-05T15:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after

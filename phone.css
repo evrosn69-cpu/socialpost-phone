@@ -410,3 +410,23 @@ details.alts textarea { min-height: 54px; margin-top: 6px; font-size: 14px; }
 .edit.isfull .vw-open { bottom: auto; top: calc(84px + var(--safe-t)); }
 .edit.isfull .ear { background: rgba(255,255,255,.75); }
 .edit.isfull .stage .en { display: none; }
+
+/* build 15: editing like the draft */
+/* 1 · the photo as wide as the phone (4:5), small strip, tighter sliders; the page scrolls, Έτοιμο stays at the bottom */
+.edit:not(.isfull) { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.edit:not(.isfull) .stage { flex: none; width: 100%; aspect-ratio: 4 / 5; max-height: 72vh; }
+.edit:not(.isfull) .estrip { padding: 6px 10px; border-bottom: 1px solid var(--line); border-top: 0; }
+.edit:not(.isfull) .estrip .th { width: 40px; height: 50px; border-radius: 7px; }
+.edit:not(.isfull) .panel { box-shadow: none; border-top: 0; gap: 8px; padding: 6px 14px 14px; }
+.edit:not(.isfull) .panel .grab { display: none; }
+.edit .panel .sl { height: 34px; font-size: 14px; }
+.edit .panel .sl input[type=range] { height: 28px; }
+/* 2 · whole screen: black also behind the clock, the photo behind a small see-through panel */
+html.efull, html.efull body { background: #000; }
+.edit.isfull .panel { background: rgba(20,20,22,.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px 18px 0 0; gap: 5px; padding: 2px 14px calc(12px + var(--safe-b)); }
+.edit.isfull .panel .sl { height: 30px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.edit.isfull .panel .sl .v { color: rgba(255,255,255,.85); }
+.edit.isfull .panel .seg { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); }
+.edit.isfull .panel .pill.ok { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); }
+.edit.isfull .fgrab { padding: 6px 14px; }
+.edit.isfull .panel.low { padding-top: 2px; }
