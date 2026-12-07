@@ -15,7 +15,7 @@ const W = {
     tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', lWait: 'Περιμένουν', lPosted: 'Ανέβηκαν', calMonth: 'Όλος ο μήνας', calWeek: 'Μόνο η εβδομάδα', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
     cloudOn: 'Cloud ενεργό', cloudOff: 'Χωρίς σύνδεση', needSetup: 'Βάλε πρώτα τα στοιχεία σου στις Ρυθμίσεις (GitHub και Gemini).', goSettings: 'Ρυθμίσεις',
     upcoming: 'Επόμενες αναρτήσεις', lastPosted: 'Τελευταίο που ανέβηκε', emptySlot: 'κενή θέση', noQueue: 'Η ουρά είναι άδεια.',
-    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', rot90Tip: 'Γύρνα τη φωτογραφία 90°', rotated: 'Γύρισε 90°', tapBig: 'Πάτα = μεγάλη · κράτα = πριν · σύρε ← →', showSliders: '▴ Ρυθμίσεις', hideSliders: '▾ Κρύψε', doneOk: 'Έτοιμο ✓', toolS: { bright: 'Φως', contrast: 'Αντίθεση', warmth: 'Ζεστασιά', sat: 'Κορεσμός', sharp: 'Ευκρίνεια' }, autoOn: '✦ Αυτόματα', autoOffChip: '✦ Αυτόματα: όχι', autoDone: 'Αυτόματα χρώματα', autoRemoved: 'Χωρίς αυτόματα', toAll: 'Σε όλες', toAllDone: 'Ίδια σε όλες', checkTab: 'Έλεγχος', checkGo: 'Έλεγχος και ανέβασμα ›', ckSeen: (a, b) => `Φωτογραφίες: τις είδες ${a} από ${b}`, ckCrop: a => `Κοπή ${a} σε όλες`, ckCap: 'Caption έτοιμο', ckNoCap: 'Caption λείπει', ckSee: 'Δες ›', ckWrite: 'Γράψε ›', ckChange: 'Άλλαξε ›', ckDup: 'Ίσως ανέβηκε ξανά', tapFull: 'Πάτα = όλη η οθόνη · κράτα = πριν · σύρε ← →', cropMove: 'Σύρε = μετακίνηση · δύο δάχτυλα = zoom', delPhoto: 'Σβήσε αυτή τη φωτογραφία', fixQ: 'Κάτι λάθος; Πες το και το διορθώνω', fixPh: 'π.χ. δεν είναι foil, είναι χρυσό αυτοκόλλητο', fixSug: ['πιο σύντομο', 'χωρίς emoji'], fixRemember: 'Να το θυμάται και στις επόμενες αναρτήσεις', fixing: 'Διορθώνω…', fixed: r => `Διορθώθηκε${r ? ' · το θυμάται' : ''}`, rulesN: n => `Κανόνες (${n}) ›`, rulesTitle: 'Τι θυμάται το AI', rulesNone: 'Δεν υπάρχουν κανόνες ακόμα. Γράψε μια διόρθωση και τσέκαρε «Να το θυμάται».', ruleDel: 'Ο κανόνας σβήστηκε', setRules: 'Κανόνες για το κείμενο', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
+    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', rot90Tip: 'Γύρνα τη φωτογραφία 90°', rotated: 'Γύρισε 90°', tapBig: 'Πάτα = μεγάλη · κράτα = πριν · σύρε ← →', showSliders: '▴ Ρυθμίσεις', hideSliders: '▾ Κρύψε', doneOk: 'Έτοιμο ✓', baAfter: 'ΜΕΤΑ', baBefore: 'ΠΡΙΝ', toolS: { bright: 'Φως', contrast: 'Αντίθεση', warmth: 'Ζεστασιά', sat: 'Κορεσμός', sharp: 'Ευκρίνεια' }, autoOn: '✦ Αυτόματα', autoOffChip: '✦ Αυτόματα: όχι', autoDone: 'Αυτόματα χρώματα', autoRemoved: 'Χωρίς αυτόματα', toAll: 'Σε όλες', toAllDone: 'Ίδια σε όλες', checkTab: 'Έλεγχος', checkGo: 'Έλεγχος και ανέβασμα ›', ckSeen: (a, b) => `Φωτογραφίες: τις είδες ${a} από ${b}`, ckCrop: a => `Κοπή ${a} σε όλες`, ckCap: 'Caption έτοιμο', ckNoCap: 'Caption λείπει', ckSee: 'Δες ›', ckWrite: 'Γράψε ›', ckChange: 'Άλλαξε ›', ckDup: 'Ίσως ανέβηκε ξανά', tapFull: 'Κράτα = πριν · πάτα = όλη η οθόνη · σύρε ← →', cropMove: 'Σύρε = μετακίνηση · δύο δάχτυλα = zoom', delPhoto: 'Σβήσε αυτή τη φωτογραφία', fixQ: 'Κάτι λάθος; Πες το και το διορθώνω', fixPh: 'π.χ. δεν είναι foil, είναι χρυσό αυτοκόλλητο', fixSug: ['πιο σύντομο', 'χωρίς emoji'], fixRemember: 'Να το θυμάται και στις επόμενες αναρτήσεις', fixing: 'Διορθώνω…', fixed: r => `Διορθώθηκε${r ? ' · το θυμάται' : ''}`, rulesN: n => `Κανόνες (${n}) ›`, rulesTitle: 'Τι θυμάται το AI', rulesNone: 'Δεν υπάρχουν κανόνες ακόμα. Γράψε μια διόρθωση και τσέκαρε «Να το θυμάται».', ruleDel: 'Ο κανόνας σβήστηκε', setRules: 'Κανόνες για το κείμενο', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ημερολόγιο', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
@@ -64,7 +64,7 @@ const W = {
     tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', lWait: 'Waiting', lPosted: 'Posted', calMonth: 'Whole month', calWeek: 'Just the week', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
     cloudOn: 'Cloud on', cloudOff: 'Not connected', needSetup: 'First put your details in Settings (GitHub and Gemini).', goSettings: 'Settings',
     upcoming: 'Next posts', lastPosted: 'Last posted', emptySlot: 'empty slot', noQueue: 'The queue is empty.',
-    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', rot90Tip: 'Turn the photo 90°', rotated: 'Turned 90°', tapBig: 'Tap = big · hold = before · swipe ← →', showSliders: '▴ Settings', hideSliders: '▾ Hide', doneOk: 'Done ✓', toolS: { bright: 'Light', contrast: 'Contrast', warmth: 'Warmth', sat: 'Colour', sharp: 'Sharpness' }, autoOn: '✦ Auto', autoOffChip: '✦ Auto: off', autoDone: 'Auto colours', autoRemoved: 'No auto colours', toAll: 'To all', toAllDone: 'Same on all', checkTab: 'Check', checkGo: 'Check and post ›', ckSeen: (a, b) => `Photos: you saw ${a} of ${b}`, ckCrop: a => `Crop ${a} on all`, ckCap: 'Caption ready', ckNoCap: 'No caption yet', ckSee: 'See ›', ckWrite: 'Write ›', ckChange: 'Change ›', ckDup: 'Maybe posted before', tapFull: 'Tap = whole screen · hold = before · swipe ← →', cropMove: 'Drag = move · two fingers = zoom', delPhoto: 'Delete this photo', fixQ: 'Something wrong? Say it and I fix it', fixPh: 'e.g. it is not foil, it is gold vinyl', fixSug: ['shorter', 'no emoji'], fixRemember: 'Remember it for the next posts too', fixing: 'Fixing…', fixed: r => `Fixed${r ? ' · remembered' : ''}`, rulesN: n => `Rules (${n}) ›`, rulesTitle: 'What the AI remembers', rulesNone: 'No rules yet. Write a correction and tick «Remember it».', ruleDel: 'Rule deleted', setRules: 'Rules for the text', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
+    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', rot90Tip: 'Turn the photo 90°', rotated: 'Turned 90°', tapBig: 'Tap = big · hold = before · swipe ← →', showSliders: '▴ Settings', hideSliders: '▾ Hide', doneOk: 'Done ✓', baAfter: 'AFTER', baBefore: 'BEFORE', toolS: { bright: 'Light', contrast: 'Contrast', warmth: 'Warmth', sat: 'Colour', sharp: 'Sharpness' }, autoOn: '✦ Auto', autoOffChip: '✦ Auto: off', autoDone: 'Auto colours', autoRemoved: 'No auto colours', toAll: 'To all', toAllDone: 'Same on all', checkTab: 'Check', checkGo: 'Check and post ›', ckSeen: (a, b) => `Photos: you saw ${a} of ${b}`, ckCrop: a => `Crop ${a} on all`, ckCap: 'Caption ready', ckNoCap: 'No caption yet', ckSee: 'See ›', ckWrite: 'Write ›', ckChange: 'Change ›', ckDup: 'Maybe posted before', tapFull: 'Hold = before · tap = whole screen · swipe ← →', cropMove: 'Drag = move · two fingers = zoom', delPhoto: 'Delete this photo', fixQ: 'Something wrong? Say it and I fix it', fixPh: 'e.g. it is not foil, it is gold vinyl', fixSug: ['shorter', 'no emoji'], fixRemember: 'Remember it for the next posts too', fixing: 'Fixing…', fixed: r => `Fixed${r ? ' · remembered' : ''}`, rulesN: n => `Rules (${n}) ›`, rulesTitle: 'What the AI remembers', rulesNone: 'No rules yet. Write a correction and tick «Remember it».', ruleDel: 'Rule deleted', setRules: 'Rules for the text', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Calendar', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
@@ -1190,9 +1190,9 @@ function setAuto(ph, on) {
   } else { COL_K.forEach(k => { ph.adj[k] = 0; }); ph.adj.autoV = false; }
 }
 /* the photo in full quality for the whole-screen view (made only when it is shown) */
-function fullUrl(ph) {
+function fullUrl(ph, orig) {
   const w = Math.min(1600, ph.w || 1600), c = canvasOf(w, Math.round(w / I.aspectRatio(ph.crop.aspect)));
-  drawTo(c, ph, true, 0, false); return c.toDataURL('image/jpeg', 0.88);
+  drawTo(c, ph, !orig, 0, false); return c.toDataURL('image/jpeg', 0.88);
 }
 function renderCompose() {
   const d = P.d, main = $('#main');
@@ -1258,7 +1258,7 @@ function renderCompose() {
       <button class="link" id="bDiscard" style="color:var(--bad);font-size:15px">${esc(t('discard'))}</button><div style="height:6px"></div>`;
   }
   const pickers = `<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fLib" accept="image/*" multiple hidden>`;
-  main.innerHTML = `${pickers}<div class="cmp t-${tab}"><div class="cph" id="stage"><canvas id="cvEd"></canvas><span class="n">${P.cur + 1} / ${n}</span>
+  main.innerHTML = `${pickers}<div class="cmp t-${tab}"><div class="cph" id="stage"><canvas id="cvEd"></canvas><span class="n">${P.cur + 1} / ${n}</span>${cropping ? '' : `<span class="ba" id="ba">${esc(t('baAfter'))}</span>`}
       ${tab === 'text' || tab === 'check' ? '' : `<span class="tip">${esc(cropping ? t('cropMove') : t('tapFull'))}</span>`}
       ${cropping && n > 1 ? `<button class="ear l" id="ePrev" ${P.cur === 0 ? 'disabled' : ''} aria-label="‹">‹</button><button class="ear r" id="eNext" ${P.cur === n - 1 ? 'disabled' : ''} aria-label="›">›</button>` : ''}</div>
     <div class="clow">${strip}${tabs}${P.prog ? progHtml() : ''}<div class="cpanel" id="cpanel">${panel}</div></div></div>`;
@@ -1279,11 +1279,17 @@ function bindCompose(ph) {
   cv.style.width = Math.round(cw * k) + 'px'; cv.style.height = Math.round(chh * k) + 'px';
   cv.width = Math.round(cw * k * dpr); cv.height = Math.round(chh * k * dpr);
   let before = false, raf = 0;
-  const draw = quick => { drawTo(cv, ph, !before, margin, quick); if (cropping) overlay(cv, margin, !!P.gesture?.rot); };
+  const draw = quick => {
+    drawTo(cv, ph, !before, margin, quick); if (cropping) overlay(cv, margin, !!P.gesture?.rot);
+    const ba = $('#ba'); if (ba) { ba.textContent = before ? t('baBefore') : t('baAfter'); ba.classList.toggle('pre', before); }
+  };
   const later = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; draw(true); }); };
   draw();
   const goPhoto = i => { if (i < 0 || i >= d.photos.length || i === P.cur) return; saveDraft(); P.cur = i; render(); };
-  const showAll = () => viewPhotos(d.photos.map(p => () => fullUrl(p)), P.cur, { onClose: i => { if (P.d && i !== P.cur) { P.cur = i; render(); } } });
+  const showAll = () => viewPhotos(d.photos.map(p => () => fullUrl(p)), P.cur, { before: d.photos.map(p => () => fullUrl(p, true)), onClose: i => { if (P.d && i !== P.cur) { P.cur = i; render(); } } });
+  // the iPhone must not select the photo or open its menu when the finger stays on it (that is «before»)
+  stage.addEventListener('contextmenu', ev => ev.preventDefault());
+  stage.addEventListener('touchstart', ev => { if (!ev.target.closest('.ear')) ev.preventDefault(); }, { passive: false });
   bindPickers();
   $('#bBack').onclick = () => { saveDraft(); P.tab = 'queue'; P.qList = 'wait'; render(); };
   if ($('#bCheck')) $('#bCheck').onclick = () => { d.tab = 'check'; saveDraft(); render(); };
@@ -1929,7 +1935,7 @@ let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 16, at: '2026-12-07T20:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 17, at: '2026-12-07T20:10' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
@@ -1983,7 +1989,7 @@ function viewPhotos(urls, start, o = {}) {
   if (!urls || !urls.length) return;
   const v = $('#viewer'); v.hidden = false;
   let i = clamp(start || 0, 0, urls.length - 1), z = 1, tx = 0, ty = 0;
-  v.innerHTML = `<div class="vw-top"><span id="vwN"></span><span class="sp"></span><button class="vw-x" id="vwX" aria-label="${esc(t('close'))}">✕</button></div>
+  v.innerHTML = `<div class="vw-top"><span id="vwN"></span>${o.before ? `<span class="ba" id="vwBa">${esc(t('baAfter'))}</span>` : ''}<span class="sp"></span><button class="vw-x" id="vwX" aria-label="${esc(t('close'))}">✕</button></div>
     <div class="vw-stage" id="vwS"><img id="vwI" alt="" draggable="false"></div>
     <div class="vw-dots">${urls.length > 1 ? urls.map((_, k) => `<i data-k="${k}"></i>`).join('') : ''}</div>`;
   const img = $('#vwI'), stage = $('#vwS');
@@ -1997,11 +2003,16 @@ function viewPhotos(urls, start, o = {}) {
   };
   show();
   $('#vwX').onclick = closeViewer;
-  let g = null, lastTap = 0;
+  let g = null, lastTap = 0, holdV = 0;
   const pts = ev => [...ev.touches].map(x => ({ x: x.clientX, y: x.clientY }));
+  // hold = «ΠΡΙΝ» (the photo without the colours), let go = «ΜΕΤΑ»
+  const ba = pre => { if (!o.before) return; if (pre && typeof o.before[i] === 'function') o.before[i] = o.before[i](); img.src = pre ? o.before[i] : urls[i]; const b = $('#vwBa'); if (b) { b.textContent = pre ? t('baBefore') : t('baAfter'); b.classList.toggle('pre', pre); } };
+  stage.oncontextmenu = ev => ev.preventDefault();
   stage.ontouchstart = ev => {
     ev.preventDefault();
+    clearTimeout(holdV);
     const p = pts(ev);
+    if (p.length === 1 && o.before) holdV = setTimeout(() => { if (g && !g.pinch && !g.moved) { g.held = true; ba(true); } }, 350);
     if (p.length >= 2) {
       const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
       g = { pinch: true, d, z0: z, tx0: tx, ty0: ty, cx: (p[0].x + p[1].x) / 2, cy: (p[0].y + p[1].y) / 2 };
@@ -2019,13 +2030,14 @@ function viewPhotos(urls, start, o = {}) {
       tx = g.tx0 + (cx - g.cx); ty = g.ty0 + (cy - g.cy); limit(); apply(false);
     } else if (!g.pinch && p.length === 1) {
       const dx = p[0].x - g.x, dy = p[0].y - g.y;
-      if (Math.abs(dx) + Math.abs(dy) > 8) g.moved = true;
+      if (Math.abs(dx) + Math.abs(dy) > 8) { g.moved = true; clearTimeout(holdV); }
       if (z > 1) { tx = g.tx0 + dx; ty = g.ty0 + dy; limit(); apply(false); }
       else { img.style.transition = 'none'; img.style.transform = Math.abs(dy) > Math.abs(dx) ? `translateY(${Math.max(0, dy)}px)` : `translateX(${dx}px)`; }
     }
   };
   stage.ontouchend = ev => {
-    ev.preventDefault(); if (!g) return;
+    ev.preventDefault(); clearTimeout(holdV); if (!g) return;
+    if (g.held) { ba(false); g = null; return; }
     if (g.pinch) { if (ev.touches.length === 0) { if (z < 1.05) { z = 1; tx = 0; ty = 0; } apply(true); g = null; } return; }
     const tc = ev.changedTouches[0], dx = tc.clientX - g.x, dy = tc.clientY - g.y;
     if (!g.moved) {
