@@ -15,7 +15,7 @@ const W = {
     tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', lWait: 'Περιμένουν', lPosted: 'Ανέβηκαν', calMonth: 'Όλος ο μήνας', calWeek: 'Μόνο η εβδομάδα', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
     cloudOn: 'Cloud ενεργό', cloudOff: 'Χωρίς σύνδεση', needSetup: 'Βάλε πρώτα τα στοιχεία σου στις Ρυθμίσεις (GitHub και Gemini).', goSettings: 'Ρυθμίσεις',
     upcoming: 'Επόμενες αναρτήσεις', lastPosted: 'Τελευταίο που ανέβηκε', emptySlot: 'κενή θέση', noQueue: 'Η ουρά είναι άδεια.',
-    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', rot90Tip: 'Γύρνα τη φωτογραφία 90°', rotated: 'Γύρισε 90°', tapBig: 'Πάτα = μεγάλη · κράτα = πριν · σύρε ← →', showSliders: '▴ Ρυθμίσεις', hideSliders: '▾ Κρύψε', doneOk: 'Έτοιμο ✓', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
+    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', rot90Tip: 'Γύρνα τη φωτογραφία 90°', rotated: 'Γύρισε 90°', tapBig: 'Πάτα = μεγάλη · κράτα = πριν · σύρε ← →', showSliders: '▴ Ρυθμίσεις', hideSliders: '▾ Κρύψε', doneOk: 'Έτοιμο ✓', toolS: { bright: 'Φως', contrast: 'Αντίθεση', warmth: 'Ζεστασιά', sat: 'Κορεσμός', sharp: 'Ευκρίνεια' }, autoOn: '✦ Αυτόματα', autoOffChip: '✦ Αυτόματα: όχι', autoDone: 'Αυτόματα χρώματα', autoRemoved: 'Χωρίς αυτόματα', toAll: 'Σε όλες', toAllDone: 'Ίδια σε όλες', checkTab: 'Έλεγχος', checkGo: 'Έλεγχος και ανέβασμα ›', ckSeen: (a, b) => `Φωτογραφίες: τις είδες ${a} από ${b}`, ckCrop: a => `Κοπή ${a} σε όλες`, ckCap: 'Caption έτοιμο', ckNoCap: 'Caption λείπει', ckSee: 'Δες ›', ckWrite: 'Γράψε ›', ckChange: 'Άλλαξε ›', ckDup: 'Ίσως ανέβηκε ξανά', tapFull: 'Πάτα = όλη η οθόνη · κράτα = πριν · σύρε ← →', cropMove: 'Σύρε = μετακίνηση · δύο δάχτυλα = zoom', delPhoto: 'Σβήσε αυτή τη φωτογραφία', fixQ: 'Κάτι λάθος; Πες το και το διορθώνω', fixPh: 'π.χ. δεν είναι foil, είναι χρυσό αυτοκόλλητο', fixSug: ['πιο σύντομο', 'χωρίς emoji'], fixRemember: 'Να το θυμάται και στις επόμενες αναρτήσεις', fixing: 'Διορθώνω…', fixed: r => `Διορθώθηκε${r ? ' · το θυμάται' : ''}`, rulesN: n => `Κανόνες (${n}) ›`, rulesTitle: 'Τι θυμάται το AI', rulesNone: 'Δεν υπάρχουν κανόνες ακόμα. Γράψε μια διόρθωση και τσέκαρε «Να το θυμάται».', ruleDel: 'Ο κανόνας σβήστηκε', setRules: 'Κανόνες για το κείμενο', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ημερολόγιο', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
@@ -64,7 +64,7 @@ const W = {
     tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', lWait: 'Waiting', lPosted: 'Posted', calMonth: 'Whole month', calWeek: 'Just the week', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
     cloudOn: 'Cloud on', cloudOff: 'Not connected', needSetup: 'First put your details in Settings (GitHub and Gemini).', goSettings: 'Settings',
     upcoming: 'Next posts', lastPosted: 'Last posted', emptySlot: 'empty slot', noQueue: 'The queue is empty.',
-    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', rot90Tip: 'Turn the photo 90°', rotated: 'Turned 90°', tapBig: 'Tap = big · hold = before · swipe ← →', showSliders: '▴ Settings', hideSliders: '▾ Hide', doneOk: 'Done ✓', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
+    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', rot90Tip: 'Turn the photo 90°', rotated: 'Turned 90°', tapBig: 'Tap = big · hold = before · swipe ← →', showSliders: '▴ Settings', hideSliders: '▾ Hide', doneOk: 'Done ✓', toolS: { bright: 'Light', contrast: 'Contrast', warmth: 'Warmth', sat: 'Colour', sharp: 'Sharpness' }, autoOn: '✦ Auto', autoOffChip: '✦ Auto: off', autoDone: 'Auto colours', autoRemoved: 'No auto colours', toAll: 'To all', toAllDone: 'Same on all', checkTab: 'Check', checkGo: 'Check and post ›', ckSeen: (a, b) => `Photos: you saw ${a} of ${b}`, ckCrop: a => `Crop ${a} on all`, ckCap: 'Caption ready', ckNoCap: 'No caption yet', ckSee: 'See ›', ckWrite: 'Write ›', ckChange: 'Change ›', ckDup: 'Maybe posted before', tapFull: 'Tap = whole screen · hold = before · swipe ← →', cropMove: 'Drag = move · two fingers = zoom', delPhoto: 'Delete this photo', fixQ: 'Something wrong? Say it and I fix it', fixPh: 'e.g. it is not foil, it is gold vinyl', fixSug: ['shorter', 'no emoji'], fixRemember: 'Remember it for the next posts too', fixing: 'Fixing…', fixed: r => `Fixed${r ? ' · remembered' : ''}`, rulesN: n => `Rules (${n}) ›`, rulesTitle: 'What the AI remembers', rulesNone: 'No rules yet. Write a correction and tick «Remember it».', ruleDel: 'Rule deleted', setRules: 'Rules for the text', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Calendar', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
@@ -126,7 +126,7 @@ const P = {
   shared: null, queue: { posts: [], removed: [] }, results: {}, requests: [], loadedAt: 0, online: false,
   tab: 'queue', d: null, cur: 0, edit: null, etab: 'colours', panelLow: false, busy: {}, search: ''
 };
-try { const c = JSON.parse(localStorage.getItem('sp.cache')); if (c) { P.shared = c.shared; P.queue = c.queue || P.queue; P.results = c.results || {}; P.requests = c.requests || []; P.music = c.music || []; P.loadedAt = c.loadedAt || 0; } } catch { /* first time */ }
+try { const c = JSON.parse(localStorage.getItem('sp.cache')); if (c) { P.shared = c.shared; P.queue = c.queue || P.queue; P.results = c.results || {}; P.requests = c.requests || []; P.music = c.music || []; P.rules = c.rules || []; P.loadedAt = c.loadedAt || 0; } } catch { /* first time */ }
 const saveCfg = () => localStorage.setItem('sp.cfg', JSON.stringify(P.cfg));
 const ready = () => !!(P.cfg.owner && P.cfg.token && P.cfg.queueRepo && P.cfg.imagesRepo);
 const qRepo = () => `${P.cfg.owner}/${P.cfg.queueRepo}`;
@@ -191,15 +191,16 @@ async function updateQueue(fn) {
 async function updateSchedule(posts) {
   return putIfChanged(qRepo(), '.github/workflows/publish.yml', S.workflowYaml(CM.pendingTimes(posts, P.results), new Date()), 'SocialPost schedule (phone)');
 }
-function cacheCloud() { try { localStorage.setItem('sp.cache', JSON.stringify({ shared: P.shared, queue: P.queue, results: P.results, requests: P.requests, music: P.music, loadedAt: P.loadedAt })); } catch { /* full */ } }
+function cacheCloud() { try { localStorage.setItem('sp.cache', JSON.stringify({ shared: P.shared, queue: P.queue, results: P.results, requests: P.requests, music: P.music, rules: P.rules, loadedAt: P.loadedAt })); } catch { /* full */ } }
 const clock = ms => new Date(ms).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', hour12: false });
 async function loadCloud(showErr) {
   if (!ready()) return;
   const before = new Set((P.queue.posts || []).map(p => p.id));
   P.loading = true; if (P.tab === 'queue') queueTop();
   try {
-    const [shared, q, results, rq, mu] = await Promise.all([getJson(qRepo(), 'shared.json', null), getJson(qRepo(), 'queue.json', { posts: [], removed: [] }), getJson(qRepo(), 'results.json', {}),
-      getJson(qRepo(), 'requests.json', { list: [] }), getJson(qRepo(), 'music.json', { list: [] })]);
+    const [shared, q, results, rq, mu, rl] = await Promise.all([getJson(qRepo(), 'shared.json', null), getJson(qRepo(), 'queue.json', { posts: [], removed: [] }), getJson(qRepo(), 'results.json', {}),
+      getJson(qRepo(), 'requests.json', { list: [] }), getJson(qRepo(), 'music.json', { list: [] }), getJson(qRepo(), 'rules.json', { list: [] }).catch(() => null)]);
+    if (rl) P.rules = rl.list || [];
     if (shared) P.shared = shared;
     P.queue = { posts: q.posts || [], removed: q.removed || [], edits: q.edits || [] }; P.results = results || {}; P.requests = rq.list || [];
     P.music = (mu && mu.list) || [];
@@ -232,14 +233,14 @@ const DB = {
   get(k) { return this.run('readonly', s => s.get(k)).catch(() => null); },
   del(k) { return this.run('readwrite', s => s.delete(k)).catch(() => null); }
 };
-const META_KEYS = ['id', 'aspect', 'note', 'bilingual', 'caption', 'captionEl', 'hashtags', 'title', 'client', 'titleManual', 'alts', 'platforms', 'private', 'manual', 'time', 'step'];
+const META_KEYS = ['id', 'aspect', 'note', 'bilingual', 'caption', 'captionEl', 'hashtags', 'title', 'client', 'titleManual', 'alts', 'platforms', 'private', 'manual', 'time', 'step', 'tab'];
 let draftTimer = null;
 function saveDraft() {
   clearTimeout(draftTimer);
   draftTimer = setTimeout(() => {
     if (!P.d) { DB.del('draft'); return; }
     const meta = {}; META_KEYS.forEach(k => { meta[k] = P.d[k]; });
-    meta.photos = P.d.photos.map(p => ({ id: p.id, name: p.name, w: p.w, h: p.h, adj: p.adj, crop: p.crop, hashes: p.hashes, rot: p.rot || 0 }));
+    meta.photos = P.d.photos.map(p => ({ id: p.id, name: p.name, w: p.w, h: p.h, adj: p.adj, crop: p.crop, hashes: p.hashes, rot: p.rot || 0, seen: !!p.seen }));
     DB.put('draft', meta);
   }, 400);
 }
@@ -299,6 +300,7 @@ async function addFiles(files) {
   files = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name));
   if (!files.length) return;
   if (!P.d) newDraft();
+  const first = P.d.photos.length;
   P.prog = { done: 0, total: files.length, name: '' }; render();
   const st = P.shared?.style;
   for (const f of files) {
@@ -309,7 +311,7 @@ async function addFiles(files) {
       const full = toCanvas(im, im.naturalWidth * k, im.naturalHeight * k);
       const ph = setImages({ id: uid('p'), name: f.name, adj: I.defaultAdj(), crop: I.defaultCrop(P.d.aspect) }, full);
       ph.hashes = photoHashes(ph.prev);
-      look(ph, !!(st && st.autoApply !== false));
+      look(ph, false); setAuto(ph, true);   // «✦ Αυτόματα»: values worked out for this photo, on by itself
       await DB.put('ph:' + ph.id, await toBlob(full, 0.92));
       // the original file too: the posted photo is made from it (all its pixels), one photo at a time
       await DB.put('orig:' + ph.id, f).catch(() => null);
@@ -317,7 +319,7 @@ async function addFiles(files) {
     } catch { toast(t('notOpened', P.d.photos.length + 1), { bad: true }); }
     P.prog.done++; updProg();
   }
-  P.prog = null; P.cur = Math.max(0, P.d.photos.length - 1);
+  P.prog = null; P.cur = clamp(first, 0, Math.max(0, P.d.photos.length - 1));   // start from the first new photo
   markDups(); saveDraft(); render();
 }
 function newDraft() {
@@ -443,7 +445,7 @@ async function writeCaption() {
     const s0 = P.shared?.settings || {};
     const glossary = P.shared?.glossary || [];
     const known = d.titleManual ? (d.client || '') : undefined;
-    const prompt = TX.captionPrompt(d.note, { greek: d.bilingual, city: s0.city, cityEl: s0.cityEl, keywords: s0.keywords, images: pics.length, glossary, titleLang: lang(), client: known });
+    const prompt = TX.captionPrompt(d.note, { greek: d.bilingual, city: s0.city, cityEl: s0.cityEl, keywords: s0.keywords, images: pics.length, glossary, titleLang: lang(), client: known, rules: ruleTexts() });
     const ask = async pr => TX.parseCaption(await gemini(model, pr, imgs));
     let c = await ask(prompt);
     if (!c || !c.caption) throw new Error('empty answer');
@@ -544,6 +546,17 @@ async function removeOwn(post) {
 
 /* ================= simple line icons (instead of emoji: same look on every phone) ================= */
 const ICP = {
+  tBright: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>',
+  tContrast: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h6.5M12 12h9M12 17h6.5"/>',
+  tWarmth: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v8"/>',
+  tSat: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  tSharp: '<path d="M12 4 21 19H3z"/><path d="M12 10v4"/>',
+  tAll: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  tStraight: '<path d="M3 17h18M5 13l14-4"/>',
+  tZoom: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8.5v5M8.5 11h5"/>',
+  tRot: '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>',
+  tCentre: '<circle cx="12" cy="12" r="8"/><path d="M12 9v6M9 12h6"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   calendar: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   settings: '<path d="M10.3 4.3c.4-1.8 2.9-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.4 1.8 2.9 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.8 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-2.9 1.8-3.4 0a1.7 1.7 0 0 0-2.5-1c-1.6.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1.1-2.6c-1.7-.5-1.7-3 0-3.4a1.7 1.7 0 0 0 1.1-2.5c-.9-1.6.8-3.3 2.4-2.4a1.7 1.7 0 0 0 2.5-1.1z"/><circle cx="12" cy="12" r="3"/>',
@@ -593,13 +606,11 @@ function render() {
   if (P.tab !== 'settings') stopMusic();
   renderTabs();
   const main = $('#main'); main.classList.remove('full');
-  if (!(P.tab === 'new' && P.edit !== null)) P.efull = false;
-  $('#app').classList.toggle('efull', false); document.documentElement.classList.remove('efull');
   setAct('');
   if (P.tab === 'posted') { P.tab = 'queue'; P.qList = 'posted'; }   // "Posted" is now the second list under the calendar
   if (P.qView === 'posted') { P.qView = calSize(); P.qList = 'posted'; }
   if (P.tab === 'queue') renderQueue();
-  else if (P.tab === 'new') { if (P.edit !== null && P.d?.photos[P.edit]) renderEdit(); else if (P.d?.step === 'text') renderText(); else renderPhotos(); }
+  else if (P.tab === 'new') renderPhotos();
   else renderSettings();
   hoistBack();
   armBack();
@@ -620,7 +631,7 @@ function hoistBack() {
   if (!act.querySelector('button')) { act.hidden = true; act.innerHTML = ''; }
 }
 function renderTabs() {
-  const hide = P.tab === 'new' && P.edit !== null;
+  const hide = P.tab === 'new' && !!P.d?.photos?.length;   // the new post has its own bar at the bottom
   $('#tabs').hidden = hide;
   $('#tabs').innerHTML = [['queue', 'calendar'], ['new', 'plus'], ['settings', 'settings']]
     .map(([k, i]) => `<button class="${P.tab === k ? 'on' : ''} ${k === 'new' ? 'mid' : ''}" data-tab="${k}"><i>${ico(i)}</i>${esc(k === 'new' && P.d ? t('continueShort') : t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
@@ -1156,58 +1167,321 @@ function dragStrip(strip, onMove) {
 }
 function renderPhotos() {
   const d = P.d;
+  if (d && d.photos.length) { renderCompose(); return; }
   const pickers = `<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fLib" accept="image/*" multiple hidden>`;
-  if (!d || !d.photos.length) {
-    setTop(`<span class="ttl">${esc(t('newPost'))}</span>`);
-    $('#main').innerHTML = `${pickers}<div class="pick">${P.prog ? progHtml() : pickInfo()}</div>`;
-    document.querySelectorAll('.pk-rec [data-post]').forEach(b => b.onclick = () => openPost((P.queue.posts || []).find(p => p.id === b.dataset.post)));
-    if (!P.prog) setAct(`<button class="big" id="bLib">${esc(t('fromLibrary'))}</button><button class="big primary" id="bCam">${esc(t('takePhoto'))}</button>`, 'col');
-    bindPickers(); return;
-  }
+  setTop(`<span class="ttl">${esc(t('newPost'))}</span>`);
+  $('#main').innerHTML = `${pickers}<div class="pick">${P.prog ? progHtml() : pickInfo()}</div>`;
+  document.querySelectorAll('.pk-rec [data-post]').forEach(b => b.onclick = () => openPost((P.queue.posts || []).find(p => p.id === b.dataset.post)));
+  if (!P.prog) setAct(`<button class="big" id="bLib">${esc(t('fromLibrary'))}</button><button class="big primary" id="bCam">${esc(t('takePhoto'))}</button>`, 'col');
+  bindPickers();
+}
+
+/* ---------- New post on ONE screen: the photo big on top, the strip, then Χρώματα · Κοπή · Κείμενο · Έλεγχος ---------- */
+const COL_K = ['bright', 'contrast', 'warmth', 'sat', 'sharp'];
+const COL_I = { bright: 'tBright', contrast: 'tContrast', warmth: 'tWarmth', sat: 'tSat', sharp: 'tSharp' };
+const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+/* «✦ Αυτόματα»: brightness, contrast, warmth, colour and sharpness worked out for this photo (shown on the sliders) */
+function setAuto(ph, on) {
+  if (on) {
+    const k = Math.min(1, 220 / Math.max(ph.prev.width, ph.prev.height));
+    const data = smallData(ph.prev, Math.max(1, Math.round(ph.prev.width * k)), Math.max(1, Math.round(ph.prev.height * k)));
+    if (!ph.adj.auto) ph.adj.auto = I.analyseAuto(data);
+    Object.assign(ph.adj, I.autoValues(data, ph.adj.auto)); ph.adj.autoV = true;
+  } else { COL_K.forEach(k => { ph.adj[k] = 0; }); ph.adj.autoV = false; }
+}
+/* the photo in full quality for the whole-screen view (made only when it is shown) */
+function fullUrl(ph) {
+  const w = Math.min(1600, ph.w || 1600), c = canvasOf(w, Math.round(w / I.aspectRatio(ph.crop.aspect)));
+  drawTo(c, ph, true, 0, false); return c.toDataURL('image/jpeg', 0.88);
+}
+function renderCompose() {
+  const d = P.d, main = $('#main');
   P.cur = clamp(P.cur, 0, d.photos.length - 1);
   const ph = d.photos[P.cur];
-  setTop(stepsTop(t('newPost'), 1, 2));
-  setAct(`<button class="big" id="bBack">${esc(t('back'))}</button><button class="big primary" id="bNext">${esc(t('nextText'))}</button>`);
-  const dups = d.photos.map((p, i) => p.dupe ? { i, ...p.dupe } : null).filter(Boolean);
-  $('#main').innerHTML = `${pickers}
-    <div class="photo" id="bigPhoto"><canvas id="cvBig"></canvas><span class="n">${P.cur + 1} / ${d.photos.length}</span><span class="tip">${esc(t('tapEdit'))}</span><button class="vw-open" id="bZoom" aria-label="zoom">⤢</button></div>
-    <div class="strip" id="strip">${d.photos.map((p, i) => `<button class="th ${i === P.cur ? 'on' : ''} ${p.dupe ? 'dup' : ''}" data-i="${i}" style="background-image:url(${thumbUrl(p, 124)})"><span class="n">${i + 1}</span></button>`).join('')}
-      ${P.prog ? '' : '<button class="add" id="bAdd">＋</button>'}</div>
-    <div class="btns"><button class="big" id="bEdit">${esc(t('edit'))}</button><button class="big" id="bL" ${P.cur === 0 ? 'disabled' : ''} aria-label="${esc(t('moveLTip'))}">${t('moveL')}</button><button class="big" id="bR" ${P.cur === d.photos.length - 1 ? 'disabled' : ''} aria-label="${esc(t('moveRTip'))}">${t('moveR')}</button><button class="big" id="bDel" aria-label="${esc(t('delTip'))}">${t('del')}</button></div>
-    ${d.photos.length > 1 ? `<div class="hint" style="margin-top:-6px">${esc(t('dragHint'))}</div>` : ''}
-    ${P.prog ? progHtml() : ''}
-    <div class="seg">${Object.keys(I.ASPECTS).map(a => `<button class="${d.aspect === a ? 'on' : ''}" data-aspect="${a}">${a}</button>`).join('')}</div>
-    ${dups.map(x => `<div class="warnbox">${esc(t('dupWarn', x.i + 1, x.l, x.d ? fmtTime(x.d) : ''))}</div>`).join('')}
-    <button class="link" id="bDiscard" style="color:var(--bad);font-size:15px">${esc(t('discard'))}</button>`;
-  const cv = $('#cvBig'), bw = $('#bigPhoto').clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = Math.round(bw * dpr); cv.height = Math.round(bw * dpr / I.aspectRatio(d.aspect));
-  drawTo(cv, ph, true);
+  const tab = d.tab = ['colours', 'crop', 'text', 'check'].includes(d.tab) ? d.tab : 'colours';
+  if (tab === 'colours' || tab === 'crop') ph.seen = true;
+  const n = d.photos.length, seenN = d.photos.filter(p => p.seen).length, hasCap = !!String(d.caption || '').trim();
+  const cropping = tab === 'crop', nextIso = nextSlotIso();
+  const whenIso = d.manual ? (d.time || nextIso) : nextIso;
+  const plats = [d.platforms.ig ? 'Instagram' : '', d.platforms.fb ? 'Facebook' : ''].filter(Boolean).join(' + ');
+  main.classList.add('full');
+  setTop(`<span class="ttl">${esc(t('newPost'))}</span><span class="sp"></span><button class="iconb" id="cDel" title="${esc(t('delPhoto'))}" aria-label="${esc(t('delPhoto'))}">${ico('trash')}</button>`);
+  setAct(`<button class="big" id="bBack">${esc(t('back'))}</button>${tab === 'check'
+    ? (P.busy.q ? '' : `<button class="big primary twol" id="bQ"><span class="m">${esc(t('toQueue'))}</span><small class="sub">${esc([whenIso ? fmtTime(whenIso) : '', plats].filter(Boolean).join(' · '))}</small></button>`)
+    : `<button class="big primary" id="bCheck">${esc(t('checkGo'))}</button>`}`);
+  const mark = { colours: seenN === n ? '✓' : '', crop: '', text: hasCap ? '✓' : '!', check: '' };
+  const tabs = `<div class="ctabs">${[['colours', t('colours')], ['crop', t('crop')], ['text', t('text')], ['check', t('checkTab')]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-ctab="${k}">${esc(l)}${mark[k] ? `<s class="${mark[k] === '!' ? 'w' : ''}">${mark[k]}</s>` : ''}</button>`).join('')}</div>`;
+  const strip = `<div class="strip cstrip" id="strip">${d.photos.map((p, i) => `<button class="th ${i === P.cur ? 'on' : ''} ${p.dupe ? 'dup' : ''}" data-i="${i}" style="background-image:url(${thumbUrl(p, 96)})">${p.seen ? '<i class="sn">✓</i>' : ''}</button>`).join('')}${P.prog ? '' : '<button class="add" id="bAdd" aria-label="+">＋</button>'}<span class="sp"></span>${tab === 'colours' || cropping ? `<button class="pill ${ph.adj.autoV ? 'ok' : 'n'} autoc" id="cAuto">${esc(ph.adj.autoV ? t('autoOn') : t('autoOffChip'))}</button>` : ''}</div>`;
+  let panel = '';
+  if (tab === 'colours') {
+    const ck = COL_K.includes(P.ctool) ? P.ctool : 'bright', v = ph.adj[ck] || 0;
+    panel = `<div class="tools">${COL_K.map(k => `<button class="tl ${ck === k ? 'on' : ''} ${ph.adj[k] ? 'ch' : ''}" data-tool="${k}">${ico(COL_I[k])}<span>${esc(t('toolS')[k])}</span></button>`).join('')}<button class="tl all" id="cAll">${ico('tAll')}<span>${esc(t('toAll'))}</span></button></div>
+      <div class="sl1"><b>${esc(t(ck))}</b><input type="range" data-k="${ck}" min="${ck === 'sharp' ? 0 : -100}" max="100" step="1" value="${v}"><span class="v" id="v_${ck}">${ck === 'sharp' ? v : sign(v)}</span><button class="link z0" id="cZero">↺ 0</button></div>`;
+  } else if (cropping) {
+    const cz = P.cropTool === 'zoom' ? 'zoom' : 'straighten';
+    const val = cz === 'zoom' ? (ph.crop.zoom || 1) : (ph.crop.angle || 0);
+    panel = `<div class="seg">${Object.keys(I.ASPECTS).map(a => `<button class="${d.aspect === a ? 'on' : ''}" data-aspect="${a}">${a}</button>`).join('')}</div>
+      <div class="tools">${[['straighten', 'tStraight', t('straighten')], ['zoom', 'tZoom', t('zoom')]].map(([k, i, l]) => `<button class="tl ${cz === k ? 'on' : ''}" data-ctool="${k}">${ico(i)}<span>${esc(l)}</span></button>`).join('')}
+        <button class="tl" id="cRot">${ico('tRot')}<span>↻ 90°</span></button><button class="tl" id="cCentre">${ico('tCentre')}<span>${esc(t('centre').replace(/^⊕\s*/, ''))}</span></button><button class="tl all" id="sameCrop">${ico('tAll')}<span>${esc(t('toAll'))}</span></button></div>
+      <div class="sl1"><b>${esc(t(cz))}</b><input type="range" data-k="${cz}" min="${cz === 'zoom' ? 1 : -15}" max="${cz === 'zoom' ? 4 : 15}" step="${cz === 'zoom' ? 0.01 : 0.1}" value="${val}"><span class="v" id="v_${cz}">${cz === 'zoom' ? val.toFixed(2) + '×' : val.toFixed(1) + '°'}</span><span></span></div>`;
+  } else if (tab === 'text') {
+    const found = TX.glossaryMatches(d.note, P.shared?.glossary || []);
+    const nAlt = d.photos.slice(0, 10).filter((_, i) => d.alts[i]).length;
+    const nr = (P.rules || []).length;
+    panel = `<label class="lbl">${esc(t('note'))}</label>
+      <input type="text" id="note" value="${esc(d.note)}" placeholder="${esc(t('notePh'))}" enterkeyhint="go">
+      <div class="gl" id="gl">${found.length ? glossHtml(d) : ''}</div>
+      <div class="row"><button class="big" id="bAi" ${P.busy.ai ? 'disabled' : ''}>${esc(P.busy.ai ? t('writing') : t('write'))}</button><button class="tog ${d.bilingual ? 'on' : ''}" id="bEl">${d.bilingual ? '✓ ' : ''}ΕΛ</button></div>
+      ${d.title || d.client ? `<div class="field titlebox" id="tBox"><span style="display:flex;flex-direction:column;flex:1;min-width:0">${d.client ? `<span class="gc">${esc(d.client)}</span>` : ''}<b>${esc(d.title || '—')}</b></span><span class="pen">✎</span></div>` : ''}
+      <div class="row lblrow"><label class="lbl">${esc(t('caption'))}</label><span class="sp"></span>${nr ? `<button class="link" id="bRules">${esc(t('rulesN', nr))}</button>` : ''}</div>
+      <textarea id="cap" rows="7">${esc(d.caption)}</textarea>
+      ${d.bilingual ? `<label class="lbl">${esc(t('greek'))}</label><textarea id="capEl" class="el" rows="2">${esc(d.captionEl)}</textarea>` : ''}
+      ${hasCap ? `<div class="fixbox"><div class="fq">${esc(t('fixQ'))}</div>
+        <div class="row"><input type="text" id="fixIn" placeholder="${esc(t('fixPh'))}" enterkeyhint="send" value="${esc(P.fixText || '')}"><button class="iconb send" id="fixGo" ${P.busy.fix ? 'disabled' : ''} aria-label="➤">${P.busy.fix ? '…' : '➤'}</button></div>
+        ${P.busy.fix ? `<div class="hint">${esc(t('fixing'))}</div>` : `<div class="sug">${t('fixSug').map(x => `<button class="pill n" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+        <button class="rem ${P.fixRem ? 'on' : ''}" id="fixRem"><i>✓</i>${esc(t('fixRemember'))}</button></div>` : ''}
+      <label class="lbl">${esc(t('tags'))}</label>
+      <textarea id="tags" class="tags" rows="2">${esc(d.hashtags)}</textarea>
+      <div class="hint">+ ${esc(shopTags())}${d.private ? ` <b class="privtag">${TX.PRIVATE_TAG}</b>` : ''}</div>
+      <details class="alts"><summary>${esc(t('altTitle', `${nAlt}/${Math.min(10, n)}`))}</summary>${d.photos.slice(0, 10).map((_, i) => `<textarea data-alt="${i}" rows="2">${esc(d.alts[i] || '')}</textarea>`).join('')}</details>
+      <div style="height:6px"></div>`;
+  } else {
+    const dups = d.photos.map((p, i) => p.dupe ? { i, ...p.dupe } : null).filter(Boolean);
+    const row = (ok, label, link, go) => `<button class="ckrow" data-go="${go}"><i class="${ok ? '' : 'w'}">${ok ? '✓' : '!'}</i><span>${esc(label)}</span><small>${esc(link)}</small></button>`;
+    panel = `<div class="card cklist">${row(seenN === n, t('ckSeen', seenN, n), t('ckSee'), 'colours')}${row(true, t('ckCrop', d.aspect), t('ckSee'), 'crop')}${row(hasCap, hasCap ? t('ckCap') : t('ckNoCap'), hasCap ? t('ckChange') : t('ckWrite'), 'text')}
+      ${dups.map(x => `<div class="warnbox">${esc(t('dupWarn', x.i + 1, x.l, x.d ? fmtTime(x.d) : ''))}</div>`).join('')}</div>
+      <div class="row"><button class="pill big ${d.platforms.ig ? 'ok' : 'n'}" id="pIg">${d.platforms.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${d.platforms.fb ? 'ok' : 'n'}" id="pFb">${d.platforms.fb ? '✓ ' : ''}Facebook</button><span class="sp"></span><button class="pill acc big" id="pPrev">${esc(t('seeIt'))}</button></div>
+      <div class="row"><button class="pill big priv ${d.private ? 'on' : 'n'}" id="pPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>
+      <div class="seg"><button class="${d.manual ? '' : 'on'}" data-when="auto">${esc(t('nextSlot'))}</button><button class="${d.manual ? 'on' : ''}" data-when="manual">${esc(t('myTime'))}</button></div>
+      ${d.manual ? `<input type="datetime-local" id="mt" value="${esc(localInput(d.time || nextIso))}">` : `<div class="field row"><span class="hint" style="font-size:15px">${esc(t('when'))}</span><span class="sp"></span><b>${esc(fmtTime(nextIso))}</b></div>`}
+      ${P.busy.q ? progHtml() : ''}
+      <button class="link" id="bDiscard" style="color:var(--bad);font-size:15px">${esc(t('discard'))}</button><div style="height:6px"></div>`;
+  }
+  const pickers = `<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fLib" accept="image/*" multiple hidden>`;
+  main.innerHTML = `${pickers}<div class="cmp t-${tab}"><div class="cph" id="stage"><canvas id="cvEd"></canvas><span class="n">${P.cur + 1} / ${n}</span>
+      ${tab === 'text' || tab === 'check' ? '' : `<span class="tip">${esc(cropping ? t('cropMove') : t('tapFull'))}</span>`}
+      ${cropping && n > 1 ? `<button class="ear l" id="ePrev" ${P.cur === 0 ? 'disabled' : ''} aria-label="‹">‹</button><button class="ear r" id="eNext" ${P.cur === n - 1 ? 'disabled' : ''} aria-label="›">›</button>` : ''}</div>
+    <div class="clow">${strip}${tabs}${P.prog ? progHtml() : ''}<div class="cpanel" id="cpanel">${panel}</div></div></div>`;
+  renderTabs();
+  bindCompose(ph);
+}
+function glossHtml(d) {
+  const f = TX.glossaryMatches($('#note') ? $('#note').value : d.note, P.shared?.glossary || []);
+  return f.length ? `<span>${esc(t('gloss'))}</span>${f.map(x => `<span class="t">${esc(x.mine)} → ${esc([x.en, d.bilingual ? x.el : ''].filter(Boolean).join(' · '))}</span>`).join('')}` : '';
+}
+function bindCompose(ph) {
+  const d = P.d, tab = d.tab, cropping = tab === 'crop';
+  const cv = $('#cvEd'), stage = $('#stage');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const margin = cropping ? 0.08 : 0, ar = I.aspectRatio(d.aspect), k = 1 + 2 * margin;
+  const sw = stage.clientWidth - 4, sh = stage.clientHeight - 4;
+  const cw = Math.max(40, Math.min(sw / k, (sh / k) * ar)), chh = cw / ar;
+  cv.style.width = Math.round(cw * k) + 'px'; cv.style.height = Math.round(chh * k) + 'px';
+  cv.width = Math.round(cw * k * dpr); cv.height = Math.round(chh * k * dpr);
+  let before = false, raf = 0;
+  const draw = quick => { drawTo(cv, ph, !before, margin, quick); if (cropping) overlay(cv, margin, !!P.gesture?.rot); };
+  const later = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; draw(true); }); };
+  draw();
+  const goPhoto = i => { if (i < 0 || i >= d.photos.length || i === P.cur) return; saveDraft(); P.cur = i; render(); };
+  const showAll = () => viewPhotos(d.photos.map(p => () => fullUrl(p)), P.cur, { onClose: i => { if (P.d && i !== P.cur) { P.cur = i; render(); } } });
   bindPickers();
-  $('#bBack').onclick = () => { P.tab = 'queue'; render(); };
-  $('#bNext').onclick = () => { d.step = 'text'; saveDraft(); render(); $('#main').scrollTop = 0; };
-  $('#bigPhoto').onclick = $('#bEdit').onclick = () => { if (Date.now() - (P.swiped || 0) < 400) return; P.edit = P.cur; P.etab = 'colours'; render(); };
-  // swipe ← → on the big photo = the next / previous one (a tap still opens the editing)
-  { const bp = $('#bigPhoto'); let s0 = null;
-    bp.addEventListener('touchstart', ev => { s0 = ev.touches.length === 1 && ev.touches[0].clientX > 28 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
-    bp.addEventListener('touchend', ev => {
-      if (!s0) return; const tc = ev.changedTouches[0], dx = tc.clientX - s0.x, dy = tc.clientY - s0.y, st0 = s0; s0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st0.t < 800) {
-        const n = clamp(P.cur + (dx < 0 ? 1 : -1), 0, d.photos.length - 1); P.swiped = Date.now();
-        if (n !== P.cur) { P.cur = n; render(); }
-      }
-    }); }
-  document.querySelectorAll('.th[data-i]').forEach(b => b.onclick = () => { if (Date.now() - (P.dragged || 0) < 400) return; P.cur = +b.dataset.i; render(); });
-  document.querySelectorAll('[data-aspect]').forEach(b => b.onclick = () => {
+  $('#bBack').onclick = () => { saveDraft(); P.tab = 'queue'; P.qList = 'wait'; render(); };
+  if ($('#bCheck')) $('#bCheck').onclick = () => { d.tab = 'check'; saveDraft(); render(); };
+  if ($('#bQ')) $('#bQ').onclick = sendToQueue;
+  $('#cDel').onclick = () => deletePhoto(P.cur);
+  document.querySelectorAll('[data-ctab]').forEach(b => b.onclick = () => { d.tab = b.dataset.ctab; saveDraft(); render(); $('#cpanel').scrollTop = 0; });
+  document.querySelectorAll('.cstrip .th[data-i]').forEach(b => b.onclick = () => { if (Date.now() - (P.dragged || 0) < 400) return; goPhoto(+b.dataset.i); });
+  { const on = $('.cstrip .th.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+  dragStrip($('#strip'));
+  if ($('#ePrev')) $('#ePrev').onclick = () => goPhoto(P.cur - 1);
+  if ($('#eNext')) $('#eNext').onclick = () => goPhoto(P.cur + 1);
+  if ($('#cAuto')) $('#cAuto').onclick = () => {
+    const b4 = { ...ph.adj }, on = !ph.adj.autoV;
+    setAuto(ph, on); saveDraft(); render();
+    toast(on ? t('autoDone') : t('autoRemoved'), { undo: () => { ph.adj = b4; saveDraft(); render(); } });
+  };
+  // colours: one tool at a time, one slider
+  document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => { P.ctool = b.dataset.tool; render(); });
+  document.querySelectorAll('[data-ctool]').forEach(b => b.onclick = () => { P.cropTool = b.dataset.ctool; render(); });
+  if ($('#cZero')) $('#cZero').onclick = () => { const ck = COL_K.includes(P.ctool) ? P.ctool : 'bright'; ph.adj[ck] = 0; saveDraft(); render(); };
+  if ($('#cAll')) $('#cAll').onclick = () => {
+    const b4 = d.photos.map(p => ({ ...p.adj }));
+    d.photos.forEach(p => { if (p === ph) return; COL_K.forEach(k2 => { p.adj[k2] = ph.adj[k2]; }); p.adj.autoV = ph.adj.autoV; });
+    saveDraft(); render(); toast('✓ ' + t('toAllDone'), { undo: () => { d.photos.forEach((p, i) => { p.adj = b4[i]; }); saveDraft(); render(); } });
+  };
+  document.querySelectorAll('.cpanel input[type=range][data-k]').forEach(inp => {
+    inp.oninput = () => {
+      const k2 = inp.dataset.k, v = +inp.value;
+      if (k2 === 'straighten') { ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, angle: Math.round(v * 10) / 10 }); $('#v_straighten').textContent = v.toFixed(1) + '°'; P.gesture = { rot: true }; }
+      else if (k2 === 'zoom') { ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, zoom: v }); $('#v_zoom').textContent = v.toFixed(2) + '×'; }
+      else { ph.adj[k2] = v; $('#v_' + k2).textContent = k2 === 'sharp' ? v : sign(v); }
+      later();
+    };
+    inp.onchange = () => { P.gesture = null; saveDraft(); render(); };
+  });
+  // crop
+  if ($('#cRot')) $('#cRot').onclick = () => rotate90(ph);
+  if ($('#cCentre')) $('#cCentre').onclick = () => { ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, cx: 0.5, cy: 0.5 }); saveDraft(); draw(); };
+  if ($('#sameCrop')) $('#sameCrop').onclick = () => {
+    const b4 = d.photos.map(p => p.crop);
+    d.photos.forEach(p => { if (p !== ph) p.crop = I.clampCrop(p.w, p.h, { ...ph.crop }); }); saveDraft();
+    toast('✓ ' + t('sameCrop'), { undo: () => { d.photos.forEach((p, i) => { p.crop = b4[i]; }); saveDraft(); render(); } });
+  };
+  document.querySelectorAll('.cpanel [data-aspect]').forEach(b => b.onclick = () => {
     d.aspect = b.dataset.aspect; d.photos.forEach(p => { p.crop = I.clampCrop(p.w, p.h, { ...p.crop, aspect: d.aspect }); }); saveDraft(); render();
   });
-  $('#bL').onclick = () => movePhoto(P.cur, P.cur - 1); $('#bR').onclick = () => movePhoto(P.cur, P.cur + 1);
-  $('#bDel').onclick = () => deletePhoto(P.cur);
-  $('#bZoom').onclick = ev => { ev.stopPropagation(); zoomPhoto(ph); };
-  $('#bigPhoto').addEventListener('touchstart', ev => { if (ev.touches.length >= 2) { ev.preventDefault(); zoomPhoto(ph); } }, { passive: false });
-  dragStrip($('#strip'));
-  $('#bDiscard').onclick = () => openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('discardQ'))}</div>
-    <button class="big danger" id="yesD">${esc(t('yesDiscard'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
-    $('#yesD').onclick = async () => { closeSheet(); await discardDraft(); render(); };
+  // text
+  if (tab === 'text') {
+    const bind = (id, k2) => { const el = $(id); if (el) el.oninput = () => { d[k2] = el.value; saveDraft(); }; };
+    bind('#cap', 'caption'); bind('#capEl', 'captionEl'); bind('#tags', 'hashtags');
+    $('#note').oninput = () => { d.note = $('#note').value; $('#gl').innerHTML = glossHtml(d); saveDraft(); };
+    $('#note').onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); $('#note').blur(); writeCaption(); } };
+    document.querySelectorAll('[data-alt]').forEach(a => a.oninput = () => { d.alts[+a.dataset.alt] = a.value; saveDraft(); });
+    $('#bAi').onclick = writeCaption;
+    $('#bEl').onclick = () => { d.bilingual = !d.bilingual; saveDraft(); render(); };
+    if ($('#tBox')) $('#tBox').onclick = editTitle;
+    if ($('#bRules')) $('#bRules').onclick = openRules;
+    if ($('#fixIn')) {
+      const go = () => fixCaption($('#fixIn').value, !!P.fixRem);
+      $('#fixIn').oninput = () => { P.fixText = $('#fixIn').value; };
+      $('#fixIn').onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } };
+      $('#fixGo').onclick = go;
+      document.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { P.fixText = b.dataset.sug; $('#fixIn').value = P.fixText; });
+      $('#fixRem').onclick = () => { P.fixRem = !P.fixRem; $('#fixRem').classList.toggle('on', P.fixRem); };
+    }
+  }
+  // check
+  if (tab === 'check') {
+    document.querySelectorAll('.ckrow[data-go]').forEach(b => b.onclick = () => {
+      d.tab = b.dataset.go;
+      if (d.tab === 'colours') { const u = d.photos.findIndex(p => !p.seen); if (u >= 0) P.cur = u; }
+      saveDraft(); render();
+    });
+    $('#pIg').onclick = () => { d.platforms.ig = !d.platforms.ig; saveDraft(); render(); };
+    $('#pFb').onclick = () => { d.platforms.fb = !d.platforms.fb; saveDraft(); render(); };
+    $('#pPrev').onclick = preview;
+    $('#pPriv').onclick = () => { d.private = !d.private; saveDraft(); render(); };
+    document.querySelectorAll('[data-when]').forEach(b => b.onclick = () => { d.manual = b.dataset.when === 'manual'; if (d.manual && !d.time) d.time = nextSlotIso(); saveDraft(); render(); });
+    if ($('#mt')) $('#mt').onchange = () => { const v = new Date($('#mt').value); if (!isNaN(v)) { d.time = v.toISOString(); saveDraft(); render(); } if (v <= new Date()) toast(t('pastTime'), { bad: true }); };
+    $('#bDiscard').onclick = () => openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('discardQ'))}</div>
+      <button class="big danger" id="yesD">${esc(t('yesDiscard'))}</button><button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
+      $('#yesD').onclick = async () => { closeSheet(); await discardDraft(); render(); };
+    });
+  }
+  // fingers on the photo
+  const pts = new Map();
+  let g0 = null, holdT = 0, sw0 = null;
+  const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(b.x - a.x, b.y - a.y), a: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  const start = () => {
+    const c = ph.crop;
+    g0 = { cx: c.cx, cy: c.cy, zoom: c.zoom || 1, angle: c.angle || 0, n: pts.size };
+    if (pts.size === 1) { const p = [...pts.values()][0]; g0.x = p.x; g0.y = p.y; }
+    if (pts.size >= 2) Object.assign(g0, two());
+  };
+  stage.onpointerdown = ev => {
+    if (ev.target.closest('.ear')) return;
+    try { stage.setPointerCapture(ev.pointerId); } catch { /* not capturable: fine */ }
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (!cropping) {
+      if (pts.size >= 2) { clearTimeout(holdT); sw0 = null; if (before) { before = false; draw(); } pts.clear(); showAll(); return; }   // two fingers = the whole screen with zoom
+      sw0 = ev.clientX > 28 ? { x: ev.clientX, y: ev.clientY, t: Date.now() } : null;
+      holdT = setTimeout(() => { if (sw0 && sw0.moved) return; before = true; draw(true); }, 300); return;
+    }
+    start();
+  };
+  stage.onpointermove = ev => {
+    if (!pts.has(ev.pointerId)) return;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (!cropping) {
+      if (sw0 && !before && Math.hypot(ev.clientX - sw0.x, ev.clientY - sw0.y) > 12) { sw0.moved = true; clearTimeout(holdT); cv.style.transform = `translateX(${Math.round(ev.clientX - sw0.x)}px)`; }
+      return;
+    }
+    if (!g0) return;
+    const r0 = I.cropRect(ph.w, ph.h, ph.crop);
+    const perPx = r0.w / (cv.clientWidth / (1 + 2 * margin));
+    if (pts.size === 1 && g0.n === 1) {
+      const p = [...pts.values()][0];
+      ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, cx: g0.cx - (p.x - g0.x) * perPx / ph.w, cy: g0.cy - (p.y - g0.y) * perPx / ph.h });
+    } else if (pts.size >= 2 && g0.n >= 2) {
+      const nn = two();
+      const zoom = clamp(g0.zoom * nn.d / g0.d, 1, 4);
+      const angle = clamp(Math.round((g0.angle + (nn.a - g0.a) * 180 / Math.PI) * 10) / 10, -15, 15);
+      P.gesture = { rot: Math.abs(angle - g0.angle) > 0.3 };
+      ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, zoom, angle });
+    }
+    later();
+  };
+  const end = ev => {
+    if (!pts.has(ev.pointerId)) return;
+    pts.delete(ev.pointerId); clearTimeout(holdT);
+    if (!cropping) {
+      cv.style.transform = '';
+      if (before) { before = false; sw0 = null; draw(); return; }
+      if (!sw0) return;
+      const dx = ev.clientX - sw0.x, dy = ev.clientY - sw0.y, s0 = sw0; sw0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - s0.t < 900) { goPhoto(P.cur + (dx < 0 ? 1 : -1)); return; }
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - s0.t < 300) showAll();   // a tap = the whole screen
+      return;
+    }
+    if (pts.size) start(); else { g0 = null; P.gesture = null; draw(); saveDraft(); const a = $('[data-k=straighten]'), z = $('[data-k=zoom]');
+      if (a) { a.value = ph.crop.angle || 0; $('#v_straighten').textContent = (ph.crop.angle || 0).toFixed(1) + '°'; }
+      if (z) { z.value = ph.crop.zoom || 1; $('#v_zoom').textContent = (ph.crop.zoom || 1).toFixed(2) + '×'; } }
+  };
+  stage.onpointerup = stage.onpointercancel = end;
+}
+
+/* ---------- the owner's corrections of the caption («Κάτι λάθος;») and the rules the AI keeps ---------- */
+const ruleTexts = () => (P.rules || []).map(r => r.text).filter(Boolean);
+async function fixCaption(fix, remember) {
+  const d = P.d; fix = String(fix || '').trim();
+  if (!d || !fix || P.busy.fix) return;
+  if (!P.cfg.geminiKey) { toast(t('noKey'), { bad: true }); return; }
+  P.busy.fix = true; render();
+  const before = { caption: d.caption, captionEl: d.captionEl, hashtags: d.hashtags, title: d.title };
+  try {
+    const model = await pickModel();
+    const out = TX.parseFix(await gemini(model, TX.fixPrompt(before, fix, { greek: d.bilingual, rules: ruleTexts() }), []));
+    if (!out) throw new Error('empty answer');
+    d.caption = out.caption; if (d.bilingual && out.captionEl) d.captionEl = out.captionEl;
+    if (out.hashtags) d.hashtags = out.hashtags; if (out.title && !d.titleManual) d.title = out.title;
+    saveDraft();
+    let kept = false;
+    if (remember && ready()) { try { await addRule(fix); kept = true; } catch { /* the fix stays; the rule did not reach the cloud */ } }
+    P.fixText = ''; P.fixRem = false; P.busy.fix = false; render();
+    toast(t('fixed', kept), { undo: () => { Object.assign(d, before); saveDraft(); render(); } });
+  } catch (e) {
+    P.busy.fix = false; render();
+    toast(e.status === 429 || /quota|exhausted|rate/i.test(e.message) ? t('aiLimit') : t('aiErr') + e.message, { bad: true });
+  }
+}
+/* rules.json in the queue repo: { list: [{ id, text, at, by }] } – the phone and the computer both read and write it */
+async function updateRules(fn) {
+  for (let i = 0; ; i++) {
+    const old = await getFile(qRepo(), 'rules.json');
+    let m = { list: [] };
+    try { const s2 = await readText(qRepo(), 'rules.json', old); if (s2) m = JSON.parse(s2); } catch { /* broken: start again */ }
+    const list = fn(Array.isArray(m.list) ? m.list : []);
+    const text = JSON.stringify({ list }, null, 2);
+    try {
+      await gh(`/repos/${qRepo()}/contents/rules.json`, { method: 'PUT', body: JSON.stringify({ message: 'SocialPost caption rules (phone)', content: b64e(text), sha: old?.sha }) });
+      P.rules = list; cacheCloud(); return list;
+    } catch (e) { if ((e.status === 409 || e.status === 422) && i < 3) { await pause(800 * (i + 1)); continue; } throw e; }
+  }
+}
+const addRule = text => updateRules(l => l.some(r => r.text.toLowerCase() === text.toLowerCase()) ? l : l.concat({ id: uid('r'), text, at: new Date().toISOString(), by: 'phone' }));
+async function deleteRule(id) {
+  const r = (P.rules || []).find(x => x.id === id); if (!r) return;
+  try {
+    await updateRules(l => l.filter(x => x.id !== id));
+    toast(t('ruleDel'), { undo: () => updateRules(l => l.some(x => x.id === id) ? l : l.concat(r)).then(() => { if (sheetOpen()) openRules(); else render(); }).catch(() => null) });
+  } catch (e) { toast(t('refreshFail') + e.message, { bad: true }); }
+}
+function openRules() {
+  const list = P.rules || [];
+  openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('rulesTitle'))}</div>
+    ${list.length ? `<div class="card rules">${list.map(r => `<div class="rrow"><span>${esc(r.text)}</span><button class="iconb" data-rdel="${esc(r.id)}" aria-label="${esc(t('delTip'))}">${ico('trash')}</button></div>`).join('')}</div>` : `<div class="hint">${esc(t('rulesNone'))}</div>`}
+    <button class="big" data-close>${esc(t('close'))}</button>`, () => {
+    document.querySelectorAll('[data-rdel]').forEach(b => b.onclick = async () => { await deleteRule(b.dataset.rdel); openRules(); });
   });
 }
 /* New post, before any photo: the 3 steps, where it will go (the week of the next free slot) and the last ones that went up */
@@ -1253,148 +1527,6 @@ function progHtml() {
 }
 function updProg() { const el = $('#prog'); if (el) el.outerHTML = progHtml(); else if (P.prog || P.busy.q) render(); }
 
-/* ---------- one photo: colours and crop ---------- */
-function renderEdit() {
-  const d = P.d, ph = d.photos[P.edit], main = $('#main');
-  main.classList.add('full');
-  const full = !!P.efull;
-  $('#app').classList.toggle('efull', full); document.documentElement.classList.toggle('efull', full);
-  setTop(`<span class="ttl">${esc(t('photoN', P.edit + 1, d.photos.length))}</span><span class="sp"></span><button class="iconb rot90" id="eRot" title="${esc(t('rot90Tip'))}">↻ 90°</button>`);
-  setAct(`<button class="big" id="eBack">${esc(full ? t('backShort') : t('backPhotosShort'))}</button><button class="big primary" id="eDone">${esc(t('doneOk'))}</button>`);
-  const st = P.shared?.style;
-  const styleChip = st ? (ph.adj.style ? t('style', st.name) : t('styleOff')) : t('autoOnly');
-  const sl = (k, min, max, step, val, show) => `<div class="sl"><span>${esc(t(k))}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="v" id="v_${k}">${show}</span></div>`;
-  const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
-  const colours = `${['bright', 'contrast', 'warmth', 'sat'].map(k => sl(k, -100, 100, 1, ph.adj[k] || 0, sign(ph.adj[k] || 0))).join('')}${sl('sharp', 0, 100, 1, ph.adj.sharp || 0, ph.adj.sharp || 0)}
-    <div class="btns"><button class="big" id="sameCol">${esc(t('sameColours'))}</button></div>`;
-  const crop = `<div class="seg">${Object.keys(I.ASPECTS).map(a => `<button class="${d.aspect === a ? 'on' : ''}" data-aspect="${a}">${a}</button>`).join('')}</div>
-    ${sl('straighten', -15, 15, 0.1, ph.crop.angle || 0, (ph.crop.angle || 0).toFixed(1) + '°')}${sl('zoom', 1, 4, 0.01, ph.crop.zoom || 1, (ph.crop.zoom || 1).toFixed(2) + '×')}
-    <div class="btns"><button class="big" id="cRot">↻ 90°</button><button class="big" id="cCentre">${esc(t('centre'))}</button><button class="big" id="sameCrop">${esc(t('sameCrop'))}</button></div>`;
-  const many = d.photos.length > 1;
-  const strip = many ? `<div class="strip estrip" id="eStrip">${d.photos.map((p, i) => `<button class="th ${i === P.edit ? 'on' : ''}" data-ei="${i}" style="background-image:url(${thumbUrl(p, 124)})"><span class="n">${i + 1}</span></button>`).join('')}</div>` : '';
-  main.innerHTML = `<div class="edit ${full ? 'isfull' : ''}"><div class="stage" id="stage"><canvas id="cvEd"></canvas><span class="tip">${esc(P.etab === 'crop' ? t('cropTip') : full ? (many ? t('holdBeforeSwipe') : t('holdBefore')) : t('tapBig'))}</span>${P.etab === 'crop' ? '' : '<button class="vw-open" id="eZoom" aria-label="zoom">⤢</button>'}
-      ${many ? `<span class="en">${P.edit + 1} / ${d.photos.length}</span><button class="ear l" id="ePrev" ${P.edit === 0 ? 'disabled' : ''} aria-label="‹">‹</button><button class="ear r" id="eNext" ${P.edit === d.photos.length - 1 ? 'disabled' : ''} aria-label="›">›</button>` : ''}</div>
-    ${full ? '' : strip}
-    <div class="panel ${P.panelLow ? 'low' : ''}"><button class="grab ${full ? 'fgrab' : ''}" id="grab" aria-label="▾">${full ? esc(P.panelLow ? t('showSliders') : t('hideSliders')) : ''}</button>
-      ${full && P.panelLow ? '' : `<div class="seg"><button class="${P.etab === 'colours' ? 'on' : ''}" data-etab="colours">${esc(t('colours'))}</button><button class="${P.etab === 'crop' ? 'on' : ''}" data-etab="crop">${esc(t('crop'))}</button></div>`}
-      ${P.panelLow ? '' : P.etab === 'colours' ? `<div class="row"><button class="pill ${ph.adj.style || !st ? 'ok' : 'n'} big" id="stTog">${esc(styleChip)}</button><span class="sp"></span><button class="pill n big" id="eReset">${esc(t('reset'))}</button></div>${colours}` : crop}
-    </div></div>`;
-  renderTabs();
-  const cv = $('#cvEd'), stage = $('#stage');
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const margin = P.etab === 'crop' ? 0.08 : 0;
-  const ar = I.aspectRatio(d.aspect);
-  if (full) {   // colours: the photo on the whole screen, the see-through sliders over it; crop: between the top and the sliders (the frame must show whole)
-    const cropping = P.etab === 'crop';
-    const tH = cropping ? ($('#top')?.offsetHeight || 70) : 0, pH = cropping ? ($('.edit .panel')?.offsetHeight || 0) : 0;
-    stage.style.paddingTop = tH + 'px'; stage.style.paddingBottom = pH + 'px'; stage.style.boxSizing = 'border-box';
-  }
-  if (full) { const mid = (parseFloat(stage.style.paddingTop) + stage.clientHeight - parseFloat(stage.style.paddingBottom)) / 2; stage.querySelectorAll('.ear').forEach(e => { e.style.top = mid + 'px'; e.style.display = P.panelLow || P.etab === 'crop' ? '' : 'none'; }); }
-  const pad = full ? 0 : 4, sw = stage.clientWidth - pad, sh = stage.clientHeight - (full ? parseFloat(stage.style.paddingTop) + parseFloat(stage.style.paddingBottom) : pad);
-  const k = 1 + 2 * margin;
-  const cw = Math.max(40, Math.min(sw / k, (sh / k) * ar)), chh = cw / ar;   // the crop frame; the margin goes around it
-  cv.style.width = Math.round(cw * k) + 'px'; cv.style.height = Math.round(chh * k) + 'px';
-  cv.width = Math.round(cw * k * dpr); cv.height = Math.round(chh * k * dpr);
-  let before = false, raf = 0;
-  const draw = quick => {
-    drawTo(cv, ph, !before, margin, quick);
-    if (P.etab === 'crop') overlay(cv, margin, !!P.gesture?.rot);
-  };
-  const later = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; draw(true); }); };
-  draw();
-  $('#eDone').onclick = () => { P.edit = null; P.efull = false; saveDraft(); render(); };
-  $('#eBack').onclick = () => { if (P.efull) P.efull = false; else P.edit = null; saveDraft(); render(); };
-  $('#eRot').onclick = () => rotate90(ph);
-  if ($('#cRot')) $('#cRot').onclick = () => rotate90(ph);
-  document.querySelectorAll('[data-ei]').forEach(b => b.onclick = () => goPhoto(+b.dataset.ei));
-  { const on = $('#eStrip .th.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }
-  // the next / previous photo without leaving the editing (the changes of this one are kept)
-  const goPhoto = i => { if (i < 0 || i >= d.photos.length || i === P.edit) return; saveDraft(); P.edit = i; P.cur = i; render(); };
-  if ($('#ePrev')) $('#ePrev').onclick = () => goPhoto(P.edit - 1);
-  if ($('#eNext')) $('#eNext').onclick = () => goPhoto(P.edit + 1);
-  let sw0 = null;
-  if ($('#eZoom')) {
-    $('#eZoom').onclick = () => zoomPhoto(ph);
-    cv.addEventListener('touchstart', ev => { if (P.etab !== 'crop' && ev.touches.length >= 2) { ev.preventDefault(); zoomPhoto(ph); } }, { passive: false });
-  }
-  $('#grab').onclick = () => { P.panelLow = !P.panelLow; render(); };
-  document.querySelectorAll('[data-etab]').forEach(b => b.onclick = () => { P.etab = b.dataset.etab; render(); });
-  document.querySelectorAll('input[type=range][data-k]').forEach(inp => {
-    inp.oninput = () => {
-      const k2 = inp.dataset.k, v = +inp.value;
-      if (k2 === 'straighten') { ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, angle: Math.round(v * 10) / 10 }); $('#v_straighten').textContent = v.toFixed(1) + '°'; P.gesture = { rot: true }; }
-      else if (k2 === 'zoom') { ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, zoom: v }); $('#v_zoom').textContent = v.toFixed(2) + '×'; }
-      else { ph.adj[k2] = v; $('#v_' + k2).textContent = k2 === 'sharp' ? v : sign(v); }
-      later();
-    };
-    inp.onchange = () => { P.gesture = null; draw(); saveDraft(); };
-  });
-  if ($('#stTog')) $('#stTog').onclick = () => { if (!st) return; look(ph, !ph.adj.style); saveDraft(); render(); };
-  if ($('#eReset')) $('#eReset').onclick = () => { ['bright', 'contrast', 'warmth', 'sat', 'sharp'].forEach(k2 => { ph.adj[k2] = 0; }); look(ph, !!(st && st.autoApply !== false)); saveDraft(); render(); };
-  if ($('#sameCol')) $('#sameCol').onclick = () => {
-    d.photos.forEach(p => { if (p === ph) return; ['bright', 'contrast', 'warmth', 'sat', 'sharp'].forEach(k2 => { p.adj[k2] = ph.adj[k2]; }); look(p, !!ph.adj.style); });
-    saveDraft(); toast('✓ ' + t('sameColours'));
-  };
-  if ($('#cCentre')) $('#cCentre').onclick = () => { ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, cx: 0.5, cy: 0.5 }); saveDraft(); draw(); };
-  if ($('#sameCrop')) $('#sameCrop').onclick = () => { d.photos.forEach(p => { if (p !== ph) p.crop = I.clampCrop(p.w, p.h, { ...ph.crop }); }); saveDraft(); toast('✓ ' + t('sameCrop')); };
-  document.querySelectorAll('.panel [data-aspect]').forEach(b => b.onclick = () => {
-    d.aspect = b.dataset.aspect; d.photos.forEach(p => { p.crop = I.clampCrop(p.w, p.h, { ...p.crop, aspect: d.aspect }); }); saveDraft(); render();
-  });
-  // fingers on the photo
-  const pts = new Map();
-  let g0 = null, holdT = 0;
-  const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(b.x - a.x, b.y - a.y), a: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
-  const start = () => {
-    const c = ph.crop;
-    g0 = { cx: c.cx, cy: c.cy, zoom: c.zoom || 1, angle: c.angle || 0, n: pts.size };
-    if (pts.size === 1) { const p = [...pts.values()][0]; g0.x = p.x; g0.y = p.y; }
-    if (pts.size >= 2) Object.assign(g0, two());
-  };
-  cv.onpointerdown = ev => {
-    try { cv.setPointerCapture(ev.pointerId); } catch { /* not capturable: fine */ }
-    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-    if (P.etab === 'colours') {
-      if (pts.size >= 2) { clearTimeout(holdT); sw0 = null; if (before) { before = false; draw(); } zoomPhoto(ph); return; }   // two fingers = zoom, never a swipe
-      sw0 = ev.clientX > 28 ? { x: ev.clientX, y: ev.clientY, t: Date.now() } : null; holdT = setTimeout(() => { if (sw0 && sw0.moved) return; before = true; draw(true); }, 260); return;
-    }
-    start();
-  };
-  cv.onpointermove = ev => {
-    if (!pts.has(ev.pointerId)) return;
-    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-    if (P.etab === 'colours' && sw0 && Math.abs(ev.clientX - sw0.x) > 14 && !before) { sw0.moved = true; clearTimeout(holdT); }
-    if (P.etab !== 'crop' || !g0) return;
-    const r0 = I.cropRect(ph.w, ph.h, ph.crop);
-    const perPx = r0.w / (cv.clientWidth / (1 + 2 * margin));   // photo pixels per screen pixel
-    if (pts.size === 1 && g0.n === 1) {
-      const p = [...pts.values()][0];
-      ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, cx: g0.cx - (p.x - g0.x) * perPx / ph.w, cy: g0.cy - (p.y - g0.y) * perPx / ph.h });
-    } else if (pts.size >= 2 && g0.n >= 2) {
-      const n = two();
-      const zoom = clamp(g0.zoom * n.d / g0.d, 1, 4);
-      const angle = clamp(Math.round((g0.angle + (n.a - g0.a) * 180 / Math.PI) * 10) / 10, -15, 15);
-      P.gesture = { rot: Math.abs(angle - g0.angle) > 0.3 };
-      ph.crop = I.clampCrop(ph.w, ph.h, { ...ph.crop, zoom, angle });
-    }
-    later();
-  };
-  const end = ev => {
-    pts.delete(ev.pointerId); clearTimeout(holdT);
-    if (P.etab === 'colours' && sw0 && !before) {   // swipe ← → on the photo = the next / previous one
-      const dx = ev.clientX - sw0.x, dy = ev.clientY - sw0.y; const s0 = sw0; sw0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - s0.t < 800) { goPhoto(P.edit + (dx < 0 ? 1 : -1)); return; }
-      // a tap: the photo big on the whole screen (sliders over it); on the whole screen a tap hides / shows them
-      if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - s0.t < 260) { if (P.efull) P.panelLow = !P.panelLow; else { P.efull = true; P.panelLow = false; } render(); return; }
-    }
-    if (before) { before = false; draw(); }
-    if (P.etab === 'crop') {
-      if (pts.size) start(); else { g0 = null; P.gesture = null; draw(); saveDraft(); const a = $('[data-k=straighten]'), z = $('[data-k=zoom]');
-        if (a) { a.value = ph.crop.angle || 0; $('#v_straighten').textContent = (ph.crop.angle || 0).toFixed(1) + '°'; }
-        if (z) { z.value = ph.crop.zoom || 1; $('#v_zoom').textContent = (ph.crop.zoom || 1).toFixed(2) + '×'; } }
-    }
-  };
-  cv.onpointerup = cv.onpointercancel = end;
-}
 /* ↻ 90°: the photo itself is turned (working copy + the kept one); the original file is turned the same way when posted */
 function rotCanvas(src, w, h, deg) {
   const q = ((deg % 360) + 360) % 360, side = q === 90 || q === 270;
@@ -1433,52 +1565,6 @@ function overlay(cv, m, fine) {
   x.restore();
 }
 
-/* ---------- new post: text and queue ---------- */
-function renderText() {
-  const d = P.d;
-  setTop(stepsTop(t('text'), 2, 2));
-  const found = TX.glossaryMatches(d.note, P.shared?.glossary || []);
-  const glossHtml = () => { const f = TX.glossaryMatches($('#note') ? $('#note').value : d.note, P.shared?.glossary || []); return f.length ? `<span>${esc(t('gloss'))}</span>${f.map(x => `<span class="t">${esc(x.mine)} → ${esc([x.en, d.bilingual ? x.el : ''].filter(Boolean).join(' · '))}</span>`).join('')}` : ''; };
-  const nextIso = nextSlotIso();
-  const tagsHint = shopTags();
-  const nAlt = d.photos.slice(0, 10).filter((_, i) => d.alts[i]).length;
-  $('#main').innerHTML = `
-    <label class="lbl">${esc(t('note'))}</label>
-    <input type="text" id="note" value="${esc(d.note)}" placeholder="${esc(t('notePh'))}" enterkeyhint="go">
-    <div class="gl" id="gl">${found.length ? glossHtml() : ''}</div>
-    <div class="row"><button class="big" id="bAi" ${P.busy.ai ? 'disabled' : ''}>${esc(P.busy.ai ? t('writing') : t('write'))}</button><button class="tog ${d.bilingual ? 'on' : ''}" id="bEl">${d.bilingual ? '✓ ' : ''}ΕΛ</button></div>
-    ${d.title || d.client ? `<div class="field titlebox" id="tBox"><span style="display:flex;flex-direction:column;flex:1;min-width:0">${d.client ? `<span class="gc">${esc(d.client)}</span>` : ''}<b>${esc(d.title || '—')}</b></span><span class="pen">✎</span></div>` : ''}
-    <label class="lbl">${esc(t('caption'))}</label>
-    <textarea id="cap" rows="9">${esc(d.caption)}</textarea>
-    ${d.bilingual ? `<label class="lbl">${esc(t('greek'))}</label><textarea id="capEl" class="el" rows="2">${esc(d.captionEl)}</textarea>` : ''}
-    <label class="lbl">${esc(t('tags'))}</label>
-    <textarea id="tags" class="tags" rows="2">${esc(d.hashtags)}</textarea>
-    <div class="hint">+ ${esc(tagsHint)}${d.private ? ` <b class="privtag">${TX.PRIVATE_TAG}</b>` : ''}</div>
-    <details class="alts"><summary>${esc(t('altTitle', `${nAlt}/${Math.min(10, d.photos.length)}`))}</summary>${d.photos.slice(0, 10).map((_, i) => `<textarea data-alt="${i}" rows="2">${esc(d.alts[i] || '')}</textarea>`).join('')}</details>
-    <div class="row"><button class="pill big ${d.platforms.ig ? 'ok' : 'n'}" id="pIg">${d.platforms.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${d.platforms.fb ? 'ok' : 'n'}" id="pFb">${d.platforms.fb ? '✓ ' : ''}Facebook</button><span class="sp"></span><button class="pill acc big" id="pPrev">${esc(t('seeIt'))}</button></div>
-    <div class="row"><button class="pill big priv ${d.private ? 'on' : 'n'}" id="pPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>
-    <div class="seg"><button class="${d.manual ? '' : 'on'}" data-when="auto">${esc(t('nextSlot'))}</button><button class="${d.manual ? 'on' : ''}" data-when="manual">${esc(t('myTime'))}</button></div>
-    ${d.manual ? `<input type="datetime-local" id="mt" value="${esc(localInput(d.time || nextIso))}">` : `<div class="field row"><span class="hint" style="font-size:15px">${esc(t('when'))}</span><span class="sp"></span><b>${esc(fmtTime(nextIso))}</b></div>`}
-    ${P.busy.q ? progHtml() : ''}
-    <div style="height:10px"></div>`;
-  setAct(`<button class="big" id="tBack">${esc(t('backShort'))}</button>${P.busy.q ? '' : `<button class="big primary" id="bQ">${esc(t('toQueue'))}</button>`}`);
-  const bind = (id, k) => { const el = $(id); if (el) el.oninput = () => { d[k] = el.value; saveDraft(); }; };
-  bind('#cap', 'caption'); bind('#capEl', 'captionEl'); bind('#tags', 'hashtags');
-  $('#note').oninput = () => { d.note = $('#note').value; $('#gl').innerHTML = glossHtml(); saveDraft(); };
-  $('#note').onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); $('#note').blur(); writeCaption(); } };
-  document.querySelectorAll('[data-alt]').forEach(a => a.oninput = () => { d.alts[+a.dataset.alt] = a.value; saveDraft(); });
-  $('#tBack').onclick = () => { d.step = 'photos'; saveDraft(); render(); };
-  $('#bAi').onclick = writeCaption;
-  $('#bEl').onclick = () => { d.bilingual = !d.bilingual; saveDraft(); render(); };
-  if ($('#tBox')) $('#tBox').onclick = editTitle;
-  $('#pIg').onclick = () => { d.platforms.ig = !d.platforms.ig; saveDraft(); render(); };
-  $('#pFb').onclick = () => { d.platforms.fb = !d.platforms.fb; saveDraft(); render(); };
-  $('#pPrev').onclick = preview;
-  $('#pPriv').onclick = () => { d.private = !d.private; saveDraft(); render(); };
-  document.querySelectorAll('[data-when]').forEach(b => b.onclick = () => { d.manual = b.dataset.when === 'manual'; if (d.manual && !d.time) d.time = nextIso; saveDraft(); render(); });
-  if ($('#mt')) $('#mt').onchange = () => { const v = new Date($('#mt').value); if (!isNaN(v)) { d.time = v.toISOString(); saveDraft(); } if (v <= new Date()) toast(t('pastTime'), { bad: true }); };
-  if ($('#bQ')) $('#bQ').onclick = sendToQueue;
-}
 function localInput(iso) { const d = new Date(iso || Date.now()); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
 function editTitle() {
   const d = P.d;
@@ -1743,8 +1829,10 @@ function renderSettings() {
   if (pg === 'gem') {
     main.innerHTML = `<div class="set">${head('setGem')}
       <label class="lbl">${esc(t('gemKey'))}</label><input type="password" id="sGem" placeholder="${c.geminiKey ? esc(t('saved')) : 'AIza…'}" autocomplete="off">
-      <div class="hint">${esc(t('keysHere'))}</div></div>`; bindBk();
+      <div class="hint">${esc(t('keysHere'))}</div>
+      <button class="big" id="sRules" style="margin-top:14px">${esc(t('setRules'))} · ${(P.rules || []).length}</button></div>`; bindBk();
     setAct(`<button class="big" id="setBk2">${esc(t('backShort'))}</button><button class="big primary" id="sSave">${esc(t('saveBtn'))}</button>`);
+    $('#sRules').onclick = openRules;
     $('#sSave').onclick = () => { store(); toast(t('savedOk')); P.setPage = ''; render(); };
     return;
   }
@@ -1828,9 +1916,7 @@ const atRoot = () => P.tab === 'queue' && (P.qList || 'wait') === 'wait' && !P.q
 function goBack() {
   if (viewerOpen()) { closeViewer(); return true; }
   if (sheetOpen()) { closeSheet(); return true; }
-  if (P.tab === 'new' && P.edit !== null && P.efull) { P.efull = false; saveDraft(); render(); return true; }
-  if (P.tab === 'new' && P.edit !== null) { P.edit = null; saveDraft(); render(); return true; }
-  if (P.tab === 'new' && P.d?.step === 'text') { P.d.step = 'photos'; saveDraft(); render(); return true; }
+  if (P.tab === 'new' && P.d) saveDraft();   // back from the new post = the calendar; the post waits under «Συνέχισε»
   if (P.tab === 'settings' && P.setPage) { P.setPage = ''; render(); return true; }
   // the calendar: a picked day → all days; another week / month → this one; Month or Posted → Week
   if (P.tab === 'queue' && P.qDay) { P.qDay = null; render(); return true; }
@@ -1843,7 +1929,7 @@ let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 15, at: '2026-12-05T15:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 16, at: '2026-12-07T20:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
@@ -1861,13 +1947,13 @@ function swipeTab(dir) {
 }
 /* Main screens only: not while editing a photo or writing the text, not on sliders, fields or strips that scroll sideways. */
 const noSwipe = el => !!(el && el.closest && el.closest('input, textarea, select, canvas, .stripv, .strip, .seg, .cal, .mr, #bigPhoto, .bigph, [data-noswipe], .sheet-wrap, #viewer'));
-const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step === 'text')) && !(P.tab === 'settings' && P.setPage);
+const swipeScreen = () => !(P.tab === 'new' && P.d?.photos?.length) && !(P.tab === 'settings' && P.setPage);
 (function touchNav() {
   let s = null;
   document.addEventListener('touchstart', ev => {
     if (ev.touches.length !== 1) { s = null; return; }
     const tc = ev.touches[0];
-    const edge = tc.clientX < 28 && !(P.edit !== null && ev.target.closest && ev.target.closest('canvas'));
+    const edge = tc.clientX < 28 && !(P.tab === 'new' && ev.target.closest && ev.target.closest('#stage'));
     s = { x: tc.clientX, y: tc.clientY, t: Date.now(), edge, tab: !edge && swipeScreen() && !noSwipe(ev.target) && !viewerOpen() && !sheetOpen(),
       cal: !edge && P.tab === 'queue' && !!(ev.target.closest && ev.target.closest('.cal')) && !viewerOpen() && !sheetOpen() };
   }, { passive: true });
@@ -1892,7 +1978,8 @@ const swipeScreen = () => !(P.tab === 'new' && (P.edit !== null || P.d?.step ===
 })();
 
 /* ---------- full-screen photos with pinch zoom ---------- */
-function viewPhotos(urls, start) {
+let vwDone = null;
+function viewPhotos(urls, start, o = {}) {
   if (!urls || !urls.length) return;
   const v = $('#viewer'); v.hidden = false;
   let i = clamp(start || 0, 0, urls.length - 1), z = 1, tx = 0, ty = 0;
@@ -1903,7 +1990,8 @@ function viewPhotos(urls, start) {
   const apply = anim => { img.style.transition = anim ? 'transform .2s' : 'none'; img.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`; };
   const limit = () => { const r = stage.getBoundingClientRect(); const mx = (r.width * (z - 1)) / 2, my = (r.height * (z - 1)) / 2; tx = clamp(tx, -mx, mx); ty = clamp(ty, -my, my); };
   const show = () => {
-    z = 1; tx = 0; ty = 0; apply(false); img.src = urls[i];
+    z = 1; tx = 0; ty = 0; apply(false); if (typeof urls[i] === 'function') urls[i] = urls[i](); img.src = urls[i];
+    vwDone = o.onClose ? (k => () => o.onClose(k))(i) : null;
     $('#vwN').textContent = urls.length > 1 ? `${i + 1} / ${urls.length}` : '';
     v.querySelectorAll('.vw-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
   };
@@ -1952,7 +2040,7 @@ function viewPhotos(urls, start) {
   };
   armBack();
 }
-function closeViewer() { const v = $('#viewer'); v.hidden = true; v.innerHTML = ''; }
+function closeViewer() { const v = $('#viewer'); v.hidden = true; v.innerHTML = ''; const f = vwDone; vwDone = null; if (f) f(); }
 
 /* ================= start ================= */
 (async function start() {

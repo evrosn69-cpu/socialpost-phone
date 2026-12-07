@@ -65,6 +65,33 @@
 
   function round2(x) { return Math.round(x * 100) / 100; }
 
+  /* "Auto": slider values worked out for THIS photo (after the white balance / levels of analyseAuto):
+     a dull photo gets more contrast, a dark one more light, a grey one more colour, a cast a little warmth.
+     Kept gentle, so dark papers stay dark and gold stays gold. */
+  function autoValues(data, auto) {
+    const buf = applyAdj(new Uint8ClampedArray(data), { auto });
+    const n = buf.length / 4;
+    let sl = 0, sl2 = 0, ss = 0, sw = 0, cs = 0, cw = 0;
+    for (let p = 0; p < buf.length; p += 4) {
+      const R = buf[p], G = buf[p + 1], B = buf[p + 2];
+      const L = 0.299 * R + 0.587 * G + 0.114 * B;
+      sl += L; sl2 += L * L;
+      const mx = Math.max(R, G, B), mn = Math.min(R, G, B);
+      if (mx > 40) { ss += (mx - mn) / mx; cs++; }
+      if (mx - mn < 40 && L > 60 && L < 235) { sw += R - B; cw++; }
+    }
+    const mean = sl / n, sd = Math.sqrt(Math.max(0, sl2 / n - mean * mean));
+    const sat = cs ? ss / cs : 0.3, cast = cw ? sw / cw : 0;
+    const lim = (v, a, b) => Math.round(Math.max(a, Math.min(b, v)));
+    return {
+      bright: lim((132 - mean) * 0.5, -20, 35),
+      contrast: lim((58 - sd) * 0.7, -5, 25),
+      warmth: lim(-cast * 0.6, -12, 12),
+      sat: lim((0.32 - sat) * 70, -10, 20),
+      sharp: 15
+    };
+  }
+
   /* Applies adjustments in place to an RGBA buffer. */
   function applyAdj(data, adj) {
     if (!adj) return data;
@@ -323,6 +350,6 @@
     return best;
   }
 
-  return { ASPECTS, REEL, cubeLUT, insideTurned, drawCropped, defaultAdj, sharpen, stats, averageStats, matchStyle, defaultCrop, analyseAuto, applyAdj, cropRect, clampCrop, outputSize, finalSize, renderCrop, outSharp, IG_W, FB_W,
+  return { autoValues, ASPECTS, REEL, cubeLUT, insideTurned, drawCropped, defaultAdj, sharpen, stats, averageStats, matchStyle, defaultCrop, analyseAuto, applyAdj, cropRect, clampCrop, outputSize, finalSize, renderCrop, outSharp, IG_W, FB_W,
     aspectRatio, dHashRGBA, dHashFromGray9x8, hamming, minDistance };
 });

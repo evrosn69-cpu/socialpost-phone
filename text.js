@@ -91,7 +91,7 @@
       styleApplied: n => `στυλ «${n}»`, theme: 'Θέμα', light: 'Ανοιχτό', dark: 'Σκούρο', learned: 'Έμαθε', noFavs: 'Πρόσθεσε τουλάχιστον μία αγαπημένη φωτογραφία. Μέχρι τότε μπαίνουν μόνο τα αυτόματα χρώματα.',
       defaultStyle: 'Το στυλ μου', newStyleName: n => `Στυλ ${n}`, recentHint: 'Οι τελευταίες φωτογραφίες σου, με και χωρίς το στυλ.', favAdded: 'Μπήκε στις αγαπημένες του στυλ.',
       applyStyle: 'Αυτόματα + στυλ', userOnTop: 'Τα sliders μπαίνουν πάνω από το στυλ.', reset: 'Μηδένισε', fit: 'Προσαρμογή',
-      tabPhotos: 'Φωτογραφίες', tabQueue: 'Ουρά αναρτήσεων', tabSettings: 'Ρυθμίσεις',
+      tabCal: 'Ημερολόγιο', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, schedLinkPc: s => `Πρόγραμμα: ${s}`, noSlots: 'καμία μέρα', openPost: 'Άνοιξε', newPost: 'Νέα ανάρτηση', recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', tabPhotos: 'Φωτογραφίες', tabQueue: 'Ουρά αναρτήσεων', tabSettings: 'Ρυθμίσεις',
       cloudOn: 'Cloud ουρά ενεργή', cloudOff: 'Cloud δεν έχει ρυθμιστεί', cloudPending: 'Αλλαγές για ανέβασμα',
       undo: 'Αναίρεση (Cmd/Ctrl+Z)', redo: 'Επανάληψη (Shift+Cmd/Ctrl+Z)',
       addPhotos: 'Φωτογραφίες ή βίντεο', groupsHint: 'Ομάδες (1 ομάδα = 1 post)', ungrouped: 'Χωρίς ομάδα',
@@ -115,7 +115,7 @@
       cropTitle: 'Κοπή', zoom: 'Μεγέθυνση', resetCrop: 'Κέντρο',
       cropHint: 'Σύρε πάνω στη φωτογραφία για να μετακινήσεις το πλαίσιο. Ό,τι είναι μέσα στο πλαίσιο ανεβαίνει.',
       // queue
-      weekThis: 'Αυτή την εβδομάδα', weekNext: 'Την άλλη εβδομάδα', emptySlot: 'κενή θέση',
+      weekThis: 'Αυτή την εβδομάδα', weekNext: 'Την άλλη εβδομάδα', emptySlot: 'κενή θέση', emptyShort: 'κενή',
       waiting: 'Επόμενες σε αναμονή', posted: 'ανέβηκε', failed: 'απέτυχε', queuedLocal: 'τοπικά', queuedCloud: 'στο cloud',
       edit: 'Επεξεργασία', unqueue: 'Βγάλε από την ουρά', retry: 'Ξαναδοκίμασε', syncNow: 'Ανέβασε στο cloud', syncing: 'Ανεβαίνει…',
       refresh: 'Έλεγξε τι ανέβηκε', autoSchedule: 'Αυτόματο πρόγραμμα', perWeek: n => `${n} αναρτήσεις / εβδομάδα`,
@@ -243,7 +243,7 @@
       styleApplied: n => `style “${n}”`, theme: 'Theme', light: 'Light', dark: 'Dark', learned: 'Learned', noFavs: 'Add at least one favourite photo. Until then only auto colours are applied.',
       defaultStyle: 'My style', newStyleName: n => `Style ${n}`, recentHint: 'Your latest photos, with and without the style.', favAdded: 'Added to the style favourites.',
       applyStyle: 'Auto + style', userOnTop: 'Sliders go on top of the style.', reset: 'Reset', fit: 'Fit',
-      tabPhotos: 'Photos', tabQueue: 'Post queue', tabSettings: 'Settings',
+      tabCal: 'Calendar', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today', dayAll: '✕ All', dayNone: 'Nothing on this day.', waitingN: n => `Waiting to go up · ${n}`, schedLinkPc: s => `Schedule: ${s}`, noSlots: 'no days', openPost: 'Open', newPost: 'New post', recentUp: 'Posted lately', allGo: 'All ›', tabPhotos: 'Photos', tabQueue: 'Post queue', tabSettings: 'Settings',
       cloudOn: 'Cloud queue on', cloudOff: 'Cloud not set up', cloudPending: 'Changes to upload',
       undo: 'Undo (Cmd/Ctrl+Z)', redo: 'Redo (Shift+Cmd/Ctrl+Z)',
       addPhotos: 'Photos or videos', groupsHint: 'Groups (1 group = 1 post)', ungrouped: 'Not grouped',
@@ -264,7 +264,7 @@
       deleteGroup: 'Remove group', pickGroup: 'Choose group',
       cropTitle: 'Crop', zoom: 'Zoom', resetCrop: 'Centre',
       cropHint: 'Drag on the photo to move the frame. Whatever is inside the frame is posted.',
-      weekThis: 'This week', weekNext: 'Next week', emptySlot: 'empty slot',
+      weekThis: 'This week', weekNext: 'Next week', emptySlot: 'empty slot', emptyShort: 'free',
       waiting: 'Waiting next', posted: 'posted', failed: 'failed', queuedLocal: 'local', queuedCloud: 'in cloud',
       edit: 'Edit', unqueue: 'Take out of queue', retry: 'Try again', syncNow: 'Upload to cloud', syncing: 'Uploading…',
       refresh: 'Check what was posted', autoSchedule: 'Automatic schedule', perWeek: n => `${n} posts / week`,
@@ -414,7 +414,7 @@
       'The shop website also reads these posts every week, so the text must be good for SEO (search engines) too.',
       'The English caption has three parts, which the app puts together:',
       '"headline": where the product is used or seen, in CAPITAL letters, then a colon, then the product name in Title Case, a full stop, then 1 or 2 fitting emojis. E.g. "ON THE SHEET: Round Gold Foil Stickers. ✨", "ON THE TABLE: Custom Table Tents. 🍋✨", "ON THE WALL: Gold Metallic Name Plates. ✨".',
-      `"sentence": ONE sentence (max 200 characters) saying what was printed and how, with one detail you can see or that the note says (material, finish, colour, size or use). It always includes "in ${city}, Cyprus". E.g. "We printed and kiss-cut these round stickers in ${city}, Cyprus, with shiny gold foil on a clean white label."`,
+      `"sentence": ONE sentence (max 200 characters) saying what was printed and how, with one detail you can see or that the note says (material, finish, colour, size or use). It always includes "in ${city}, Cyprus". E.g. "We printed and cut these round stickers in ${city}, Cyprus, with gold details on a clean white label."`,
       known && client ? `- The client is "${client}": the sentence says "for ${client}" (e.g. "We printed these table tents for ${client} in ${city}, Cyprus, …").`
         : known ? '- There is no client name for this post: do not name any client or brand.'
           : '- If the client\'s name or brand is clearly readable on the product or its logo, the sentence says "for <client>". Otherwise name no client.',
@@ -423,6 +423,8 @@
       opts.keywords && opts.keywords.trim() ? `- When they fit what you see, use these words for the shop's services: ${opts.keywords.trim()}.` : '',
       '- Do not copy other words printed on the products (slogans, menus, phone numbers, addresses).',
       '- Do not invent details you cannot see and that the note does not say.',
+      '- NEVER guess HOW something was made. Name a printing technique, finish or material (foil, gold foil, hot foil, UV, spot UV, embossing, debossing, laminate, vinyl, acrylic…) ONLY if the owner\'s note says it. Gold, silver or shiny parts can be foil, gold paper, gold vinyl or gold ink: if the note does not say which, write only what you see ("gold details", "gold lettering"), not the technique. The same for "techniques": only techniques the note says or that are certain (e.g. "Cut To Shape"), otherwise the product type (e.g. "Stickers").',
+      ...(Array.isArray(opts.rules) ? opts.rules : []).map(r => String(r || '').trim()).filter(Boolean).map((r, i, all) => (i === 0 ? 'THE OWNER\'S CORRECTIONS from earlier posts – always follow them:\n' : '') + '- ' + r),
       '- Do not guess an occasion, season or holiday (Christmas, New Year, wedding, birthday…) unless the note says it, not even with an emoji.',
       note && note.trim()
         ? `- The owner's note is the most important source and is always right, even if it disagrees with what you see: "${note.trim()}"`
@@ -483,5 +485,31 @@
   /* The tag that keeps a post off the shop's website. */
   const PRIVATE_TAG = '#private';
 
-  return { L, t, captionPrompt, parseCaption, finalText, composeCaption, clientTag, withClientTag, camelTag, titleInLang, latinWords, feedCut, PRIVATE_TAG, cleanGlossary, glossaryMatches, hasWord, missingTerms };
+  /* "Something wrong? Say it": the owner's correction of a written caption. Only what he says changes. */
+  function fixPrompt(cur, fix, opts) {
+    opts = opts || {};
+    return [
+      'You wrote this caption for an Instagram / Facebook post of a print shop. The owner says something in it is wrong.',
+      'Change ONLY what the owner\'s correction is about, everywhere it appears (the English text, the Greek line, the hashtags and the title). Keep every other word, line break, emoji and the "TECHNIQUES:" list format exactly as it is.',
+      opts.greek ? 'The Greek line stays in Greek (no English words), the English text in English.' : '',
+      ...(Array.isArray(opts.rules) ? opts.rules : []).filter(Boolean).map((r, i) => (i === 0 ? 'Earlier corrections, still valid:\n' : '') + '- ' + r),
+      `The owner's correction: "${String(fix || '').trim()}"`,
+      'The current text, as JSON:',
+      JSON.stringify({ caption: cur.caption || '', caption_el: cur.captionEl || '', hashtags: cur.hashtags || '', title: cur.title || '' }),
+      'Answer ONLY with JSON in the same form: {"caption": "…", "caption_el": "…", "hashtags": "#Tag1 #Tag2", "title": "…"}'
+    ].filter(Boolean).join('\n');
+  }
+  function parseFix(text) {
+    if (!text) return null;
+    let s = String(text).trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    const a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    try {
+      const j = JSON.parse(s);
+      if (!j || typeof j.caption !== 'string' || !j.caption.trim()) return null;
+      const tags = Array.isArray(j.hashtags) ? j.hashtags.join(' ') : String(j.hashtags || '');
+      return { caption: j.caption.trim(), captionEl: String(j.caption_el || '').trim(), hashtags: tags.trim(), title: String(j.title || '').trim() };
+    } catch { return null; }
+  }
+  return { fixPrompt, parseFix, L, t, captionPrompt, parseCaption, finalText, composeCaption, clientTag, withClientTag, camelTag, titleInLang, latinWords, feedCut, PRIVATE_TAG, cleanGlossary, glossaryMatches, hasWord, missingTerms };
 });

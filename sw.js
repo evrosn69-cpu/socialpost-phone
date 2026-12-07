@@ -1,6 +1,6 @@
 /* SocialPost phone – keeps the app's own files on the phone so it opens fast and works with a bad signal.
    GitHub and Gemini are never cached. A new version is fetched in the background and used next time. */
-const CACHE = 'socialpost-phone-v15';
+const CACHE = 'socialpost-phone-v16';
 const FILES = ['./', 'index.html', 'phone.css', 'phone.js', 'imaging.js', 'scheduler.js', 'text.js', 'merge.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
