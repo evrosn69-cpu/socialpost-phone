@@ -43,7 +43,7 @@
      of it stays in q.edits until the post's owner has taken it in (taken: true), so the owner does not write
      its old copy over it. edit: { id, postId, by, at, set: { text, textEl, hashtags, caption, private, platforms,
      time, manualTime, retry }, remove?: true, taken?: true } */
-  const EDIT_KEYS = ['text', 'textEl', 'hashtags', 'caption', 'private', 'platforms', 'time', 'manualTime', 'retry', 'images', 'imagesFb', 'alts', 'hashes'];   // the last four: the order of the photos
+  const EDIT_KEYS = ['text', 'textEl', 'hashtags', 'caption', 'ggText', 'private', 'platforms', 'time', 'manualTime', 'retry', 'images', 'imagesFb', 'alts', 'hashes'];   // the last four: the order of the photos
   const pick = set => { const o = {}; for (const k of EDIT_KEYS) if (set && set[k] !== undefined) o[k] = set[k]; return o; };
   function addEdit(q, edit, now) {
     const posts0 = (q && q.posts) || [], tomb = (q && q.removed) || [];
@@ -65,7 +65,7 @@
   /* `who`'s own posts with those changes on top; a post taken out from the other side is left out. */
   /* A field changed on this side AFTER the other side's change keeps this side's value (post.fieldAt: when each
      field was last changed here). The caption follows the text fields; manualTime follows the time. */
-  const FIELD_OF = { text: 'text', textEl: 'textEl', hashtags: 'hashtags', private: 'private', platforms: 'platforms', time: 'time', manualTime: 'time', images: 'order', imagesFb: 'order', alts: 'order', hashes: 'order' };
+  const FIELD_OF = { ggText: 'text', text: 'text', textEl: 'textEl', hashtags: 'hashtags', private: 'private', platforms: 'platforms', time: 'time', manualTime: 'time', images: 'order', imagesFb: 'order', alts: 'order', hashes: 'order' };
   function editWins(post, e) {
     const fa = (post && post.fieldAt) || {}, set = pick(e.set), out = {}, lost = [];
     for (const k of Object.keys(set)) {
@@ -113,7 +113,7 @@
   function isPosted(results, p) {
     const r = (results || {})[p.id]; if (!r) return false;
     const pl = p.platforms || { ig: true, fb: true };
-    return (!pl.ig || !!r.igId) && (!pl.fb || !!r.fbId);
+    return (!pl.ig || !!r.igId) && (!pl.fb || !!r.fbId) && (!pl.gg || !!r.ggId || !!r.ggError);   // Google failing never holds a post back
   }
 
   /* Times that still need a cron line in the schedule file. */
@@ -149,7 +149,7 @@
       const m = out[q.postId] = out[q.postId] || {};
       const d = outcome(q, results);
       if (q.action === 'delete') {
-        for (const k of ['ig', 'fb']) {
+        for (const k of ['ig', 'fb', 'gg']) {
           if (!q[k] || m[k] === 'down') continue;
           if (!d) m[k] = 'pending';
           else if (d[k] && d[k].ok) { m[k] = 'down'; m.downAt = d.at || q.at; }
@@ -157,7 +157,7 @@
         }
       } else if (q.action === 'edit') {
         m.text = q.message;
-        m.textState = !d ? 'pending' : d.fb && d.fb.ok ? 'ok' : 'failed';
+        m.textState = !d ? 'pending' : (d.fb && d.fb.ok) || (!d.fb && d.gg && d.gg.ok) ? 'ok' : 'failed';
         if (d && d.fb && !d.fb.ok) m.error = d.fb.error || '';
       }
     }
@@ -166,8 +166,8 @@
   /* Is the post gone from every platform it went up on? */
   function isDown(results, p, m) {
     const r = (results || {})[p.id] || {};
-    if (!m || (!r.igId && !r.fbId)) return false;
-    return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down');
+    if (!m || (!r.igId && !r.fbId && !r.ggId)) return false;
+    return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down') && (!r.ggId || m.gg === 'down');
   }
 
   return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, stampSet, reorderSet, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };

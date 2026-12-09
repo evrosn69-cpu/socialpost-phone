@@ -124,6 +124,10 @@ jobs:
           META_PAGE_TOKEN: \${{ secrets.META_PAGE_TOKEN }}
           FB_PAGE_ID: \${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: \${{ secrets.IG_USER_ID }}
+          GOOGLE_CLIENT_ID: \${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: \${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: \${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_LOCATION: \${{ secrets.GOOGLE_LOCATION }}
         run: node publish.mjs
       - name: Save results
         run: |

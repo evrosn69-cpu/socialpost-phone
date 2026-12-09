@@ -11,7 +11,7 @@
       pinchHint: 'Τσίμπημα στο trackpad = zoom · δύο δάχτυλα = μετακίνηση · διπλό κλικ = Προσαρμογή ↔ 100%',
       straighten: 'Ίσιωμα', sameCropGroup: 'Ίδια κοπή σε όλη την ομάδα', cropGroupHint: 'Ίδιο μέγεθος για όλη την ομάδα (carousel).',
       tileSize: 'Μέγεθος', photosWord: 'Φωτογραφίες', preview: 'Προεπισκόπηση', mobile: 'Κινητό', desktop: 'Υπολογιστής',
-      igPost: 'Instagram', igProfile: 'Instagram προφίλ', fbPost: 'Facebook', all: 'Όλα', more: 'περισσότερα', seeMore: 'Δες περισσότερα',
+      igPost: 'Instagram', igProfile: 'Instagram προφίλ', fbPost: 'Facebook', ggPost: 'Google', all: 'Όλα', more: 'περισσότερα', seeMore: 'Δες περισσότερα',
       like: 'Μου αρέσει', comment: 'Σχόλιο', share: 'Κοινοποίηση', newBadge: 'ΝΕΟ', previewNote: 'Κοντινή απομίμηση, όχι το ίδιο το Instagram/Facebook.',
       greekLine: 'Ελληνική γραμμή', altText: 'Alt text (κρυφή περιγραφή για SEO)', keywords: 'Υπηρεσίες / λέξεις-κλειδιά', city: 'Πόλη (αγγλικά / ελληνικά)',
       greekDefault: 'Ελληνική γραμμή από προεπιλογή',
@@ -127,7 +127,18 @@
       setNavBasic: 'Βασικά', setNavConn: 'Συνδέσεις', setGeneral: 'Γενικά', setGeneralSub: 'Γλώσσα, εμφάνιση και έλεγχος για φωτογραφίες που ανέβηκαν ήδη.',
       setAi: 'AI και κείμενα', setAiSub: 'Το κλειδί του Gemini και ό,τι μπαίνει σε κάθε λεζάντα.', aiKeyTitle: 'Google Gemini – κλειδί και μοντέλο', aiTextsTitle: 'Για τα κείμενα',
       setGlossSub: 'Η λέξη που γράφεις εσύ → η σωστή λέξη που θα γράφει το AI.', setMusicSub: 'Τα τραγούδια της εφαρμογής και τα δικά σου MP3 (πάνε και στο κινητό).',
-      setMeta: 'Instagram & Facebook', setMetaSub: 'Σύνδεση με τη σελίδα σου.', setCloud: 'Cloud και κινητό', setCloudSub: 'Το GitHub που ανεβάζει τις αναρτήσεις με τον υπολογιστή κλειστό, και το κινητό.',
+      setMeta: 'Instagram & Facebook', setMetaSub: 'Σύνδεση με τη σελίδα σου.',
+      setGoogle: 'Google', setGoogleSub: 'Η ίδια ανάρτηση ανεβαίνει και στο προφίλ της επιχείρησης στο Google (Αναζήτηση και Χάρτες). Γίνεται μία φορά.',
+      gTitle: 'Σύνδεση με το Google Business Profile', gS1: 'Το αρχείο της Google (JSON)', gS1h: 'Αυτό που κατέβασες από το Google Cloud → Clients (Desktop app). Μένει κρυπτογραφημένο μόνο σε αυτόν τον υπολογιστή.', gS1b: 'Διάλεξε αρχείο…', gS1ok: p => `✓ Αρχείο${p ? ' · ' + p : ''}`,
+      gS2: 'Σύνδεση με Google', gS2h: 'Ανοίγει η σελίδα της Google στον browser. Αν δεις «Google hasn\'t verified this app», πάτα Advanced → Go to SocialPost.', gS2b: 'Σύνδεση με Google', gS2wait: 'Περιμένω τη Google στον browser…', gS2ok: e => `✓ ${e || 'Συνδεδεμένο'}`,
+      gS3: 'Η επιχείρηση', gS3h: 'Σε ποιο προφίλ ανεβαίνουν οι αναρτήσεις.', gS3none: 'Δεν βρέθηκε προφίλ επιχείρησης σε αυτόν τον λογαριασμό Google.', gS3ok: x => `✓ ${x}`,
+      gS4: 'Στο cloud', gS4h: 'Για να ανεβαίνει και όταν ο υπολογιστής είναι κλειστός (όπως με το Meta).', gS4b: 'Στείλε στο cloud', gS4ok: '✓ Έτοιμο: το αυτόματο ανέβασμα ανεβάζει και στο Google', gS4need: 'Πρώτα το Cloud (GitHub) στις Ρυθμίσεις → Cloud και κινητό.',
+      gOff: 'Αποσύνδεση', gOffDone: 'Αποσυνδέθηκε από τη Google', gLock: '🔒 Κανένας κωδικός δεν γράφεται εδώ· η άδεια δίνεται στη σελίδα της Google.',
+      gHow: 'Πώς ανεβαίνει στο Google', gNoTags: 'Χωρίς hashtags στο Google', gNoTagsH: '(εκεί δεν μετράνε)', gCta: 'Κουμπί κάτω από την ανάρτηση', gCall: '📞 Κάλεσε', gWeb: 'Μάθε περισσότερα', gNone: 'Κανένα',
+      gCallH: 'Ο αριθμός από το προφίλ σου στο Google.', gWebH: u => `Ανοίγει το ${u || 'site σου'}.`, gNoneH: 'Μόνο φωτογραφία και κείμενο.',
+      gDiff: 'Τι κάνει το Google διαφορετικά', gD1: 'Παίρνει μία φωτογραφία: την πρώτη της ανάρτησης.', gD2: 'Το κείμενο μέχρι 1.500 χαρακτήρες· αν είναι μεγαλύτερο, κόβεται στο τέλος μιας πρότασης.', gD3: 'Βίντεο (Reels) δεν ανεβαίνουν στο Google· μόνο φωτογραφίες.',
+      gOne: n => `Στο Google ανεβαίνει μόνο η 1η φωτογραφία από τις ${n}.`, gLocked: 'Google κλειστό λόγω 🔒', gNoReel: 'Τα βίντεο δεν ανεβαίνουν στο Google', gErr: 'Google: ', gNow: 'Αλλάζει κι εκεί αμέσως', openGg: 'Άνοιξε στο Google',
+      gNoClient: 'Πρώτα διάλεξε το αρχείο JSON της Google', gBadFile: 'Αυτό δεν είναι το αρχείο OAuth της Google (Clients → Desktop app → Download JSON)', gDenied: 'Η Google δεν έδωσε άδεια', gTimeout: 'Η Google δεν απάντησε σε 5 λεπτά· δοκίμασε ξανά', gNoRefresh: 'Η Google δεν έδωσε μόνιμη σύνδεση· αφαίρεσε την πρόσβαση του SocialPost από myaccount.google.com/permissions και δοκίμασε ξανά', setCloud: 'Cloud και κινητό', setCloudSub: 'Το GitHub που ανεβάζει τις αναρτήσεις με τον υπολογιστή κλειστό, και το κινητό.',
       dupSetTitle: 'Έλεγχος για φωτογραφίες που ανέβηκαν ήδη', dupHint: 'Πόσο ίδια πρέπει να είναι μια φωτογραφία για να σε ειδοποιήσει.',
       phoneTitle: 'Κινητό', phoneHint: 'Η διεύθυνση του SocialPost για το κινητό (Safari → Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας).', phoneCopy: 'Αντιγραφή', phoneOpen: 'Άνοιγμα ↗',
       lastCloud: w => `Τελευταίο ανέβασμα στο cloud: ${w} ✓`, lastCloudNone: 'Η ώρα του τελευταίου ανεβάσματος φαίνεται εδώ μετά το επόμενο ανέβασμα.',
@@ -163,7 +174,7 @@
       pinchHint: 'Pinch on the trackpad = zoom · two fingers = move · double-click = Fit ↔ 100%',
       straighten: 'Straighten', sameCropGroup: 'Same crop for the whole group', cropGroupHint: 'Same size for the whole group (carousel).',
       tileSize: 'Size', photosWord: 'Photos', preview: 'Preview', mobile: 'Mobile', desktop: 'Computer',
-      igPost: 'Instagram', igProfile: 'Instagram profile', fbPost: 'Facebook', all: 'All', more: 'more', seeMore: 'See more',
+      igPost: 'Instagram', igProfile: 'Instagram profile', fbPost: 'Facebook', ggPost: 'Google', all: 'All', more: 'more', seeMore: 'See more',
       like: 'Like', comment: 'Comment', share: 'Share', newBadge: 'NEW', previewNote: 'A close imitation, not Instagram/Facebook itself.',
       greekLine: 'Greek line', altText: 'Alt text (hidden description for SEO)', keywords: 'Services / keywords', city: 'City (English / Greek)',
       greekDefault: 'Greek line by default',
@@ -275,7 +286,18 @@
       setNavBasic: 'Basics', setNavConn: 'Connections', setGeneral: 'General', setGeneralSub: 'Language, look and the check for photos already posted.',
       setAi: 'AI and texts', setAiSub: 'The Gemini key and what goes into every caption.', aiKeyTitle: 'Google Gemini – key and model', aiTextsTitle: 'For the texts',
       setGlossSub: 'The word you write → the correct word the AI will write.', setMusicSub: 'The app\'s songs and your own MP3s (they go to the phone too).',
-      setMeta: 'Instagram & Facebook', setMetaSub: 'Connection to your page.', setCloud: 'Cloud and phone', setCloudSub: 'The GitHub that posts with the computer off, and the phone.',
+      setMeta: 'Instagram & Facebook', setMetaSub: 'Connection to your page.',
+      setGoogle: 'Google', setGoogleSub: 'The same post also goes up on the business profile on Google (Search and Maps). Done once.',
+      gTitle: 'Connect Google Business Profile', gS1: 'Google\'s file (JSON)', gS1h: 'The one you downloaded from Google Cloud → Clients (Desktop app). Kept encrypted on this computer only.', gS1b: 'Choose file…', gS1ok: p => `✓ File${p ? ' · ' + p : ''}`,
+      gS2: 'Sign in with Google', gS2h: 'Google\'s page opens in the browser. If you see «Google hasn\'t verified this app», press Advanced → Go to SocialPost.', gS2b: 'Sign in with Google', gS2wait: 'Waiting for Google in the browser…', gS2ok: e => `✓ ${e || 'Connected'}`,
+      gS3: 'The business', gS3h: 'Which profile the posts go to.', gS3none: 'No business profile found in this Google account.', gS3ok: x => `✓ ${x}`,
+      gS4: 'To the cloud', gS4h: 'So it posts also when the computer is off (as with Meta).', gS4b: 'Send to the cloud', gS4ok: '✓ Ready: the automatic posting posts to Google too', gS4need: 'First the Cloud (GitHub) in Settings → Cloud and phone.',
+      gOff: 'Disconnect', gOffDone: 'Disconnected from Google', gLock: '🔒 No password is typed here; permission is given on Google\'s page.',
+      gHow: 'How it goes up on Google', gNoTags: 'No hashtags on Google', gNoTagsH: '(they don\'t count there)', gCta: 'Button under the post', gCall: '📞 Call', gWeb: 'Learn more', gNone: 'None',
+      gCallH: 'The number from your Google profile.', gWebH: u => `Opens ${u || 'your website'}.`, gNoneH: 'Only the photo and the text.',
+      gDiff: 'What Google does differently', gD1: 'It takes one photo: the first of the post.', gD2: 'The text up to 1,500 characters; longer is cut at the end of a sentence.', gD3: 'Videos (Reels) do not go to Google; only photos.',
+      gOne: n => `Only photo 1 of ${n} goes to Google.`, gLocked: 'Google off because of 🔒', gNoReel: 'Videos do not go to Google', gErr: 'Google: ', gNow: 'Changes there at once', openGg: 'Open on Google',
+      gNoClient: 'First choose Google\'s JSON file', gBadFile: 'This is not Google\'s OAuth file (Clients → Desktop app → Download JSON)', gDenied: 'Google did not give permission', gTimeout: 'Google did not answer in 5 minutes; try again', gNoRefresh: 'Google gave no lasting connection; remove SocialPost at myaccount.google.com/permissions and try again', setCloud: 'Cloud and phone', setCloudSub: 'The GitHub that posts with the computer off, and the phone.',
       dupSetTitle: 'Check for photos already posted', dupHint: 'How alike a photo must be to warn you.',
       phoneTitle: 'Phone', phoneHint: 'The address of SocialPost for the phone (Safari → Share → Add to Home Screen).', phoneCopy: 'Copy', phoneOpen: 'Open ↗',
       lastCloud: w => `Last upload to the cloud: ${w} ✓`, lastCloudNone: 'The time of the last upload shows here after the next upload.',
@@ -482,6 +504,17 @@
     const body = [String(caption || '').trim(), String(captionEl || '').trim()].filter(Boolean).join('\n\n');
     return tags.length ? `${body}\n\n${tags.join(' ')}` : body;
   }
+  /* The text for Google (Business Profile): no hashtags unless asked, at most 1500 characters, cut after a whole sentence. */
+  const GOOGLE_MAX = 1500;
+  function googleText(caption, captionEl, hashtags, opts) {
+    opts = opts || {};
+    let s = opts.noTags === false ? finalText(caption, captionEl, hashtags, opts.shopTags, 8) : [String(caption || '').trim(), String(captionEl || '').trim()].filter(Boolean).join('\n\n');
+    s = s.trim();
+    if (s.length <= GOOGLE_MAX) return s;
+    const cut = s.slice(0, GOOGLE_MAX);
+    const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\n'), cut.lastIndexOf('! '), cut.lastIndexOf('\n\n'));
+    return (end > GOOGLE_MAX * 0.5 ? cut.slice(0, end + 1) : cut.slice(0, GOOGLE_MAX - 1) + '…').trim();
+  }
   /* The tag that keeps a post off the shop's website. */
   const PRIVATE_TAG = '#private';
 
@@ -511,5 +544,5 @@
       return { caption: j.caption.trim(), captionEl: String(j.caption_el || '').trim(), hashtags: tags.trim(), title: String(j.title || '').trim() };
     } catch { return null; }
   }
-  return { fixPrompt, parseFix, L, t, captionPrompt, parseCaption, finalText, composeCaption, clientTag, withClientTag, camelTag, titleInLang, latinWords, feedCut, PRIVATE_TAG, cleanGlossary, glossaryMatches, hasWord, missingTerms };
+  return { googleText, GOOGLE_MAX, fixPrompt, parseFix, L, t, captionPrompt, parseCaption, finalText, composeCaption, clientTag, withClientTag, camelTag, titleInLang, latinWords, feedCut, PRIVATE_TAG, cleanGlossary, glossaryMatches, hasWord, missingTerms };
 });

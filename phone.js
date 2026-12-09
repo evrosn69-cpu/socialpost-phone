@@ -15,7 +15,7 @@ const W = {
     tabQueue: 'Ημερολόγιο', tabNew: 'Νέα', tabPosted: 'Ανέβηκαν', tabSettings: 'Ρυθμίσεις', qvWeek: 'Εβδομάδα', qvMonth: 'Μήνας', qvPosted: 'Ανεβασμένες', lWait: 'Περιμένουν', lPosted: 'Ανέβηκαν', calMonth: 'Όλος ο μήνας', calWeek: 'Μόνο η εβδομάδα', waitingN: n => `Περιμένουν να ανέβουν · ${n}`, recentUp: 'Ανέβηκαν πρόσφατα', allGo: 'Όλες ›', dayAll: '✕ Όλες', dayNone: 'Τίποτα αυτή τη μέρα.', prevTip: 'Πίσω', nextTip: 'Μπροστά', todayBtn: 'Σήμερα',
     cloudOn: 'Cloud ενεργό', cloudOff: 'Χωρίς σύνδεση', needSetup: 'Βάλε πρώτα τα στοιχεία σου στις Ρυθμίσεις (GitHub και Gemini).', goSettings: 'Ρυθμίσεις',
     upcoming: 'Επόμενες αναρτήσεις', lastPosted: 'Τελευταίο που ανέβηκε', emptySlot: 'κενή θέση', noQueue: 'Η ουρά είναι άδεια.',
-    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', rot90Tip: 'Γύρνα τη φωτογραφία 90°', rotated: 'Γύρισε 90°', tapBig: 'Πάτα = μεγάλη · κράτα = πριν · σύρε ← →', showSliders: '▴ Ρυθμίσεις', hideSliders: '▾ Κρύψε', doneOk: 'Έτοιμο ✓', baAfter: 'ΜΕΤΑ', baBefore: 'ΠΡΙΝ', toolS: { bright: 'Φως', contrast: 'Αντίθεση', warmth: 'Ζεστασιά', sat: 'Κορεσμός', sharp: 'Ευκρίνεια' }, autoOn: '✦ Αυτόματα', autoOffChip: '✦ Αυτόματα: όχι', autoDone: 'Αυτόματα χρώματα', autoRemoved: 'Χωρίς αυτόματα', toAll: 'Σε όλες', toAllDone: 'Ίδια σε όλες', checkTab: 'Έλεγχος', checkGo: 'Έλεγχος και ανέβασμα ›', ckSeen: (a, b) => `Φωτογραφίες: τις είδες ${a} από ${b}`, ckCrop: a => `Κοπή ${a} σε όλες`, ckCap: 'Caption έτοιμο', ckNoCap: 'Caption λείπει', ckSee: 'Δες ›', ckWrite: 'Γράψε ›', ckChange: 'Άλλαξε ›', ckDup: 'Ίσως ανέβηκε ξανά', tapFull: 'Κράτα = πριν · πάτα = όλη η οθόνη · σύρε ← →', cropMove: 'Σύρε = μετακίνηση · δύο δάχτυλα = zoom', delPhoto: 'Σβήσε αυτή τη φωτογραφία', fixQ: 'Κάτι λάθος; Πες το και το διορθώνω', fixPh: 'π.χ. δεν είναι foil, είναι χρυσό αυτοκόλλητο', fixSug: ['πιο σύντομο', 'χωρίς emoji'], fixRemember: 'Να το θυμάται και στις επόμενες αναρτήσεις', fixing: 'Διορθώνω…', fixed: r => `Διορθώθηκε${r ? ' · το θυμάται' : ''}`, rulesN: n => `Κανόνες (${n}) ›`, rulesTitle: 'Τι θυμάται το AI', rulesNone: 'Δεν υπάρχουν κανόνες ακόμα. Γράψε μια διόρθωση και τσέκαρε «Να το θυμάται».', ruleDel: 'Ο κανόνας σβήστηκε', setRules: 'Κανόνες για το κείμενο', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
+    fromPc: 'από τον υπολογιστή', fromPhone: 'από το κινητό', newPost: 'Νέο post', continuePost: 'Συνέχισε το post', pkS1: 'Φωτογραφίες', pkS1h: '3–5 μιας δουλειάς', pkS2: 'Κείμενο', pkS2h: '2–3 λέξεις', pkS3: 'Ουρά', pkS3h: 'ανεβαίνει μόνο του', pkWillGo: 'Θα μπει', stepN: (n, of) => `Βήμα ${n} από ${of}`, nextText: 'Επόμενο: Κείμενο ›', backPhotosShort: '‹ Πίσω', rot90Tip: 'Γύρνα τη φωτογραφία 90°', rotated: 'Γύρισε 90°', tapBig: 'Πάτα = μεγάλη · κράτα = πριν · σύρε ← →', showSliders: '▴ Ρυθμίσεις', hideSliders: '▾ Κρύψε', doneOk: 'Έτοιμο ✓', baAfter: 'ΜΕΤΑ', baBefore: 'ΠΡΙΝ', gOne: n => `Στο Google ανεβαίνει μόνο η 1η φωτογραφία από τις ${n}.`, gLocked: 'Google κλειστό λόγω 🔒', gErr: 'Google: ', openGg: 'Άνοιξε στο Google', gNow: 'Αλλάζει κι εκεί αμέσως', toolS: { bright: 'Φως', contrast: 'Αντίθεση', warmth: 'Ζεστασιά', sat: 'Κορεσμός', sharp: 'Ευκρίνεια' }, autoOn: '✦ Αυτόματα', autoOffChip: '✦ Αυτόματα: όχι', autoDone: 'Αυτόματα χρώματα', autoRemoved: 'Χωρίς αυτόματα', toAll: 'Σε όλες', toAllDone: 'Ίδια σε όλες', checkTab: 'Έλεγχος', checkGo: 'Έλεγχος και ανέβασμα ›', ckSeen: (a, b) => `Φωτογραφίες: τις είδες ${a} από ${b}`, ckCrop: a => `Κοπή ${a} σε όλες`, ckCap: 'Caption έτοιμο', ckNoCap: 'Caption λείπει', ckSee: 'Δες ›', ckWrite: 'Γράψε ›', ckChange: 'Άλλαξε ›', ckDup: 'Ίσως ανέβηκε ξανά', tapFull: 'Κράτα = πριν · πάτα = όλη η οθόνη · σύρε ← →', cropMove: 'Σύρε = μετακίνηση · δύο δάχτυλα = zoom', delPhoto: 'Σβήσε αυτή τη φωτογραφία', fixQ: 'Κάτι λάθος; Πες το και το διορθώνω', fixPh: 'π.χ. δεν είναι foil, είναι χρυσό αυτοκόλλητο', fixSug: ['πιο σύντομο', 'χωρίς emoji'], fixRemember: 'Να το θυμάται και στις επόμενες αναρτήσεις', fixing: 'Διορθώνω…', fixed: r => `Διορθώθηκε${r ? ' · το θυμάται' : ''}`, rulesN: n => `Κανόνες (${n}) ›`, rulesTitle: 'Τι θυμάται το AI', rulesNone: 'Δεν υπάρχουν κανόνες ακόμα. Γράψε μια διόρθωση και τσέκαρε «Να το θυμάται».', ruleDel: 'Ο κανόνας σβήστηκε', setRules: 'Κανόνες για το κείμενο', holdBeforeSwipe: 'Κράτα = πριν · σύρε ← → = άλλη φωτογραφία', continueShort: 'Συνέχισε',
     takePhoto: '📷 Βγάλε φωτογραφία', fromLibrary: '🖼 Από τις φωτογραφίες', pickHint: 'Διάλεξε τις φωτογραφίες μιας δουλειάς. Όλες μαζί γίνονται ένα post (carousel).',
     back: '‹ Ημερολόγιο', next: 'Επόμενο ›', photoN: (a, b) => `Φωτογραφία ${a} / ${b}`, done: 'Έτοιμο ✓', backPhotos: '‹ Φωτογραφίες', backShort: '‹ Πίσω',
     edit: '✏ Επεξεργασία', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'Μία θέση αριστερά', moveRTip: 'Μία θέση δεξιά', delTip: 'Σβήσε αυτή τη φωτογραφία',
@@ -64,7 +64,7 @@ const W = {
     tabQueue: 'Calendar', tabNew: 'New', tabPosted: 'Posted', tabSettings: 'Settings', qvWeek: 'Week', qvMonth: 'Month', qvPosted: 'Posted', lWait: 'Waiting', lPosted: 'Posted', calMonth: 'Whole month', calWeek: 'Just the week', waitingN: n => `Waiting to go up · ${n}`, recentUp: 'Posted lately', allGo: 'All ›', dayAll: '✕ All', dayNone: 'Nothing on this day.', prevTip: 'Back', nextTip: 'Forward', todayBtn: 'Today',
     cloudOn: 'Cloud on', cloudOff: 'Not connected', needSetup: 'First put your details in Settings (GitHub and Gemini).', goSettings: 'Settings',
     upcoming: 'Next posts', lastPosted: 'Last posted', emptySlot: 'empty slot', noQueue: 'The queue is empty.',
-    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', rot90Tip: 'Turn the photo 90°', rotated: 'Turned 90°', tapBig: 'Tap = big · hold = before · swipe ← →', showSliders: '▴ Settings', hideSliders: '▾ Hide', doneOk: 'Done ✓', baAfter: 'AFTER', baBefore: 'BEFORE', toolS: { bright: 'Light', contrast: 'Contrast', warmth: 'Warmth', sat: 'Colour', sharp: 'Sharpness' }, autoOn: '✦ Auto', autoOffChip: '✦ Auto: off', autoDone: 'Auto colours', autoRemoved: 'No auto colours', toAll: 'To all', toAllDone: 'Same on all', checkTab: 'Check', checkGo: 'Check and post ›', ckSeen: (a, b) => `Photos: you saw ${a} of ${b}`, ckCrop: a => `Crop ${a} on all`, ckCap: 'Caption ready', ckNoCap: 'No caption yet', ckSee: 'See ›', ckWrite: 'Write ›', ckChange: 'Change ›', ckDup: 'Maybe posted before', tapFull: 'Hold = before · tap = whole screen · swipe ← →', cropMove: 'Drag = move · two fingers = zoom', delPhoto: 'Delete this photo', fixQ: 'Something wrong? Say it and I fix it', fixPh: 'e.g. it is not foil, it is gold vinyl', fixSug: ['shorter', 'no emoji'], fixRemember: 'Remember it for the next posts too', fixing: 'Fixing…', fixed: r => `Fixed${r ? ' · remembered' : ''}`, rulesN: n => `Rules (${n}) ›`, rulesTitle: 'What the AI remembers', rulesNone: 'No rules yet. Write a correction and tick «Remember it».', ruleDel: 'Rule deleted', setRules: 'Rules for the text', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
+    fromPc: 'from the computer', fromPhone: 'from the phone', newPost: 'New post', continuePost: 'Continue the post', pkS1: 'Photos', pkS1h: '3–5 of one job', pkS2: 'Text', pkS2h: '2–3 words', pkS3: 'Queue', pkS3h: 'goes up by itself', pkWillGo: 'It will go', stepN: (n, of) => `Step ${n} of ${of}`, nextText: 'Next: Text ›', backPhotosShort: '‹ Back', rot90Tip: 'Turn the photo 90°', rotated: 'Turned 90°', tapBig: 'Tap = big · hold = before · swipe ← →', showSliders: '▴ Settings', hideSliders: '▾ Hide', doneOk: 'Done ✓', baAfter: 'AFTER', baBefore: 'BEFORE', gOne: n => `Only photo 1 of ${n} goes to Google.`, gLocked: 'Google off because of 🔒', gErr: 'Google: ', openGg: 'Open on Google', gNow: 'Changes there at once', toolS: { bright: 'Light', contrast: 'Contrast', warmth: 'Warmth', sat: 'Colour', sharp: 'Sharpness' }, autoOn: '✦ Auto', autoOffChip: '✦ Auto: off', autoDone: 'Auto colours', autoRemoved: 'No auto colours', toAll: 'To all', toAllDone: 'Same on all', checkTab: 'Check', checkGo: 'Check and post ›', ckSeen: (a, b) => `Photos: you saw ${a} of ${b}`, ckCrop: a => `Crop ${a} on all`, ckCap: 'Caption ready', ckNoCap: 'No caption yet', ckSee: 'See ›', ckWrite: 'Write ›', ckChange: 'Change ›', ckDup: 'Maybe posted before', tapFull: 'Hold = before · tap = whole screen · swipe ← →', cropMove: 'Drag = move · two fingers = zoom', delPhoto: 'Delete this photo', fixQ: 'Something wrong? Say it and I fix it', fixPh: 'e.g. it is not foil, it is gold vinyl', fixSug: ['shorter', 'no emoji'], fixRemember: 'Remember it for the next posts too', fixing: 'Fixing…', fixed: r => `Fixed${r ? ' · remembered' : ''}`, rulesN: n => `Rules (${n}) ›`, rulesTitle: 'What the AI remembers', rulesNone: 'No rules yet. Write a correction and tick «Remember it».', ruleDel: 'Rule deleted', setRules: 'Rules for the text', holdBeforeSwipe: 'Hold = before · swipe ← → = other photo', continueShort: 'Continue',
     takePhoto: '📷 Take a photo', fromLibrary: '🖼 From your photos', pickHint: 'Choose the photos of one job. Together they make one post (carousel).',
     back: '‹ Calendar', next: 'Next ›', photoN: (a, b) => `Photo ${a} / ${b}`, done: 'Done ✓', backPhotos: '‹ Photos', backShort: '‹ Back',
     edit: '✏ Edit', moveL: '◀', moveR: '▶', del: '🗑', moveLTip: 'One place left', moveRTip: 'One place right', delTip: 'Delete this photo',
@@ -324,7 +324,7 @@ async function addFiles(files) {
 }
 function newDraft() {
   P.d = { id: uid('m'), aspect: '4:5', note: '', bilingual: P.shared?.settings?.greekDefault !== false, caption: '', captionEl: '', hashtags: '', title: '', client: '', titleManual: false,
-    alts: [], platforms: { ig: true, fb: true }, private: false, manual: false, time: null, step: 'photos', photos: [] };
+    alts: [], platforms: { ig: true, fb: true, gg: gOnP() }, private: false, manual: false, time: null, step: 'photos', photos: [] };
 }
 /* duplicate check against what was posted (computer + phone) and what waits in the queue */
 function markDups() {
@@ -485,11 +485,19 @@ async function writeCaption() {
 const owner = p => CM.owner(p);
 const isDone = p => CM.isPosted(P.results, p);
 const postedAt = p => (P.results[p.id] || {}).postedAt || (P.results[p.id] || {}).at || p.time;
+/* Google Business Profile: connected on the computer (it sends the login to the cloud); the phone only chooses per post */
+const gOnP = () => !!(P.shared && P.shared.google && P.shared.google.on);
+function googleFields(d) {
+  const gs = (P.shared && P.shared.google) || {};
+  return { ggText: TX.googleText(d.caption, d.bilingual ? d.captionEl : '', d.hashtags, { noTags: gs.noTags !== false, shopTags: shopTags() }),
+    ggCta: gs.cta || 'call', ggUrl: gs.web || 'https://cyprusgraphics.com', ggLang: 'en' };
+}
+const stripTags = x => String(x || '').replace(/(\n\s*)?((#[\p{L}\p{N}_]+)\s*)+$/u, '').trim();
 function nextSlotIso() { return CM.nextFree(P.queue.posts, slots(), new Date(), S, P.results); }
 async function sendToQueue() {
   const d = P.d; if (!d || P.busy.q) return;
   if (!d.caption.trim()) { toast(t('noCaption'), { bad: true }); return; }
-  if (!d.platforms.ig && !d.platforms.fb) { toast(t('noPlatform'), { bad: true }); return; }
+  if (!d.platforms.ig && !d.platforms.fb && !d.platforms.gg) { toast(t('noPlatform'), { bad: true }); return; }
   if (d.manual && (!d.time || new Date(d.time) <= new Date())) { toast(t('pastTime'), { bad: true }); return; }
   const n = Math.min(10, d.photos.length);
   P.busy.q = { phase: 'prep', done: 0, total: n }; render();
@@ -510,6 +518,7 @@ async function sendToQueue() {
       id: d.id, from: 'phone', time: d.manual ? new Date(d.time).toISOString() : null, platforms: { ...d.platforms }, retry: 0, images: urls, imagesFb: urlsFb,
       alts: d.photos.slice(0, 10).map((_, i) => d.alts[i] || ''), private: !!d.private,
       caption: postText(d),
+      ...(d.platforms.gg ? googleFields(d) : {}),
       title: d.title || '', client: d.client || '', text: d.caption, textEl: d.bilingual ? d.captionEl : '', hashtags: d.hashtags,
       hashes: d.photos.slice(0, 10).map(p => p.hashes || [])
     };
@@ -685,7 +694,7 @@ function queueTop() {
   if ($('#refresh')) $('#refresh').onclick = () => { if (!P.loading) loadCloud(true); };
 }
 // failed, unless "try again" was pressed after it (the publisher then forgets the errors: publish.mjs, post.retry)
-const isFailed = p => { const r = P.results[p.id] || {}; return !isDone(p) && !!(r.igError || r.fbError) && !(p.retry && p.retry !== r.retry); };
+const isFailed = p => { const r = P.results[p.id] || {}; return !isDone(p) && !!(r.igError || r.fbError || (r.ggError && !r.igId && !r.fbId)) && !(p.retry && p.retry !== r.retry); };
 const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const hm = d => d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', hour12: false });
 function schedText() {
@@ -752,7 +761,7 @@ function renderQueue() {
     const bad = isFailed(p);
     const dn = isDone(p) && CM.isDown(P.results, p, ms[p.id]);
     const r = P.results[p.id] || {};
-    const plat = isDone(p) ? ['ig', 'fb'].filter(k => p.platforms?.[k]).map(k => `${k === 'ig' ? 'IG' : 'FB'} ${r[k + 'Id'] ? '✓' : r[k + 'Error'] ? '✗' : ''}`).join(' ') : '';
+    const plat = isDone(p) ? ['ig', 'fb', 'gg'].filter(k => p.platforms?.[k]).map(k => `${{ ig: 'IG', fb: 'FB', gg: 'G' }[k]} ${r[k + 'Id'] ? '✓' : r[k + 'Error'] ? '✗' : ''}`).join(' ') : '';
     return `<button class="card qi ${small ? 'rec' : ''} ${dn ? 'down' : ''} ${P.flash === p.id ? 'newpost' : ''}" data-post="${esc(p.id)}"><span class="cv" ${coverSm(p)}>${p.kind === 'reel' ? '<i class="rv">▶</i>' : ''}</span><span class="t">${small ? '' : gcl(p)}<span class="nm">${esc(pname(p))}${privB(p)}${P.flash === p.id ? ` <span class="newtag">${esc(t('newTag'))}</span>` : ''}</span>
       ${dn ? `<span class="hint">${esc(t('downMark', fmtTime(ms[p.id].downAt)))}</span>` : isDone(p) ? `<span class="when">${esc(fmtTime(postedAt(p)))}</span>` : `<span class="tm">${bad ? '' : CLOUD_OK}${esc(fmtTime(p.time))}</span>`}
       ${small ? '' : `<span class="ell">${esc(p.text || p.caption || '')}</span>`}
@@ -839,18 +848,19 @@ function openPost(p) {
     <div>${gcl(p)}<div class="ttl mid">${esc(pname(p))}${privB(p)}</div>
       <div class="${done ? 'when' : 'hint'}">${esc(done ? t('postedOn', fmtTime(postedAt(p))) : t('waitingFor', fmtTime(p.time)))} · ${mine ? '📱 ' + esc(t('fromPhone')) : '💻 ' + esc(t('fromPc'))}</div>
       ${down ? `<div class="hint">${esc(t('downMark', fmtTime(m.downAt)))}</div>` : ''}</div>
-    ${done || isFailed(p) ? `<div class="row" style="flex-wrap:wrap">${pill('ig', 'Instagram')}${pill('fb', 'Facebook')}</div>` : ''}
-    ${(done || isFailed(p)) && (r.igError || r.fbError) ? `<div class="hint bad">${esc([r.igError, r.fbError].filter(Boolean).join(' · '))}</div>` : ''}
-    ${m.error && (m.ig === 'failed' || m.fb === 'failed' || m.textState === 'failed') ? `<div class="hint bad">${esc(m.error)}</div>` : ''}
+    ${done || isFailed(p) ? `<div class="row" style="flex-wrap:wrap">${pill('ig', 'Instagram')}${pill('fb', 'Facebook')}${pill('gg', 'Google')}</div>` : ''}
+    ${(done || isFailed(p)) && (r.igError || r.fbError || r.ggError) ? `<div class="hint bad">${esc([r.igError, r.fbError, r.ggError && t('gErr') + r.ggError].filter(Boolean).join(' · '))}</div>` : ''}
+    ${m.error && (m.ig === 'failed' || m.fb === 'failed' || m.gg === 'failed' || m.textState === 'failed') ? `<div class="hint bad">${esc(m.error)}</div>` : ''}
     ${m.textState === 'pending' ? `<div class="hint">${esc(t('textPending'))}</div>` : ''}
     <div class="ro pre">${esc(m.text || p.caption || '')}</div>
     ${done && !down && up('ig') ? `<button class="big" id="oIg">${esc(t('openIg'))}</button>` : ''}
     ${done && !down && up('fb') ? `<button class="big" id="oFb">${esc(t('openFb'))}</button>` : ''}
-    ${done && !down && (up('ig') || up('fb')) ? `<button class="big" id="fixT">${esc(t('fixText'))}</button><button class="big danger" id="tDown">${esc(t('takeDown'))}</button>` : ''}
+    ${done && !down && up('gg') && r.ggLink ? `<button class="big" id="oGg">${esc(t('openGg'))}</button>` : ''}
+    ${done && !down && (up('ig') || up('fb') || up('gg')) ? `<button class="big" id="fixT">${esc(t('fixText'))}</button><button class="big danger" id="tDown">${esc(t('takeDown'))}</button>` : ''}
     ${down && p.kind !== 'reel' ? `<button class="big primary" id="againQ">${esc(t('againQueue'))}</button>` : ''}
     ${down && p.kind === 'reel' ? `<div class="hint">${esc(t('videoPc'))}</div>` : ''}
     ${!done && isFailed(p) ? `<button class="big primary" id="rtNow">${esc(t('retryNow'))}</button><button class="big" id="rtNext">${esc(t('retryNext', fmtTime(nextSlotIso())))}</button><div class="hint">${esc(t('retryHint'))}</div>` : ''}
-    ${!done && !isFailed(p) ? `<div class="row" style="flex-wrap:wrap;gap:8px"><button class="pill big ${p.platforms?.ig ? 'ok' : 'n'}" id="plIg">${p.platforms?.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${p.platforms?.fb ? 'ok' : 'n'}" id="plFb">${p.platforms?.fb ? '✓ ' : ''}Facebook</button>
+    ${!done && !isFailed(p) ? `<div class="row" style="flex-wrap:wrap;gap:8px"><button class="pill big ${p.platforms?.ig ? 'ok' : 'n'}" id="plIg">${p.platforms?.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${p.platforms?.fb ? 'ok' : 'n'}" id="plFb">${p.platforms?.fb ? '✓ ' : ''}Facebook</button>${gOnP() || p.platforms?.gg ? `<button class="pill big ${p.platforms?.gg ? 'ok' : 'n'}" id="plGg">${p.platforms?.gg ? '✓ ' : ''}Google</button>` : ''}
       <button class="pill big priv ${p.private ? 'on' : 'n'}" id="plPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>` : ''}
     ${!done && mine && p.kind !== 'reel' && (p.images || []).length > 1 ? `<button class="big" id="chO">${esc(t('changeOrder'))}</button>` : ''}
     ${!done ? `<button class="big" id="chT">${esc(t('changeText'))}</button><button class="big" id="chW">${esc(t('changeTime'))}</button><button class="big danger" id="rmPost">${esc(t('remove'))}</button>` : ''}
@@ -860,10 +870,12 @@ function openPost(p) {
   });
   if ($('#oIg')) $('#oIg').onclick = () => window.open(r.igLink || 'https://www.instagram.com/', '_blank');
   if ($('#oFb')) $('#oFb').onclick = () => window.open(r.fbLink || `https://www.facebook.com/${r.fbId}`, '_blank');
+  if ($('#oGg')) $('#oGg').onclick = () => window.open(r.ggLink, '_blank');
   if ($('#rmPost')) $('#rmPost').onclick = () => (mine ? removeOwn(p) : removePc(p));
   if ($('#plIg')) $('#plIg').onclick = () => togglePlatform(p, 'ig');
   if ($('#plFb')) $('#plFb').onclick = () => togglePlatform(p, 'fb');
-  if ($('#plPriv')) $('#plPriv').onclick = () => { const priv = !p.private; changePost(p, { private: priv, caption: postText({ caption: p.text || '', captionEl: p.textEl || '', bilingual: !!p.textEl, hashtags: p.hashtags || '', private: priv }) }, t('changed')).catch(e => toast(t('refreshFail') + e.message, { bad: true })); };
+  if ($('#plGg')) $('#plGg').onclick = () => togglePlatform(p, 'gg');
+  if ($('#plPriv')) $('#plPriv').onclick = () => { const priv = !p.private; changePost(p, { private: priv, caption: postText({ caption: p.text || '', captionEl: p.textEl || '', bilingual: !!p.textEl, hashtags: p.hashtags || '', private: priv }), ...(gOnP() ? { platforms: { ig: !!p.platforms?.ig, fb: !!p.platforms?.fb, gg: !priv } } : {}) }, t('changed')).catch(e => toast(t('refreshFail') + e.message, { bad: true })); };
   if ($('#rtNow')) $('#rtNow').onclick = () => retryPost(p, true);
   if ($('#rtNext')) $('#rtNext').onclick = () => retryPost(p, false);
   if ($('#fixT')) $('#fixT').onclick = () => fixText(p);
@@ -902,12 +914,13 @@ async function sendRequest(req) {
 }
 function fixText(p) {
   const r = P.results[p.id] || {}, m = mstate()[p.id] || {};
-  const canFb = r.fbId && m.fb !== 'down', canIg = r.igId && m.ig !== 'down';
+  const canFb = r.fbId && m.fb !== 'down', canIg = r.igId && m.ig !== 'down', canGg = r.ggId && m.gg !== 'down';
   openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('fixText'))}</div>
     <textarea id="fxT" rows="10">${esc(m.text || p.caption || '')}</textarea>
     ${canFb ? `<div class="field note"><b>Facebook</b> · ${esc(t('fbNowPhone'))}</div>` : ''}
     ${canIg ? `<div class="field note"><b>Instagram</b> · ${esc(t('igNoEdit'))}</div><button class="big" id="fxCopy">${esc(t('copyOpenIg'))}</button>` : ''}
-    ${canFb ? `<button class="big primary" id="fxSave">${esc(t('saveFb'))}</button>` : ''}
+    ${canGg ? `<div class="field note"><b>Google</b> · ${esc(t('gNow'))}</div>` : ''}
+    ${canFb || canGg ? `<button class="big primary" id="fxSave">${esc(canFb ? t('saveFb') : t('save'))}</button>` : ''}
     <button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
     if ($('#fxCopy')) $('#fxCopy').onclick = async () => {
       try { await navigator.clipboard.writeText($('#fxT').value); toast(t('copied')); } catch { $('#fxT').select(); document.execCommand('copy'); toast(t('copied')); }
@@ -916,7 +929,8 @@ function fixText(p) {
     if ($('#fxSave')) $('#fxSave').onclick = async () => {
       $('#fxSave').disabled = true;
       try {
-        await sendRequest({ id: uid('r'), postId: p.id, action: 'edit', fb: true, message: $('#fxT').value, by: 'phone', at: new Date().toISOString() });
+        const msg = $('#fxT').value, gs = (P.shared && P.shared.google) || {};
+        await sendRequest({ id: uid('r'), postId: p.id, action: 'edit', fb: !!canFb, ...(canGg ? { gg: true, ggText: (gs.noTags !== false ? stripTags(msg) : msg).slice(0, TX.GOOGLE_MAX) } : {}), message: msg, by: 'phone', at: new Date().toISOString() });
         closeSheet(); render();
       } catch (e) { $('#fxSave').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
     };
@@ -924,20 +938,21 @@ function fixText(p) {
 }
 function takeDown(p) {
   const r = P.results[p.id] || {}, m = mstate()[p.id] || {};
-  const ig = r.igId && m.ig !== 'down', fb = r.fbId && m.fb !== 'down';
+  const ig = r.igId && m.ig !== 'down', fb = r.fbId && m.fb !== 'down', gg = r.ggId && m.gg !== 'down';
   openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('takeDown'))}</div>
     <div class="hint">${esc(t('downFrom', pname(p)))}</div>
     ${ig ? '<label class="chk"><input type="checkbox" id="dIg" checked> Instagram</label>' : ''}
     ${fb ? '<label class="chk"><input type="checkbox" id="dFb" checked> Facebook</label>' : ''}
+    ${gg ? '<label class="chk"><input type="checkbox" id="dGg" checked> Google</label>' : ''}
     <div class="warnbox">${esc(t('downWarn'))}</div>
     <button class="big danger fill" id="dGo">${esc(t('downBtn'))}</button>
     <button class="big" data-close>${esc(t('cancel'))}</button>`, () => {
-    const upd = () => { $('#dGo').disabled = !($('#dIg')?.checked || $('#dFb')?.checked); };
+    const upd = () => { $('#dGo').disabled = !($('#dIg')?.checked || $('#dFb')?.checked || $('#dGg')?.checked); };
     document.querySelectorAll('#sheetIn input[type=checkbox]').forEach(x => x.onchange = upd);
     $('#dGo').onclick = async () => {
       $('#dGo').disabled = true;
       try {
-        await sendRequest({ id: uid('r'), postId: p.id, action: 'delete', ig: !!$('#dIg')?.checked, fb: !!$('#dFb')?.checked, by: 'phone', at: new Date().toISOString() });
+        await sendRequest({ id: uid('r'), postId: p.id, action: 'delete', ig: !!$('#dIg')?.checked, fb: !!$('#dFb')?.checked, gg: !!$('#dGg')?.checked, by: 'phone', at: new Date().toISOString() });
         closeSheet(); render();
       } catch (e) { $('#dGo').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
     };
@@ -1011,9 +1026,10 @@ async function changePost(p, set, msg) {
   closeSheet(); render(); toast(msg || t('changed'), { ok: true });
 }
 function togglePlatform(p, k) {
-  const pl = { ig: !!p.platforms?.ig, fb: !!p.platforms?.fb, [k]: !p.platforms?.[k] };
-  if (!pl.ig && !pl.fb) { toast(t('noPlatform'), { bad: true }); return; }
-  changePost(p, { platforms: pl }).catch(e => toast(t('refreshFail') + e.message, { bad: true }));
+  const pl = { ig: !!p.platforms?.ig, fb: !!p.platforms?.fb, gg: !!p.platforms?.gg, [k]: !p.platforms?.[k] };
+  if (!pl.ig && !pl.fb && !pl.gg) { toast(t('noPlatform'), { bad: true }); return; }
+  const d = { caption: p.text || '', captionEl: p.textEl || '', bilingual: !!p.textEl, hashtags: p.hashtags || '' };
+  changePost(p, { platforms: pl, ...(pl.gg && !p.ggText ? googleFields(d) : {}) }).catch(e => toast(t('refreshFail') + e.message, { bad: true }));
 }
 /* a computer post taken out from the phone (Undo puts it back) */
 async function removePc(post) {
@@ -1084,7 +1100,7 @@ function changeText(p) {
       d.caption = $('#ctC').value; d.captionEl = $('#ctE').value; d.bilingual = !!d.captionEl.trim(); d.hashtags = $('#ctH').value;
       if (!d.caption.trim()) { toast(t('noCaption'), { bad: true }); return; }
       $('#ctOk').disabled = true;
-      try { await changePost(p, { text: d.caption, textEl: d.bilingual ? d.captionEl : '', hashtags: d.hashtags, private: d.private, caption: postText(d) }); }
+      try { await changePost(p, { text: d.caption, textEl: d.bilingual ? d.captionEl : '', hashtags: d.hashtags, private: d.private, caption: postText(d), ...(p.platforms?.gg ? { ggText: googleFields(d).ggText } : {}) }); }
       catch (e) { $('#ctOk').disabled = false; toast(t('refreshFail') + e.message, { bad: true }); }
     };
   });
@@ -1203,7 +1219,7 @@ function renderCompose() {
   const n = d.photos.length, seenN = d.photos.filter(p => p.seen).length, hasCap = !!String(d.caption || '').trim();
   const cropping = tab === 'crop', nextIso = nextSlotIso();
   const whenIso = d.manual ? (d.time || nextIso) : nextIso;
-  const plats = [d.platforms.ig ? 'Instagram' : '', d.platforms.fb ? 'Facebook' : ''].filter(Boolean).join(' + ');
+  const plats = [d.platforms.ig ? 'Instagram' : '', d.platforms.fb ? 'Facebook' : '', d.platforms.gg ? 'Google' : ''].filter(Boolean).join(' + ');
   main.classList.add('full');
   setTop(`<span class="ttl">${esc(t('newPost'))}</span><span class="sp"></span><button class="iconb" id="cDel" title="${esc(t('delPhoto'))}" aria-label="${esc(t('delPhoto'))}">${ico('trash')}</button>`);
   setAct(`<button class="big" id="bBack">${esc(t('back'))}</button>${tab === 'check'
@@ -1250,7 +1266,8 @@ function renderCompose() {
     const row = (ok, label, link, go) => `<button class="ckrow" data-go="${go}"><i class="${ok ? '' : 'w'}">${ok ? '✓' : '!'}</i><span>${esc(label)}</span><small>${esc(link)}</small></button>`;
     panel = `<div class="card cklist">${row(seenN === n, t('ckSeen', seenN, n), t('ckSee'), 'colours')}${row(true, t('ckCrop', d.aspect), t('ckSee'), 'crop')}${row(hasCap, hasCap ? t('ckCap') : t('ckNoCap'), hasCap ? t('ckChange') : t('ckWrite'), 'text')}
       ${dups.map(x => `<div class="warnbox">${esc(t('dupWarn', x.i + 1, x.l, x.d ? fmtTime(x.d) : ''))}</div>`).join('')}</div>
-      <div class="row"><button class="pill big ${d.platforms.ig ? 'ok' : 'n'}" id="pIg">${d.platforms.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${d.platforms.fb ? 'ok' : 'n'}" id="pFb">${d.platforms.fb ? '✓ ' : ''}Facebook</button><span class="sp"></span><button class="pill acc big" id="pPrev">${esc(t('seeIt'))}</button></div>
+      <div class="row"><button class="pill big ${d.platforms.ig ? 'ok' : 'n'}" id="pIg">${d.platforms.ig ? '✓ ' : ''}Instagram</button><button class="pill big ${d.platforms.fb ? 'ok' : 'n'}" id="pFb">${d.platforms.fb ? '✓ ' : ''}Facebook</button>${gOnP() || d.platforms.gg ? `<button class="pill big ${d.platforms.gg ? 'ok' : 'n'}" id="pGg">${d.platforms.gg ? '✓ ' : ''}Google</button>` : ''}<span class="sp"></span><button class="pill acc big" id="pPrev">${esc(t('seeIt'))}</button></div>
+      ${d.platforms.gg && n > 1 ? `<div class="hint">${esc(t('gOne', n))}</div>` : ''}${gOnP() && d.private && !d.platforms.gg ? `<div class="hint">${esc(t('gLocked'))}</div>` : ''}
       <div class="row"><button class="pill big priv ${d.private ? 'on' : 'n'}" id="pPriv" title="${esc(t('privateTip'))}">${esc(t('privateLbl'))}</button></div>
       <div class="seg"><button class="${d.manual ? '' : 'on'}" data-when="auto">${esc(t('nextSlot'))}</button><button class="${d.manual ? 'on' : ''}" data-when="manual">${esc(t('myTime'))}</button></div>
       ${d.manual ? `<input type="datetime-local" id="mt" value="${esc(localInput(d.time || nextIso))}">` : `<div class="field row"><span class="hint" style="font-size:15px">${esc(t('when'))}</span><span class="sp"></span><b>${esc(fmtTime(nextIso))}</b></div>`}
@@ -1365,8 +1382,9 @@ function bindCompose(ph) {
     });
     $('#pIg').onclick = () => { d.platforms.ig = !d.platforms.ig; saveDraft(); render(); };
     $('#pFb').onclick = () => { d.platforms.fb = !d.platforms.fb; saveDraft(); render(); };
+    if ($('#pGg')) $('#pGg').onclick = () => { d.platforms.gg = !d.platforms.gg; saveDraft(); render(); };
     $('#pPrev').onclick = preview;
-    $('#pPriv').onclick = () => { d.private = !d.private; saveDraft(); render(); };
+    $('#pPriv').onclick = () => { d.private = !d.private; if (gOnP()) d.platforms.gg = !d.private; saveDraft(); render(); };   // 🔒 keeps it off Google too
     document.querySelectorAll('[data-when]').forEach(b => b.onclick = () => { d.manual = b.dataset.when === 'manual'; if (d.manual && !d.time) d.time = nextSlotIso(); saveDraft(); render(); });
     if ($('#mt')) $('#mt').onchange = () => { const v = new Date($('#mt').value); if (!isNaN(v)) { d.time = v.toISOString(); saveDraft(); render(); } if (v <= new Date()) toast(t('pastTime'), { bad: true }); };
     $('#bDiscard').onclick = () => openSheet(`<button class="grab" data-close></button><div class="ttl mid">${esc(t('discardQ'))}</div>
@@ -1935,7 +1953,7 @@ let histArmed = false;
 /* Android: its Back button / gesture needs a step in the browser's history. iPhone: no history steps at all — its own
    swipe-back would show an old picture of an earlier screen for a moment (the start screen, then Settings); the app's
    own swipe in from the left edge does the back there, one clean step. */
-const BUILD = { n: 17, at: '2026-12-07T20:10' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
+const BUILD = { n: 18, at: '2026-12-09T19:30' };   // shown at the bottom of Settings: raise with every phone update (sw.js cache = v<n>)
 let IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function armBack() { if (!IOS && !atRoot() && !histArmed) { try { history.pushState({ sp: 1 }, ''); histArmed = true; } catch { /* not allowed */ } } }
 /* One swipe in from the edge = ONE step back. The iPhone may also go back by itself with the same swipe, before or after
