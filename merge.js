@@ -121,9 +121,24 @@
     return (posts || []).filter(p => p.time && !isPosted(results, p)).map(p => p.time);
   }
 
+  /* Google-only posts (a posted post sent to Google too) do not use the Instagram/Facebook slots. */
+  const ggOnly = p => !!(p && (p.ggOf || (p.platforms && p.platforms.gg && !p.platforms.ig && !p.platforms.fb)));
+  /* Times for n Google-only posts: the first today in a few minutes if nothing else goes to Google today,
+     the rest one a day at 12:00 from tomorrow, on days without another Google post. skip = ids being re-planned. */
+  function ggTimes(posts, n, now, skip) {
+    now = now ? new Date(now) : new Date(); skip = skip || [];
+    const key = d => { const x = new Date(d); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); };
+    const taken = new Set((posts || []).filter(p => p && p.time && p.platforms && p.platforms.gg && !skip.includes(p.id)).map(p => key(p.time)));
+    const out = [];
+    if (n > 0 && !taken.has(key(now))) { out.push(new Date(now.getTime() + 3 * 60000).toISOString()); taken.add(key(now)); }
+    const d = new Date(now); d.setHours(12, 0, 0, 0);
+    for (let i = 0; out.length < n && i < 400; i++) { d.setDate(d.getDate() + 1); if (!taken.has(key(d))) { out.push(d.toISOString()); taken.add(key(d)); } }
+    return out;
+  }
+
   /* Free automatic time for a new post: the next slot that no other post uses. */
   function nextFree(posts, slots, now, S, results) {
-    const list = (posts || []).filter(p => p.time).map(p => ({ id: p.id, status: isPosted(results, p) ? 'posted' : 'queued', time: p.time, manualTime: true }));
+    const list = (posts || []).filter(p => p.time && !ggOnly(p)).map(p => ({ id: p.id, status: isPosted(results, p) ? 'posted' : 'queued', time: p.time, manualTime: true }));
     list.push({ id: '__new', status: 'queued' });
     return S.assign(list, slots, now || new Date(), 10).__new || null;
   }
@@ -170,5 +185,5 @@
     return (!r.igId || m.ig === 'down') && (!r.fbId || m.fb === 'down') && (!r.ggId || m.gg === 'down');
   }
 
-  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, stampSet, reorderSet, markTaken, othersOf, isPosted, pendingTimes, nextFree, addRequests, pendingRequests, manageState, isDown };
+  return { owner, mergeQueue, update, addEdit, editsFor, applyEdits, editWins, stampSet, reorderSet, markTaken, othersOf, isPosted, pendingTimes, nextFree, ggOnly, ggTimes, addRequests, pendingRequests, manageState, isDown };
 });
