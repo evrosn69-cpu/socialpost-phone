@@ -113,7 +113,7 @@
   function isPosted(results, p) {
     const r = (results || {})[p.id]; if (!r) return false;
     const pl = p.platforms || { ig: true, fb: true };
-    return (!pl.ig || !!r.igId) && (!pl.fb || !!r.fbId) && (!pl.gg || !!r.ggId || !!r.ggError);   // Google failing never holds a post back
+    return (!pl.ig || !!r.igId) && (!pl.fb || !!r.fbId) && (!pl.gg || !!r.ggId || (!!r.ggError && (!!pl.ig || !!pl.fb)));   // Google failing never holds a post back (a Google-only post that fails is a failed post)
   }
 
   /* Times that still need a cron line in the schedule file. */
